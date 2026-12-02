@@ -1,6 +1,6 @@
 // 테마 추천 설문 6.4: 공통 S1~S6(S4는 관심사 두 가지) + S4의 두 관심사가 정한 분기 B1~B7 중 1~2개 + 필요할 때만 확인 문항 F1. 순수 함수만 둔다.
 // 정본: 팀 명세서 「Tour Navigator 신규 설문 통합 상세명세서」 integrated 6.5(2026-09-29) §04~§12 · §37 · §41과
-// Data-Analytics 저장소 survey/implementation/score_survey.py(설문 6.4 참조 계산).
+// yuramit-analytics 저장소 survey/implementation/score_survey.py(설문 6.4 참조 계산).
 // 명세서 §01이 새 유형 이름 · 점수를 기존 recommendV4(백엔드 POST /api/v1/recommend)에 넘기지 않는다고 정해서,
 // 명세서의 참조 계산(score_survey.evaluate)을 프론트로 옮겼다. data-server가 이 API를 내면 그 API를 부르도록 바꿀 임시본이다(docs/api.md).
 // 6.1 → 6.4에서 바뀐 것: S4 바다 가산(C2 +1 · C3 +1 · C9 +4, 6.2), 유형별 100점 환산 · 경계 12점 · F1 +20 · 가중치 2^(차/12)(6.3),

@@ -1,5 +1,12 @@
-import { describe, expect, it } from "vitest";
-import { mergeDataServer, unescapeJs } from "./data-server.mjs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  mergeDataServer,
+  resolveDataServerDir,
+  unescapeJs,
+} from "./data-server.mjs";
 
 const place = {
   id: "gj1",
@@ -62,5 +69,52 @@ describe("data-server 합치기", () => {
 
   it("data-server에 없는 장소면 멈춘다", () => {
     expect(() => mergeDataServer(place, undefined)).toThrow(/gj1/);
+  });
+});
+
+describe("data-server 폴더 찾기", () => {
+  let base = "";
+
+  /** base 아래에 data/derived/places.json이 있는 클론 폴더를 만든다 */
+  function clone(name: string) {
+    const dir = join(base, name);
+    mkdirSync(join(dir, "data/derived"), { recursive: true });
+    writeFileSync(join(dir, "data/derived/places.json"), "{}");
+    return dir;
+  }
+
+  function setup() {
+    base = mkdtempSync(join(tmpdir(), "data-server-dir-"));
+    vi.stubEnv("DATA_SERVER_DIR", "");
+    return join(base, "yuramit-frontend");
+  }
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    if (base) rmSync(base, { recursive: true, force: true });
+    base = "";
+  });
+
+  it("기본값은 옆 폴더 yuramit-data이고, 옛 이름 data-server보다 먼저다", () => {
+    const root = setup();
+    const legacy = clone("data-server");
+    expect(resolveDataServerDir(root)).toBe(legacy);
+    const dir = clone("yuramit-data");
+    expect(resolveDataServerDir(root)).toBe(dir);
+  });
+
+  it("인자 → DATA_SERVER_DIR 순서로 기본값보다 먼저 쓴다", () => {
+    const root = setup();
+    clone("yuramit-data");
+    const env = clone("from-env");
+    const arg = clone("from-arg");
+    vi.stubEnv("DATA_SERVER_DIR", env);
+    expect(resolveDataServerDir(root)).toBe(env);
+    expect(resolveDataServerDir(root, arg)).toBe(arg);
+  });
+
+  it("어느 폴더에도 places.json이 없으면 새 이름 경로를 알려 주며 멈춘다", () => {
+    const root = setup();
+    expect(() => resolveDataServerDir(root)).toThrow(/yuramit-data/);
   });
 });

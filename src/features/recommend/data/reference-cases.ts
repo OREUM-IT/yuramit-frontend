@@ -3,7 +3,7 @@ import type { TourTag } from "../../home/citytour";
 import type { Answers, TypeId } from "../survey";
 import data from "./reference-cases.json";
 
-// 테스트 기준: Data-Analytics 저장소의 Python 참조 계산 결과(설문 6.4 score_survey.py · 추천 6.5 recommend_reference.py).
+// 테스트 기준: yuramit-analytics 저장소의 Python 참조 계산 결과(설문 6.4 score_survey.py · 추천 6.5 recommend_reference.py).
 // 명세서 예제 응답 1개 + S4 두 관심사 조합 36개를 하나씩 넣은 완료 응답 + 무작위 완료 응답(모두 300개). 프론트 계산이 같은 값을 내는지 survey · theme-index · citytour 테스트가 본다
 
 export type ReferenceCase = {

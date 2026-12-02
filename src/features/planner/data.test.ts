@@ -205,7 +205,7 @@ describe("플래너 데이터", () => {
     expect(missing).toEqual([]);
   });
 
-  // 데이터랩 인기 · 관광특구 · 관광단지는 data-server(develop ac9eb34) popRank · zone 기준
+  // 데이터랩 인기 · 관광특구 · 관광단지는 yuramit-data(develop ac9eb34) popRank · zone 기준
   // 100선 · 열린관광지는 공식 명단 표(scripts/data/k100-list.csv · open-tourism-list.csv, scripts/apply-badge-lists.mjs) 기준:
   // 100선 100건이 묶은 장소 153곳(5대 고궁 5곳 · 한강공원 10곳 …), 열린관광지 2015~2026 211건이 가리키는 장소 203곳
   // 유네스코는 세계유산 17건 구성요소 표(scripts/data/unesco-list.csv) 기준 95곳(2025 반구천의 암각화 포함, 2026-10-04)

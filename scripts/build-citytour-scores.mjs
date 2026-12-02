@@ -3,10 +3,10 @@
 //   src/features/home/data/citytour-scores.json   data/citytour.json과 같은 순서의 280칸. 분석 적격 코스는 점수 자료, 아니면 null
 //
 // 사용법 (build-citytour.mjs를 먼저 돌려 data/citytour.json이 최신이어야 한다):
-//   node scripts/build-citytour-scores.mjs <Data-Analytics/reference_calc/eligible_courses.csv>
+//   node scripts/build-citytour-scores.mjs <yuramit-analytics/reference_calc/eligible_courses.csv>
 //   npm run format   # JSON을 리포 포맷으로 맞춘다
 //
-// 원천 (TourLabOrganization/Data-Analytics, 원천 파일은 이 리포에 넣지 않는다):
+// 원천 (OREUM-IT/yuramit-analytics, 원천 파일은 이 리포에 넣지 않는다):
 //   - reference_calc/eligible_courses.csv   경로 해석 · 경유지 연결 · 범주 분류를 거쳐 분석 적격인 코스(추천 6.4 기준 234개)
 //     analysis_course_id · analysis_region · analysis_name · 코스(경유지) · analysis_share_{herit,heal,activity,food,sea}
 //     · analysis_category_coverage · analysis_visit_candidate_count · analysis_night_flag
@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 const [sourcePath] = process.argv.slice(2);
 if (!sourcePath) {
   console.error(
-    "사용법: node scripts/build-citytour-scores.mjs <Data-Analytics/reference_calc/eligible_courses.csv>",
+    "사용법: node scripts/build-citytour-scores.mjs <yuramit-analytics/reference_calc/eligible_courses.csv>",
   );
   process.exit(1);
 }

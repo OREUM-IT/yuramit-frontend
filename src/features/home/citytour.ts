@@ -8,9 +8,9 @@ import { indirectPreference } from "../recommend/theme-index";
 
 // 홈 「지역 시티투어」의 데이터 가공. 순수 함수만 둔다.
 // 카드 분류 칩 규칙은 팀장 목업(2026-09-27 standalone 「Tour Navigator.html」 홈 renderVals의 KW · prof · tags)을 옮겼다.
-// 내 유형 추천(recommendTours)은 명세서 integrated 6.5 §16의 코스 점수와 관심사별 1자리 보장이다(Data-Analytics reference_calc/recommend_reference.py와 같은 식).
+// 내 유형 추천(recommendTours)은 명세서 integrated 6.5 §16의 코스 점수와 관심사별 1자리 보장이다(yuramit-analytics reference_calc/recommend_reference.py와 같은 식).
 // 데이터는 data/citytour.json(scripts/build-citytour.mjs가 PoC data/citytour.json으로 만든다)과
-// data/citytour-scores.json(scripts/build-citytour-scores.mjs가 Data-Analytics eligible_courses.csv로 만든다). 둘 다 손으로 고치지 않는다
+// data/citytour-scores.json(scripts/build-citytour-scores.mjs가 yuramit-analytics eligible_courses.csv로 만든다). 둘 다 손으로 고치지 않는다
 
 export type CityTour = {
   /** 운영 도시(시군) 한국어 이름(원천의 도시 = 운영 지자체 · 출발지) */
@@ -130,7 +130,7 @@ export type TypeProfile = {
  * 목업 분류(tourProfile)는 한 경유지가 여러 분류에 들어 커버리지 ≤ 1이 성립하지 않아 점수에 쓰지 않는다
  */
 export type CourseScoreProfile = {
-  /** 분석 코스 id(Data-Analytics analysis_course_id). 점수가 같으면 이 순서로 보인다 */
+  /** 분석 코스 id(yuramit-analytics analysis_course_id). 점수가 같으면 이 순서로 보인다 */
   id: string;
   /** 범주 비중(역사 · 자연 · 체험 · 음식 · 바다). 합이 coverage */
   shares: readonly number[];
@@ -259,7 +259,7 @@ export function recommendTourPicks<
             : 0),
     );
 
-  // 한 지역에서 한 노선. 지역은 명세서 §16 · Data-Analytics 참조 계산과 같이 운영 도시(region)다(실제 여행지 visits가 아니다:
+  // 한 지역에서 한 노선. 지역은 명세서 §16 · yuramit-analytics 참조 계산과 같이 운영 도시(region)다(실제 여행지 visits가 아니다:
   // 참조 계산과 같은 결과를 지키려고. 서울 출발 EG투어버스 12노선은 여기서 「서울」 한 지역이다)
   const seen = new Set<string>();
   const picked = new Map<number, TourTag | null>();

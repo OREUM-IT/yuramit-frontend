@@ -1,7 +1,20 @@
-# Tour Navigator Frontend
+# yuramit-frontend
 
-영상 속 장소를 따라 걷는 여행 계획 앱의 프론트엔드.
+유람잇(옛 이름 Tour Navigator) 웹 프론트엔드. 영상 속 장소를 따라 걷는 여행 계획 앱이다.
 모바일부터 데스크톱까지 한 코드로 도는 반응형 웹앱이다.
+
+## 저장소 이동 안내 (2026-12-02)
+
+`https://github.com/TourLabOrganization/frontend` → `https://github.com/OREUM-IT/yuramit-frontend`
+
+옛 주소도 GitHub가 새 주소로 넘겨 주지만, 이미 클론했다면 원격 주소를 바꿔 둔다.
+
+```bash
+git remote set-url origin https://github.com/OREUM-IT/yuramit-frontend.git
+```
+
+팀 저장소도 같이 옮겼다: `backend` → `yuramit-backend`, `data-server` → `yuramit-data`, `adroid-app` → `yuramit-android`, `Data-Analytics` → `yuramit-analytics`(모두 `OREUM-IT`). PoC `Tour-Navigator-App`은 이름 그대로다.
+장소 데이터 스크립트는 이 리포 옆 `../yuramit-data` 폴더를 찾고, 없으면 옛 이름 `../data-server`를 쓴다(`DATA_SERVER_DIR`로 바꿀 수 있다).
 
 ## 기술 스택
 
@@ -101,7 +114,7 @@ CI도 PR마다 `npm run check`를 돌린다.
 
 브랜치는 `develop`(개발 · 배포)과 `main`(릴리스) 2개를 쓴다 (`docs/git.md`).
 
-Vercel에 GitHub 저장소를 연결해 배포한다.
+Vercel에 GitHub 저장소(`OREUM-IT/yuramit-frontend`)를 연결해 배포한다.
 
 - 프로덕션 브랜치는 `develop`이다. `develop`에 머지되면 프로덕션에 반영된다
 - PR마다 미리보기 주소가 생긴다
