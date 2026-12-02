@@ -9,6 +9,7 @@ import plannerPlaces from "../planner/data/places.json";
 import appEs from "../translations/data/place-names.es.json";
 import appJa from "../translations/data/place-names.ja.json";
 import appZh from "../translations/data/place-names.zh.json";
+import heldNames from "../translations/data/place-names.held.json";
 import { loadAppPlaceNames, loadNameTable } from "./server";
 
 describe("언어별 이름표 (features/names)", () => {
@@ -108,4 +109,46 @@ describe("앱이 옮긴 장소 이름 (translations/data/place-names.<언어>.js
     expect(await loadAppPlaceNames("en")).toEqual({});
     expect(await loadNameTable("en")).toEqual(await loadNameTable("ko"));
   });
+});
+
+describe("보류한 앱 이름 (translations/data/place-names.held.json)", () => {
+  // 장소 정본 9단계: Android 앱이 공식 이름을 고쳐 지은 중 · 일 이름 13개(앱 text-fixes, yuramit-data
+  // places/review/android-text-fixes.csv의 held 26행). 정본 중 · 일 이름은 공식 이름만 두고(사용자 결정),
+  // 같은 id에 공식 이름이 있어 앱 이름표(place-names.<언어>.json)에도 넣지 못했다(웹은 공식 이름을 먼저 쓴다).
+  // 잘못 붙은 공식 이름을 비울지 사람이 정할 때까지 값만 여기 둔다. 화면은 이 파일을 읽지 않는다.
+  // 정본에서 공식 이름이 바뀌거나 빠지면 아래 시험이 실패한다 → 빠졌으면 앱 이름을 place-names.<언어>.json으로 옮기고 여기서 지운다
+  type Held = Record<string, { app: string; official: string }>;
+  const ids = new Set([...plannerPlaces, ...addedPlaces].map((p) => p.id));
+  const tables = [
+    [
+      "zh",
+      heldNames.zh as Held,
+      zh.places as Record<string, string>,
+      appZh as Record<string, string>,
+    ],
+    [
+      "ja",
+      heldNames.ja as Held,
+      ja.places as Record<string, string>,
+      appJa as Record<string, string>,
+    ],
+  ] as const;
+
+  it("중 7 · 일 6, 13개", () => {
+    expect(tables.map(([, held]) => Object.keys(held).length)).toEqual([7, 6]);
+  });
+
+  it.each(tables)(
+    "%s: 공식 이름이 적어 둔 값 그대로 있고, 앱 이름표에는 없다",
+    (_, held, official, app) => {
+      for (const [id, { app: name, official: was }] of Object.entries(held)) {
+        expect(ids.has(id), id).toBe(true);
+        expect(official[id], id).toBe(was);
+        expect(Object.hasOwn(app, id), id).toBe(false);
+        expect(name.trim(), id).toBe(name);
+        expect(name, id).not.toBe(was);
+        expect(/[ㄱ-ㆎ가-힣]/.test(name), `${id} ${name}`).toBe(false);
+      }
+    },
+  );
 });
