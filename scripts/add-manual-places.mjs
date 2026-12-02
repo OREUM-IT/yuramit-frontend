@@ -14,6 +14,8 @@
 //
 // 규칙(수집기 lib/tour-collect.ts와 같다):
 //   - id는 ctm<sha1(region|ko) 앞 8자리>: 같은 도시 · 같은 이름이면 다시 돌려도 같은 id라 두 번 들어가지 않는다(mergeAdded가 기존 id는 건너뛴다)
+//   - id는 처음 넣을 때 한 번만 계산하고, 그 뒤로는 저장된 id를 쓴다(이름 · 도시를 고쳐도 id는 그대로). id 원장(place-ledger.json)에서
+//     같은 장소로 합친 id는 남긴 장소로 보고, 뺀 id(묘비)는 되살리지 않는다(mergeAdded ledger). 새 id는 원장 끝에 붙인다(scripts/place-ledger.mjs)
 //   - 기존 장소(places.json + added-places.json)와 250m 안이거나, 1km 안에서 이름 글자쌍이 절반 넘게 겹치면 이미 있는 장소로 보고 넣지 않는다
 //   - 추천 체류는 범주의 기존 중앙값, 출처에 「좌표 수기 입력(지도 검증 필요)」을 적는다. 좌표는 관광정보가 아니라 사람이 적은 값이다
 //   - 권역은 그 도시 장소의 권역, 장소가 아직 없는 도시(김포 · 부천 · 광명)는 regions.json 권역 도시 목록에서. 그 도시는 regions.json cities에 en · lat · lng가 있어야 한다
@@ -21,8 +23,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeAdded } from "./add-popular-places.mjs";
+import { mergeAdded, retiredLine } from "./add-popular-places.mjs";
 import { cleanSource } from "./clean-place-sources.mjs";
+import { appendActive, LEDGER_FILE } from "./place-ledger.mjs";
 
 // lib/tour-popular.ts의 SAME_SPOT_M · NEAR_SPOT_M · NEAR_SPOT_OVERLAP · meters · spotName · nameOverlap와 같다
 // (그 모듈은 플래너 데이터를 끌어와 node가 바로 못 읽는다)
@@ -254,6 +257,7 @@ function main() {
     signgu: read("signgu.json"),
     regions: read("regions.json"),
     details: read("place-details.json"),
+    ledger: read(LEDGER_FILE),
   };
   const base = read("places.json");
   const pool = [...base, ...files.added];
@@ -269,12 +273,13 @@ function main() {
       `  - ${s.row.region} ${s.row.ko}: ${s.reason}${s.id ? ` (${s.id})` : ""}`,
     );
   const merged = mergeAdded(places, files);
+  for (const r of merged.retired) console.log(retiredLine(r));
   for (const id of merged.newIds) {
     const p = merged.added.find((x) => x.id === id);
     console.log(`  + ${id} ${p.ko} (${p.locKo} · ${p.cat})`);
   }
   console.log(
-    `표 ${rows.length}행 · 건너뜀 ${skipped.length} · 추가 장소 ${files.added.length} → ${merged.added.length}곳 (이번 ${merged.newIds.length}곳)`,
+    `표 ${rows.length}행 · 건너뜀 ${skipped.length + merged.retired.length} · 추가 장소 ${files.added.length} → ${merged.added.length}곳 (이번 ${merged.newIds.length}곳)`,
   );
   if (dry || merged.newIds.length === 0) {
     console.log(dry ? "--dry: 파일은 그대로" : "새 장소가 없어 파일은 그대로");
@@ -286,6 +291,7 @@ function main() {
   write("signgu.json", merged.signgu);
   write("regions.json", merged.regions);
   write("place-details.json", merged.details);
+  write(LEDGER_FILE, appendActive(files.ledger, merged.newIds));
   console.log("썼다. npm run format 을 돌려 포맷을 맞추세요");
 }
 

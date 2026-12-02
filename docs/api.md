@@ -166,6 +166,26 @@ const tfi = await api<TfiResponse>("/api/v1/tfi", {
 
 수기 목록(`scripts/data/popular-manual.csv`)은 키가 없을 때의 대체 목록이고 모두 플래너 장소 id다(빌드가 id · 도시 · 숙박 아님을 확인). yuramit-analytics의 짝은 데이터랩 교차표 `age_upgrade/data/datalab_place_crosswalk.csv`(데이터랩 이름 → 장소 id)와 `analysis/popular_match.csv`(같은 대조표)다. 2026-10-04 점검: 데이터랩 전국 70곳 중 장소가 있는 곳은 규칙 ①로 모두 이어지고 3곳만 ⓞ에 적었다(영화관 · 골프장 7곳은 장소가 없고 넣지 않는다).
 
+### 플래너 장소 상세 `GET /api/planner/places/[id]?locale=`
+
+장소 시트의 무거운 필드(설명 · 사진 · 중 · 일 이름 · 좌표 근거 · 카카오 장소 URL, `features/planner/data/place-details.json`) 한 곳.
+`?locale=`을 붙이면 그 언어로 옮긴 표시 값(`view`)을 함께 준다(`docs/i18n.md`). 데이터는 빌드에 든 JSON이라 외부 호출이 없다(신규 관광지 `kto:`만 아래 「신규 관광지」).
+
+id 원장(`features/planner/data/place-ledger.json`, 2026-12-02 웹 전체 이력으로 시작한 4,987개)에 있는 id에는 404를 주지 않는다.
+원장 규칙은 `scripts/place-ledger.mjs` 머리 주석에 있다(id는 바꾸지 않고, 원장은 줄지 않는다).
+
+| id                                                         | 응답                                                  |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| 지금 장소(원장 `active`)                                   | 200, 그 장소의 상세                                   |
+| 같은 장소로 합쳐 뺀 옛 id(`merged`, `place-aliases.json`)  | 200, 남긴 장소의 상세(남긴 장소 id로 부른 것과 같다)  |
+| 아주 뺀 장소(`removed`, 묘비 `place-tombstones.json` 42곳) | 410 `{ "message": "removed", "reason", "removedAt" }` |
+| 원장에 없는 id                                             | 404 `{ "message": "not found" }`                      |
+
+- 화면(`use-place-detail.ts`)은 2xx가 아니면 칸을 비운다(404와 410을 가르지 않는다). 뺀 장소는 저장된 코스 · 플랜에서 지금처럼 조용히 빠지고(`course-store.ts` `withKnownPlaces`),
+  새 안내 화면은 두지 않는다(2026-12-02 결정)
+- 옛 id로 연 주소(`/planner?place=<옛 id>`, ME 「저장한 장소」 링크 포함)는 지도 탭이 남긴 장소의 시트를 연다(`PlannerMapTab.tsx`, `canonicalPlaceId`)
+- 원장의 모든 id를 이 Route Handler로 불러 보는 테스트가 `app/api/planner/places/[id]/route.test.ts`에 있다
+
 ### 신규 관광지 `kto:<contentid>` · `GET /api/tour/spot?id=`
 
 앱 장소 데이터(`places.json`)에 없는 한국관광공사 관광지. 홈 인기 관광지가 이름 · 위치로도 앱 장소를 못 찾을 때 만든다(`features/planner/kto-place.ts`).

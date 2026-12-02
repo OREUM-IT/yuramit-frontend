@@ -22,6 +22,7 @@ import {
 import { BADGE_KEYS, type BadgeKey, hasBadge, zoneLabel } from "./badges";
 import { CategoryIcon } from "./CategoryIcon";
 import {
+  canonicalPlaceId,
   type PlannerPlace,
   placesInScope,
   REGION_CENTER,
@@ -109,11 +110,15 @@ export function PlannerMapTab({ scope, initialPlace }: PlannerMapTabProps) {
   const [badge, setBadge] = useState<BadgeKey | null>(null);
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(INITIAL_ROWS);
+  // ?place=의 옛 id(합쳐서 뺀 장소, data/place-aliases.json)는 남긴 장소로 연다. 아주 뺀 장소(묘비)는 지금처럼 열지 않는다.
+  // 시트를 닫을 때 돌아갈 자리(returnFromSheet)는 받은 주소 그대로(initialPlace)와 맞춘다
+  const initialId =
+    initialPlace === undefined ? undefined : canonicalPlaceId(initialPlace);
   // 신규 관광지는 기억해 두기 전(링크로 바로 연 때)이라도 고른다. 아래에서 받아 기억하면 시트가 열린다
   const [selectedId, setSelectedId] = useState<string | null>(
-    initialPlace &&
-      (isKtoId(initialPlace) || scopePlaces.some((p) => p.id === initialPlace))
-      ? initialPlace
+    initialId &&
+      (isKtoId(initialId) || scopePlaces.some((p) => p.id === initialId))
+      ? initialId
       : null,
   );
   // 「더 보기」 뒤 초점을 옮길 첫 새 행
@@ -221,10 +226,8 @@ export function PlannerMapTab({ scope, initialPlace }: PlannerMapTabProps) {
 
   // 기억해 두지 않은 신규 관광지를 링크(?place=kto:…)로 열면 서버에서 받아 기억한다(키가 없거나 못 찾으면 열지 않는다)
   const missingSpot =
-    initialPlace &&
-    isKtoId(initialPlace) &&
-    !extras.some((p) => p.id === initialPlace)
-      ? initialPlace
+    initialId && isKtoId(initialId) && !extras.some((p) => p.id === initialId)
+      ? initialId
       : null;
   useEffect(() => {
     if (!missingSpot) return;

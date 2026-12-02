@@ -8,6 +8,7 @@
 // 사용법 (build-planner.mjs · add-popular-places.mjs · add-manual-places.mjs 뒤에 돌린다. 여러 번 돌려도 같다):
 //   node scripts/merge-same-places.mjs [--dry]
 //   node scripts/build-citytour.mjs <Tour-Navigator-App/data/citytour.json>   # 경유지 id가 바뀌므로 다시 만든다
+//   node scripts/place-ledger.mjs   # 합친 drop id를 id 원장(place-ledger.json)에 merged로 적는다(원장 행은 지우지 않는다)
 //   npm run format
 //
 // 하는 일:

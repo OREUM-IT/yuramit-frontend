@@ -276,6 +276,11 @@ data-server 합치기 (`scripts/data-server.mjs`)
   모으는 규칙은 `lib/tour-collect.ts`(`docs/api.md` 「인기 관광지 모으기」), 파일에 합치는 것은 `scripts/add-popular-places.mjs`. yuramit-analytics 저장소 `tools/add_popular_places.py`와 같은 규칙 · 같은 id라 두 저장소의 장소 표가 같게 늘어난다.
   갱신은 dev 서버를 띄우고 `node scripts/add-popular-places.mjs`(인기 관광지) · `--source odii`(오디 해설 관광지) · `--source citytour`(시티투어 경유지 중 앱에 없는 관광지, 2026-10-03) · `--source related`(연관 관광지 전수 재조사: 시군구마다 「함께 많이 가는 관광지」 전체 목록, 2026-10-03) → `npm run format` → `node scripts/build-citytour.mjs <원천>`(노선 `placeIds`가 새 장소까지 잇게). 이미 있는 id는 다시 넣지 않는다
   관광공사 키 없이 사람이 좌표를 적은 표(`scripts/data/citytour-manual-places.csv`)로도 넣는다(장소가 없던 도시 김포 · 부천 · 광명은 `regions.json` 권역 도시 목록에서 권역을 찾고, `cities`에 en · 중심 좌표를 적어 두었다. 2026-10-03 EG투어버스 경유지 10곳. `nearOk=1` 열은 기존 장소 250m 안이어도 사람이 다른 곳으로 확인한 이웃 장소 — 벽화골목 옆 종포해양공원 등 7곳. 연관 관광지 표 `scripts/data/related-manual-places.csv`(기존 연관 관광지 행의 설명에 이름이 나오지만 앱에 없는 곳, 언급 2회 이상에서 위치가 확실한 63곳, `source` 열로 출처 문구를 바꾼다)과 혼잡도 관광지 표 `scripts/data/crowd-manual-places.csv`(집중률 관광지와 같은 명단인 데이터랩 인기 관광지 연령대별 순위에서 앱에 없던 7곳: 삽교호관광지 · 동탄호수공원 · 헌인릉 · 국립과천과학관 · 비발디파크 오션월드 · 궁평항 · 대명포구)도 같은 스크립트로 넣었다): `node scripts/add-manual-places.mjs` → id `ctm<sha1(도시|이름) 8자리>`, 기존 장소와 250m 안(또는 1km 안 이름 절반 겹침)이면 넣지 않고, 출처에 「좌표 수기 입력(지도 검증 필요)」을 적는다(2026-10-03, 시티투어 경유지 85곳). `docs/api.md` 「시티투어 경유지 관광지」
+- 장소 id 원장(`features/planner/data/place-ledger.json`, 2026-12-02): develop · main에 한 번이라도 들어간 플래너 장소 id를 모두 적는다(행 `id` · `status` · `aliasOf` · `firstSeen` · `reason`).
+  웹 전체 이력으로 시작한 4,987개 = 지금 장소 4,855(`active`) + 같은 장소로 합친 90(`merged`, `place-aliases.json`) + 아주 뺀 42(`removed`, 묘비 `place-tombstones.json`: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5).
+  id는 저장된 값이라 이름 · 도시로 다시 계산하지 않고, 원장은 줄지 않는다(새 id는 끝에 붙인다). 장소를 더하거나 합치거나 뺀 뒤 `node scripts/place-ledger.mjs`로 원장을 맞춘다
+  (추가 장소 스크립트는 새 id를 스스로 붙이고, 합치거나 뺀 id는 다시 넣지 않는다). `features/planner/data.test.ts`가 원장 · 장소 · 별명 · 묘비가 서로 맞는지와
+  기준 브랜치(CI는 PR의 기준 브랜치를 받아 둔다)에 있던 id가 빠지지 않았는지를 검사한다. 장소 상세 API의 응답은 `docs/api.md` 「플래너 장소 상세」
 - 신규 관광지(`kto:<contentid>`): `places.json`에 없는 한국관광공사 관광지. 홈 인기 관광지가 이름 · 위치로도 앱 장소를 못 찾을 때 만들고,
   브라우저가 localStorage `tn.extraPlaces`(`features/planner/extra-places.ts`)에 같은 필드로 기억해 지도 · 장소 시트 · 코스가 앱 장소처럼 쓴다.
   무거운 필드 · 장소 시트 칸은 서버가 한국관광공사 공통정보로 만든다(`lib/tour-spot.ts`, `docs/api.md` 「신규 관광지」)

@@ -1,5 +1,9 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import themePlaces from "../course/data/places.json";
 import addedPlaces from "./data/added-places.json";
+import placeLedger from "./data/place-ledger.json";
 import {
   canonicalPlaceId,
   CITY_GROUPS,
@@ -11,6 +15,8 @@ import {
   PLANNER_PLACES,
 } from "./data";
 import { BADGE_KEYS, hasBadge } from "./badges";
+import { parseCourse, withKnownPlaces } from "./course-store";
+import { PLACE_TOMBSTONES } from "./place-tombstones";
 import { sortPlaces } from "./list-order";
 import {
   CITY_HUBS,
@@ -398,4 +404,229 @@ describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목�
     expect(list[at("분황사")].popRank).toBe(50);
     expect(at("경주중앙시장")).toBeLessThan(at("분황사"));
   });
+});
+
+// id 원장(data/place-ledger.json, scripts/place-ledger.mjs): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
+// 웹 전체 이력(2026-09-25 첫 커밋 ~ 2026-12-02 77d85d3)으로 시작했다: 4,987개 = 장소 4,855 + 합친 90 + 아주 뺀 42.
+// id는 바꾸지 않고, 원장은 줄지 않는다. 장소를 빼면 별명(place-aliases.json)이나 묘비(place-tombstones.json)가 남아야 한다
+type LedgerRow = {
+  id: string;
+  status: "active" | "merged" | "removed";
+  aliasOf: string;
+  firstSeen: string;
+  reason: string;
+};
+const LEDGER = placeLedger as readonly LedgerRow[];
+/** 시작 원장(앞 4,987행)의 id를 줄바꿈으로 이은 sha256. 앞 행을 지우거나 id를 바꾸면 달라진다 */
+const SEED = {
+  count: 4987,
+  sha256: "ff1ddd40dfadfa60ad0881110c35032c0c8c710e08adcc50ff8ef6fc1443dea5",
+};
+/** 장소 id 꼴(PoC 접두어 · 수기 ctm<해시> · 인기 관광지 pop<contentid> · 오디 odii<tid>) */
+const PLACE_ID =
+  /^(?:(?:ro|nax|rs|ctt|ctu|na|kdx?|jdx?|bcx?|gjx?|gzx?|ywx?)\d+[a-c]?|ctm[0-9a-f]{8}|pop\d+|odii\d+)$/;
+
+/**
+ * 비교할 기준 브랜치(PR이면 GITHUB_BASE_REF, 아니면 develop)의 원격 추적 ref. 없으면(얕은 체크아웃 · git 없음) null.
+ * CI는 체크아웃 뒤 기준 브랜치를 받아 둔다(.github/workflows/ci.yml). PLACE_LEDGER_BASE로 다른 ref를 줄 수 있다
+ */
+function findBaseRef(): string | null {
+  const refs = [
+    process.env.PLACE_LEDGER_BASE,
+    process.env.GITHUB_BASE_REF && `origin/${process.env.GITHUB_BASE_REF}`,
+    "origin/develop",
+  ].filter((r): r is string => !!r);
+  for (const ref of refs) {
+    try {
+      execFileSync(
+        "git",
+        ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`],
+        {
+          stdio: "ignore",
+        },
+      );
+      return ref;
+    } catch {
+      // 다음 후보
+    }
+  }
+  return null;
+}
+
+/** 기준 ref의 플래너 데이터 JSON. 그 ref에 파일이 없으면 null */
+function baseJson<T>(ref: string, file: string): T | null {
+  try {
+    return JSON.parse(
+      execFileSync(
+        "git",
+        ["show", `${ref}:src/features/planner/data/${file}`],
+        {
+          encoding: "utf8",
+          maxBuffer: 1 << 28,
+          stdio: ["ignore", "pipe", "ignore"],
+        },
+      ),
+    ) as T;
+  } catch {
+    return null;
+  }
+}
+
+describe("장소 id 원장(place-ledger.json)", () => {
+  const ledgerIds = LEDGER.map((r) => r.id);
+  const activeIds = new Set(PLANNER_PLACES.map((p) => p.id));
+  const aliasIds = new Set(Object.keys(PLACE_ALIASES));
+  const tombIds = new Set(Object.keys(PLACE_TOMBSTONES));
+
+  it("행 꼴: id가 겹치지 않고, 상태 · 처음 들어간 날 · 별명 · 까닭이 맞는 꼴이다", () => {
+    expect(new Set(ledgerIds).size).toBe(LEDGER.length);
+    for (const r of LEDGER) {
+      expect(r.id, r.id).toMatch(PLACE_ID);
+      expect(["active", "merged", "removed"], r.id).toContain(r.status);
+      expect(r.firstSeen, r.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(r.aliasOf !== "", r.id).toBe(r.status === "merged");
+      expect(r.reason !== "", r.id).toBe(r.status !== "active");
+    }
+  });
+
+  it("시작 원장 4,987개(웹 전체 이력)는 지우거나 바꾸지 않고, 새 id는 끝에 붙는다", () => {
+    expect(LEDGER.length).toBeGreaterThanOrEqual(SEED.count);
+    const seed = ledgerIds.slice(0, SEED.count);
+    expect(createHash("sha256").update(seed.join("\n")).digest("hex")).toBe(
+      SEED.sha256,
+    );
+  });
+
+  it("원장 id는 장소 · 별명 · 묘비 중 정확히 한 곳에만 있고, 그 자리가 원장 상태와 같다", () => {
+    const where = (id: string) =>
+      [
+        activeIds.has(id) && "active",
+        aliasIds.has(id) && "merged",
+        tombIds.has(id) && "removed",
+      ].filter(Boolean);
+    const wrong = LEDGER.filter(
+      (r) => where(r.id).length !== 1 || where(r.id)[0] !== r.status,
+    ).map(
+      (r) =>
+        `${r.id}: 원장 ${r.status}, 데이터 ${where(r.id).join("+") || "없음"}`,
+    );
+    expect(wrong).toEqual([]);
+    // 거꾸로 장소 · 별명 · 묘비의 id는 모두 원장에 있다(새 장소는 scripts/place-ledger.mjs로 원장 끝에 붙인다)
+    const known = new Set(ledgerIds);
+    const unknown = [...activeIds, ...aliasIds, ...tombIds].filter(
+      (id) => !known.has(id),
+    );
+    expect(unknown).toEqual([]);
+    const count = (st: LedgerRow["status"]) =>
+      LEDGER.filter((r) => r.status === st).length;
+    expect([count("active"), count("merged"), count("removed")]).toEqual([
+      activeIds.size,
+      aliasIds.size,
+      tombIds.size,
+    ]);
+  });
+
+  it("합친 id는 원장의 aliasOf와 같은 장소(active)로 이어지고, 별명은 한 번에 닿는다(연쇄 없음)", () => {
+    for (const r of LEDGER.filter((x) => x.status === "merged")) {
+      expect(PLACE_ALIASES[r.id], r.id).toBe(r.aliasOf);
+      expect(activeIds.has(r.aliasOf), r.id).toBe(true);
+    }
+  });
+
+  it("묘비에는 이름 · 까닭 · 뺀 날 · 커밋이 있고, 원장 까닭과 같다", () => {
+    const reason = new Map(LEDGER.map((r) => [r.id, r.reason]));
+    for (const [id, t] of Object.entries(PLACE_TOMBSTONES)) {
+      expect(t.ko, id).not.toBe("");
+      expect(t.reason, id).toBe(reason.get(id));
+      expect(t.removedAt, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(t.removedIn, id).toMatch(/^[0-9a-f]{7,40}$/);
+    }
+  });
+
+  it("?place= 딥링크 · 북마크의 옛 id: 합친 id는 남긴 장소로 풀리고, 뺀 id는 장소가 아니다", () => {
+    for (const r of LEDGER) {
+      if (r.status === "merged") {
+        expect(canonicalPlaceId(r.id), r.id).toBe(r.aliasOf);
+        expect(findPlace(r.id)?.id, r.id).toBe(r.aliasOf);
+        expect(isPlannerPlace(r.id), r.id).toBe(true);
+      } else if (r.status === "removed") {
+        expect(canonicalPlaceId(r.id), r.id).toBe(r.id);
+        expect(findPlace(r.id), r.id).toBeUndefined();
+        expect(isPlannerPlace(r.id), r.id).toBe(false);
+      } else {
+        expect(findPlace(r.id)?.id, r.id).toBe(r.id);
+      }
+    }
+  });
+
+  it("저장된 코스 · 플랜은 뺀 id를 조용히 빼고, 합친 id는 남긴 장소로 바꾼다(같은 장소는 하나)", () => {
+    const merged = LEDGER.filter((r) => r.status === "merged");
+    const removed = LEDGER.filter((r) => r.status === "removed");
+    const kept = [...new Set(merged.map((r) => r.aliasOf))];
+    const course = withKnownPlaces(
+      parseCourse(
+        JSON.stringify({
+          city: "서울",
+          placeIds: [...removed, ...merged].map((r) => r.id),
+        }),
+      ),
+      isPlannerPlace,
+      canonicalPlaceId,
+    );
+    expect(course.placeIds).toEqual(kept);
+    expect(
+      withKnownPlaces(
+        parseCourse(
+          JSON.stringify({ city: "서울", placeIds: removed.map((r) => r.id) }),
+        ),
+        isPlannerPlace,
+        canonicalPlaceId,
+      ),
+    ).toMatchObject({ placeIds: [], city: null });
+  });
+
+  it("테마 코스 장소 id(스탬프 · 저장 키)는 모두 원장에 있고, 합친 4곳(kdx10 · kdx47 · jdx50 · bcx30)은 테마 층이 그대로 가진다", () => {
+    const status = new Map(LEDGER.map((r) => [r.id, r]));
+    const ids = Object.values(themePlaces).flatMap((list) =>
+      list.map((p) => p.id),
+    );
+    expect(ids.filter((id) => !status.has(id))).toEqual([]);
+    const merged = ids.filter((id) => status.get(id)?.status !== "active");
+    expect(merged.sort()).toEqual(["bcx30", "jdx50", "kdx10", "kdx47"]);
+    for (const id of merged)
+      expect(activeIds.has(status.get(id)!.aliasOf), id).toBe(true);
+  });
+
+  const baseRef = findBaseRef();
+  it.skipIf(!baseRef)(
+    `기준 브랜치(${baseRef ?? "없음"})에 있던 장소 id는 별명 · 묘비 없이 빠지지 않고, 원장 행은 그대로 앞에 남는다`,
+    () => {
+      const ref = baseRef!;
+      const idsOf = (file: string) =>
+        (baseJson<{ id: string }[]>(ref, file) ?? []).map((p) => p.id);
+      const baseLedger = baseJson<LedgerRow[]>(ref, "place-ledger.json") ?? [];
+      const baseIds = new Set([
+        ...idsOf("places.json"),
+        ...idsOf("added-places.json"),
+        ...Object.keys(
+          baseJson<Record<string, string>>(ref, "place-aliases.json") ?? {},
+        ),
+        ...Object.keys(
+          baseJson<Record<string, unknown>>(ref, "place-tombstones.json") ?? {},
+        ),
+        ...baseLedger.map((r) => r.id),
+      ]);
+      expect(baseIds.size).toBeGreaterThan(0);
+      const known = new Set(ledgerIds);
+      const lost = [...baseIds].filter(
+        (id) =>
+          !known.has(id) ||
+          !(activeIds.has(id) || aliasIds.has(id) || tombIds.has(id)),
+      );
+      expect(lost).toEqual([]);
+      expect(ledgerIds.slice(0, baseLedger.length)).toEqual(
+        baseLedger.map((r) => r.id),
+      );
+    },
+  );
 });

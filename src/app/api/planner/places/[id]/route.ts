@@ -1,4 +1,4 @@
-import { findPlace } from "@/features/planner/data";
+import { canonicalPlaceId, findPlace } from "@/features/planner/data";
 import details from "@/features/planner/data/place-details.json";
 import {
   k100Sentence,
@@ -15,6 +15,7 @@ import {
 } from "@/features/translations/text";
 import { loadAppPlaceNames } from "@/features/names/server";
 import { isKtoId } from "@/features/planner/kto-place";
+import { findTombstone } from "@/features/planner/place-tombstones";
 import { locales } from "@/i18n/locales";
 import { ktoDetailResponse } from "@/lib/tour-spot";
 
@@ -23,8 +24,12 @@ import { ktoDetailResponse } from "@/lib/tour-spot";
 // (features/planner/use-place-detail.ts). 데이터는 빌드에 들어 있는 JSON이라 외부 호출은 없다.
 // ?locale=<언어>를 붙이면 그 언어로 옮긴 설명 · 운영시간 · 좌표 기준(view)을 함께 돌려준다.
 // 번역 표(features/translations)도 무거워 여기서만 읽는다(docs/i18n.md)
+// id 원장(features/planner/data/place-ledger.json)에 있는 id에는 404를 주지 않는다(route.test.ts):
+// 합쳐서 뺀 옛 id(place-aliases.json)는 남긴 장소의 상세를, 아주 뺀 장소(place-tombstones.json)는 410과 사유를 준다
 const DETAILS = details as Readonly<Record<string, PlannerPlaceDetail>>;
 const APP_NAMES = placeNamesEn as Readonly<Record<string, string>>;
+// 배포마다 바뀔 수 있어 immutable은 쓰지 않는다
+const CACHE_CONTROL = "public, max-age=3600, s-maxage=86400";
 
 function viewOf(
   id: string,
@@ -71,13 +76,25 @@ export async function GET(
       id,
       new URL(request.url).searchParams.get("locale"),
     );
-  if (!Object.hasOwn(DETAILS, id))
-    return Response.json({ message: "not found" }, { status: 404 });
-  const detail = DETAILS[id];
+  const placeId = canonicalPlaceId(id);
+  if (!Object.hasOwn(DETAILS, placeId)) {
+    const removed = findTombstone(id);
+    return removed
+      ? Response.json(
+          {
+            message: "removed",
+            reason: removed.reason,
+            removedAt: removed.removedAt,
+          },
+          { status: 410, headers: { "Cache-Control": CACHE_CONTROL } },
+        )
+      : Response.json({ message: "not found" }, { status: 404 });
+  }
+  const detail = DETAILS[placeId];
   const locale = new URL(request.url).searchParams.get("locale");
   const view =
     locale && (locales as readonly string[]).includes(locale)
-      ? viewOf(id, detail, locale, await loadAppPlaceNames(locale))
+      ? viewOf(placeId, detail, locale, await loadAppPlaceNames(locale))
       : null;
   // 번역이 빠진 곳이 생겨도 한국어 원문을 외국어 화면에 보내지 않는다(테스트가 막지만 한 번 더)
   if (view && locale !== "ko") {
@@ -85,9 +102,6 @@ export async function GET(
     if (view.hours && hasHangul(view.hours)) view.hours = undefined;
   }
   return Response.json(view ? { ...detail, view } : detail, {
-    headers: {
-      // 배포마다 바뀔 수 있어 immutable은 쓰지 않는다
-      "Cache-Control": "public, max-age=3600, s-maxage=86400",
-    },
+    headers: { "Cache-Control": CACHE_CONTROL },
   });
 }
