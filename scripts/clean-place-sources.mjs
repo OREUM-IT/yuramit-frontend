@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 장소 시트 「좌표 기준」 줄(place-details.json src)에서 작업 기록을 지운다(2026-10-04 사용자 요청).
 //   지우는 것: 작업 날짜, 「사용자 요청」, 「지도 검증 필요」 · 「확인 필요」, 노선 표기 · 언급 횟수 같은 대조 메모, 「정정」
 //   남기는 것: 출처 종류(국가유산 보물 소재지(보물 n건) · 열린관광지(연도 선정) · 시티투어 경유지(n개 노선) …), 좌표 근거(주소 기준 좌표), 대략 위치
@@ -10,6 +12,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const DETAILS = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -55,6 +58,10 @@ export function cleanSource(text) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/clean-place-sources.mjs",
+    "places/details.jsonl의 좌표 기준 문구(src)를 고치고 make places",
+  );
   const dry = process.argv.includes("--dry");
   const details = JSON.parse(readFileSync(DETAILS, "utf8"));
   let changed = 0;

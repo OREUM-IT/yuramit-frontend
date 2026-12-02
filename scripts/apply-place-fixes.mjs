@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 장소의 도시 · 좌표 · 이름을 수정 표(scripts/data/place-fixes.csv)대로 고친다(2026-10-04 점검).
 //   열: id · city(새 도시, 비면 그대로) · lat · lng(새 좌표, 비면 그대로) · reason(고친 까닭)
 //       ko · en(새 이름, 비면 그대로) · zh · ja · es(앱이 옮긴 이름 표 translations/data/place-names.*, 비면 그대로)
@@ -14,7 +16,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(ROOT, "src/features/planner/data");
@@ -89,6 +92,10 @@ export function placeCounts(places) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/apply-place-fixes.mjs",
+    "make place-fix ID=<id> FIELD=coord|name|region SET='{…}' SOURCE=… EVIDENCE=… (was는 지금 값으로 채운다)",
+  );
   const dry = process.argv.includes("--dry");
   const read = (f) => JSON.parse(readFileSync(resolve(DATA, f), "utf8"));
   const fixes = parseCsv(

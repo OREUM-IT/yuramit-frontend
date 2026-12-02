@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 같은 장소가 두 번 들어간 쌍(scripts/data/same-places.csv: keep · drop · reason)을 하나로 합친다.
 // 전수 점검 2026-10-03: 같은 도시 · 같은 이름(정규화) 5쌍, 전용 화면 묶음 ↔ 전국 목록 14쌍(build-planner.mjs가 pickCity만 뺐던 것),
 // 전국 목록 안의 같은 장소(이름이 서로를 품고 좌표 700m 안, 눈으로 확인) 47쌍.
@@ -22,7 +24,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./add-manual-places.mjs";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
+import { withDroppedNames } from "./apply-place-ledger.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CSV = resolve(ROOT, "scripts/data/same-places.csv");
@@ -131,20 +135,8 @@ export function mergeNames(official, app, keepId, dropId) {
   }
 }
 
-/**
- * 고유명사 영어 표(names.en.json, 한국어 → 영어)에 뺀 장소의 이름을 더한다. 설명 글 · 시티투어 경로에 그 이름이 남아 있어
- * 번역(text.ts nameEn: 플래너 장소 이름 → 이 표)이 끊기지 않게. 표에 이미 있거나 영어 이름에 한글이 섞였으면 넣지 않는다(표 순서는 그대로, 새 이름은 뒤에)
- */
-export function withDroppedNames(names, dropped) {
-  const out = { ...names };
-  for (const p of dropped) {
-    const ko = (p.ko ?? "").trim();
-    const en = (p.en ?? "").trim();
-    if (!ko || !en || ko === en || /[가-힣]/.test(en) || out[ko]) continue;
-    out[ko] = en;
-  }
-  return out;
-}
+// withDroppedNames(뺀 장소 이름 → names.en.json)는 scripts/apply-place-ledger.mjs로 옮겼다(pull-places가 쓴다)
+export { withDroppedNames };
 
 /** 별명 표(drop → keep). 사슬(a → b, b → c)은 끝까지 따라간다 */
 export function withAliases(aliases, pairs) {
@@ -173,6 +165,10 @@ export function placeCounts(places, prev = {}) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/merge-same-places.mjs",
+    'make place-merge KEEP=<남길 id> DROP=<합칠 id> REASON="…" (별칭 · 값 옮기기 · id 키 층 다시 매기기를 함께 한다)',
+  );
   const pairs = readSamePlaces(readFileSync(CSV, "utf8"));
   const places = readJson(FILES.places);
   const added = readJson(FILES.added);

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 수기로 정리한 장소 목록(CSV)을 투어 플래너 추가 장소에 누적한다(관광공사 키 없이).
 //   scripts/data/citytour-manual-places.csv  시티투어 경유지 중 앱에 없는 관광지(lib/tour-collect.ts cityTourStops)를 사람이 골라 좌표를 적은 표
 //   scripts/data/related-manual-places.csv   기존 연관 관광지 행의 설명에 이름이 나오지만 앱에 없는 관광지(yuramit-analytics related_mentioned_missing)를 사람이 골라 적은 표
@@ -26,6 +28,8 @@ import { fileURLToPath } from "node:url";
 import { mergeAdded, retiredLine } from "./add-popular-places.mjs";
 import { cleanSource } from "./clean-place-sources.mjs";
 import { appendActive, LEDGER_FILE } from "./place-ledger.mjs";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 // lib/tour-popular.ts의 SAME_SPOT_M · NEAR_SPOT_M · NEAR_SPOT_OVERLAP · meters · spotName · nameOverlap와 같다
 // (그 모듈은 플래너 데이터를 끌어와 node가 바로 못 읽는다)
@@ -77,43 +81,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(ROOT, "src/features/planner/data");
 const DEFAULT_CSV = resolve(ROOT, "scripts/data/citytour-manual-places.csv");
 const DATE = "2026-10-03";
-
-/** 쉼표 · 큰따옴표를 다루는 작은 CSV 파서 */
-export function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-  const src = text.replace(/^﻿/, "");
-  for (let i = 0; i < src.length; i++) {
-    const c = src[i];
-    if (quoted) {
-      if (c === '"' && src[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && src[i + 1] === "\n") i++;
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += c;
-  }
-  if (cell !== "" || row.length > 0) {
-    row.push(cell);
-    rows.push(row);
-  }
-  const [head, ...body] = rows.filter((r) => r.some((v) => v !== ""));
-  return body.map((r) =>
-    Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])),
-  );
-}
 
 /** 수기 장소 id: ctm + sha1(도시|이름) 앞 8자리 */
 export function manualId(region, ko) {
@@ -248,6 +215,10 @@ export function manualPlaces(rows, pool, date = DATE, regions = []) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/add-manual-places.mjs",
+    "make place-add CSV=<표> APPLY=1 (수기 표는 places/manual/*.csv에 둔다. id는 한 번만 계산하고 원장과 겹치면 되살리기 · 재계산 규칙을 따른다)",
+  );
   const args = process.argv.slice(2);
   const dry = args.includes("--dry");
   const csvPath = resolve(args.find((a) => !a.startsWith("--")) ?? DEFAULT_CSV);

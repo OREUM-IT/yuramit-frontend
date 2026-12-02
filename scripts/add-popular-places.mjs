@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 인기 관광지(한국관광공사 집중률)에서 앱 장소 목록에 없는 곳을 투어 플래너 장소 데이터에 누적한다.
 //   src/features/planner/data/added-places.json   추가 장소(가벼운 필드, places.json 뒤에 이어 붙는다. data.ts)
 //   src/features/planner/data/signgu.json         추가 장소의 시군구 코드
@@ -24,6 +26,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { appendActive, LEDGER_FILE, retiredIds } from "./place-ledger.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const DATA = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -126,6 +129,10 @@ function arg(name, fallback) {
 }
 
 async function main() {
+  movedToYuramitData(
+    "scripts/add-popular-places.mjs",
+    "make place-add CSV=<표> APPLY=1 (인기 관광지 · 오디 · 시티투어 · 연관 관광지 후보는 표로 만들어 넣는다. 관광공사 장소 id는 pop<contentid>)",
+  );
   const base = arg("base", process.env.BASE_URL ?? "http://localhost:5173");
   const source = arg("source", "popular");
   const scope = arg("scope", "all");

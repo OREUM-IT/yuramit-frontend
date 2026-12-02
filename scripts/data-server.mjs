@@ -1,9 +1,9 @@
-// data-server(팀 데이터 정본) 장소 필드를 빌드에 합친다. scripts/build-planner.mjs · scripts/build-places.mjs가 함께 쓴다.
+// (멈춤) data-server(yuramit-data) 장소 필드를 PoC 빌드에 합치던 도구. 장소 정본 이관(2026-12, 6단계) 뒤로 장소는
+// yuramit-data에서 scripts/pull-places.mjs로 받으므로 이 합치기는 쓰지 않는다. 남은 쓰임은 멈춘 scripts/build-places.mjs뿐이고
+// 11단계에서 함께 지운다. 옛 폴더 이름 ../data-server로 되돌아가던 길은 지웠다.
 //
-// 원천: yuramit-data 리포(OREUM-IT/yuramit-data, 옛 data-server)의 data/derived/places.json ({count, places}, 3,118곳).
-//       필드 뜻은 yuramit-data docs/contract.md.
-// 경로: 스크립트 인자 → 환경변수 DATA_SERVER_DIR → 기본값 ../yuramit-data (이 리포 옆 클론. 없으면 옛 폴더 이름 ../data-server).
-//       places.json이 없으면 멈춘다.
+// 원천: yuramit-data 리포(OREUM-IT/yuramit-data)의 data/derived/places.json. 필드 뜻은 yuramit-data docs/contract.md.
+// 경로: 스크립트 인자 → 환경변수 DATA_SERVER_DIR → 기본값 ../yuramit-data (이 리포 옆 클론). places.json이 없으면 멈춘다.
 //
 // id로 합치는 필드 (나머지 필드와 순서는 Tour-Navigator-App 원천 그대로):
 //   - cat    ← catFinal  TourAPI 공식 분류로 교정한 값. 계약 문서가 「catApp 말고 catFinal을 쓴다」고 정했다
@@ -15,25 +15,18 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-/** data-server 폴더. 인자 → DATA_SERVER_DIR → root/../yuramit-data(없으면 root/../data-server) */
+/** data-server 폴더. 인자 → DATA_SERVER_DIR → root/../yuramit-data */
 export function resolveDataServerDir(root, arg) {
   const dir = resolve(
-    arg || process.env.DATA_SERVER_DIR || defaultDataServerDir(root),
+    arg || process.env.DATA_SERVER_DIR || resolve(root, "../yuramit-data"),
   );
   const file = resolve(dir, "data/derived/places.json");
   if (!existsSync(file))
     throw new Error(
       `data-server 장소 파일이 없습니다: ${file}\n` +
-        "yuramit-data(옛 data-server) 클론 경로를 스크립트 마지막 인자나 DATA_SERVER_DIR 환경변수로 주세요",
+        "yuramit-data 클론 경로를 스크립트 마지막 인자나 DATA_SERVER_DIR 환경변수로 주세요",
     );
   return dir;
-}
-
-/** 이 리포 옆 클론. 새 이름 yuramit-data가 없고 옛 이름 data-server로 클론해 둔 폴더만 있으면 그것을 쓴다 */
-function defaultDataServerDir(root) {
-  const dir = resolve(root, "../yuramit-data");
-  const legacy = resolve(root, "../data-server");
-  return !existsSync(dir) && existsSync(legacy) ? legacy : dir;
 }
 
 /** data-server 장소를 id로 찾는 Map과 만든 커밋(재현용) */

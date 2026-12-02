@@ -25,22 +25,23 @@ describe("같은 장소 통합(scripts/data/same-places.csv · merge-same-places
   const all = [...places, ...addedPlaces];
   const ids = new Set(all.map((p) => p.id));
 
-  it("표의 keep은 데이터에 있고 drop은 없다. drop → keep이 place-aliases.json과 같다", () => {
+  // 표(same-places.csv)와 데이터가 같은지 보던 테스트는 장소 정본 이관(6단계)으로 scripts/pull-places.test.ts(DATA_VERSION sha)로 바꿨다.
+  // 합치기 표는 이제 yuramit-data places/aliases.csv이고, 이 리포는 그 투영(place-aliases.json)을 받는다
+  it("표의 쌍은 모두 받은 별칭에 있다(이관 전 합친 쌍. 새 합치기는 yuramit-data에서)", () => {
     expect(pairs.length).toBeGreaterThan(0);
     for (const [keep, drop] of pairs) {
-      expect(ids.has(keep), keep).toBe(true);
       expect(ids.has(drop), drop).toBe(false);
-      expect(aliases[drop as keyof typeof aliases], drop).toBe(keep);
+      expect(aliases[drop as keyof typeof aliases], drop).toBe(
+        aliases[keep as keyof typeof aliases] ?? keep,
+      );
     }
-    expect(Object.keys(aliases).sort()).toEqual(
-      [...new Set(pairs.map(([, drop]) => drop))].sort(),
-    );
   });
 
-  it("뺀 장소는 상세 · 시군구 표에도 없고, 남긴 장소는 둘 다 있다", () => {
-    for (const [keep, drop] of pairs) {
+  it("합친 id는 상세 · 시군구 표에 없고, 남긴 장소는 둘 다 있다(받은 place-aliases.json)", () => {
+    for (const [drop, keep] of Object.entries(aliases)) {
       expect(drop in details, drop).toBe(false);
       expect(drop in signgu, drop).toBe(false);
+      expect(ids.has(keep), keep).toBe(true);
       expect(keep in details, keep).toBe(true);
       expect(keep in signgu, keep).toBe(true);
     }

@@ -1,7 +1,10 @@
 // 원천(파생 데이터/장소.csv)의 중 · 일 공식 명칭 가운데 그 장소가 아닌 값. 공식 명칭으로 쓰지 않고 앱이 옮긴 이름(place-names.<언어>.json)으로 떨어뜨린다.
 // 원천은 좌표로 가장 가까운 한국관광공사 다국어 항목을 붙여서, 근처 가게 · 시설(명동대성당 → 피부과) · 안에 든 시설(창경궁 → 홍화문) ·
 // 두 곳을 묶은 항목(궁남지 → 서동공원과 궁남지)이 들어온 곳이 있다(2026-10-01 일본어 장소명 점검). 한글이 섞인 값은 build-names.mjs가 따로 거른다.
-// scripts/build-names.mjs(이름표) · scripts/build-planner.mjs(place-details.json의 zh · ja)가 함께 쓴다. 값은 id → 왜 뺐는지.
+// 값은 id → 왜 뺐는지.
+// 장소 정본 이관(2026-12, 6단계) 뒤로 장소 부분은 멈췄다: 공식 중 · 일 이름(names/data places · place-details zh · ja)은 yuramit-data 정본
+// (nameZh · nameJa)에서 받고, 거르는 일도 그쪽이 한다. 이 목록은 받은 이름표에 틀린 공식 명칭이 다시 들어오지 않는지
+// scripts/official-name-fixes.test.ts가 보는 데만 쓴다(11단계에서 yuramit-data 검사로 옮기고 지운다)
 
 export const WRONG_OFFICIAL_NAMES = {
   ja: {

@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { currentSheet, diffSheet, toCsv } from "./names-sheet.mjs";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import {
+  currentSheet,
+  dataFixCommands,
+  diffSheet,
+  splitSheetEdits,
+  toCsv,
+} from "./names-sheet.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 
 describe("다국어 지명 검토 시트(scripts/names-sheet.mjs)", () => {
   const sheet = currentSheet();
@@ -51,5 +57,49 @@ describe("다국어 지명 검토 시트(scripts/names-sheet.mjs)", () => {
         { id: "p1", field: "ja", from: "寺", to: "お寺", official: false },
       ],
     });
+  });
+
+  it("받기는 둘로 나눈다: 웹 이름(도시 중 · 일 · 스페인어, 앱 번역)과 yuramit-data 정본 이름(장소 한 · 영, 도시 영어, 공식 명칭)", () => {
+    const s = splitSheetEdits({
+      cities: [
+        { ko: "가", field: "zh", from: "加", to: "伽" },
+        { ko: "가", field: "en", from: "Ga", to: "Gah" },
+      ],
+      places: [
+        { id: "p1", field: "ko", from: "절", to: "큰절", official: false },
+        {
+          id: "p1",
+          field: "en",
+          from: "Jeol",
+          to: "Keunjeol",
+          official: false,
+        },
+        { id: "p1", field: "zh", from: "寺", to: "佛寺", official: true },
+        { id: "p1", field: "ja", from: "寺", to: "お寺", official: false },
+        {
+          id: "p2",
+          field: "es",
+          from: "Templo",
+          to: "Templo B",
+          official: false,
+        },
+      ],
+    });
+    expect(s.cityNames.map((x) => x.field)).toEqual(["zh"]);
+    expect(s.cityEn.map((x) => x.to)).toEqual(["Gah"]);
+    expect(s.dataFixes).toEqual([
+      { id: "p1", set: { ko: "큰절", en: "Keunjeol" } },
+    ]);
+    expect(s.officialNames.map((x) => x.field)).toEqual(["zh"]);
+    expect(s.appNames.map((x) => `${x.id} ${x.field}`)).toEqual([
+      "p1 ja",
+      "p2 es",
+    ]);
+    expect(
+      dataFixCommands([{ id: "p1", set: { en: "Jeol's Gate" } }], "a.csv"),
+    ).toEqual([
+      "python -m pipeline.place_tools.fix --id 'p1' --field name --set '{\"en\":\"Jeol'\\''s Gate\"}' " +
+        "--source '웹 다국어 지명 검토 시트' --evidence '이름 고침 — 다국어 지명 검토 시트(a.csv)'",
+    ]);
   });
 });

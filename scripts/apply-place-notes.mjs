@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 이미 있는 장소의 설명 끝에 명단 문장을 붙인다(scripts/data/place-notes.csv, 2026-10-04).
 //   열: id · ko(붙일 한국어 문장) · en(붙일 영어 문장) · list(어느 명단인지: 식객 · 한식당100선 …)
 //   예: 허영만 만화 『식객』에 나온 식당, 「한국인이 사랑하는 오래된 한식당 100선」 선정 식당이 이미 장소로 들어 있을 때
@@ -13,7 +15,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(ROOT, "src/features/planner/data");
@@ -44,6 +47,10 @@ export function applyNotes(details, notes, aliases = {}) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/apply-place-notes.mjs",
+    "places/lists/notes.csv를 고치고 make places",
+  );
   const dry = process.argv.includes("--dry");
   const read = (f) => JSON.parse(readFileSync(resolve(DATA, f), "utf8"));
   const notes = parseCsv(

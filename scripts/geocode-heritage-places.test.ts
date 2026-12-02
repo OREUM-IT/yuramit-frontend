@@ -7,7 +7,7 @@ import {
   nameMatches,
   toCsv,
 } from "./geocode-heritage-places.mjs";
-import { parseCsv } from "./add-manual-places.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 
 const json = (documents: unknown[]) => Response.json({ documents });
 

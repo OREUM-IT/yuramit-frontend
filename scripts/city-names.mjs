@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // 도시 이름(5개 언어)을 한 표로 관리한다(scripts/data/city-names.csv, 2026-10-05).
 //   열: ko(도시 key, regions.json 도시 이름) · en · zh · ja · es · source(원천(PoC) · 앱 번역)
-//   - en → src/features/planner/data/regions.json cities[ko].en
-//   - zh · ja · es → src/features/names/data/<언어>.json cities[ko]
-//   - 표가 정답이다. 도시 이름을 고치거나 도시를 더하면 표만 고치고 이 스크립트를 돌린다(여러 번 돌려도 같다)
-//   - scripts/build-planner.mjs(regions.json)와 scripts/build-names.mjs(이름표)도 쓰기 전에 이 표를 다시 덮는다
+//   - zh · ja · es → src/features/names/data/<언어>.json cities[ko] (웹 몫. 이 스크립트가 쓴다)
+//   - en → src/features/planner/data/regions.json cities[ko].en. 장소 정본 이관(2026-12) 뒤로 regions.json의 도시는
+//     yuramit-data 도시 등록부(data/mapping/cities.json)에서 받는 정본이라 쓰지 않고 같은지만 본다(다르면 멈춘다).
+//     도시 영어 이름은 yuramit-data에서 고쳐 받은 뒤 이 표의 en도 같게 맞춘다
+//   - 도시 이름을 고치거나 도시를 더하면 표만 고치고 이 스크립트를 돌린다(여러 번 돌려도 같다)
+//   - scripts/build-names.mjs(이름표)도 쓰기 전에 이 표를 다시 덮는다
 //   - 표에 없는 도시, 빈 칸, 한글이 섞인 외국어 이름은 멈춘다(scripts/city-names.test.ts도 같은 것을 본다)
 //
 // 사용법:
@@ -13,7 +15,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TABLE = resolve(ROOT, "scripts/data/city-names.csv");
@@ -69,12 +71,25 @@ export function applyCityNames(regions, tables, rows) {
   return changed;
 }
 
+/** 표의 영어 이름이 받은 regions.json(정본 도시 등록부)과 다른 도시 */
+export function cityEnProblems(rows, cities) {
+  return rows
+    .filter((r) => cities[r.ko] && cities[r.ko].en !== r.en.trim())
+    .map(
+      (r) =>
+        `${r.ko}: en ${r.en.trim()} ≠ 받은 regions.json ${cities[r.ko].en} (도시 영어 이름은 yuramit-data data/mapping/cities.json이 정본)`,
+    );
+}
+
 function main() {
   const dry = process.argv.includes("--dry");
   const rows = loadCityNames();
   const regions = JSON.parse(readFileSync(REGIONS, "utf8"));
   const cities = regions.regions.flatMap((r) => r.cities);
-  const problems = cityNameProblems(rows, cities);
+  const problems = [
+    ...cityNameProblems(rows, cities),
+    ...cityEnProblems(rows, regions.cities),
+  ];
   if (problems.length > 0) {
     console.error(problems.join("\n"));
     process.exit(1);
@@ -85,10 +100,10 @@ function main() {
       JSON.parse(readFileSync(resolve(NAMES, `${l}.json`), "utf8")),
     ]),
   );
-  const n = applyCityNames(regions, tables, rows);
+  // regions.json(정본)은 쓰지 않는다: 빈 도시 표를 넘겨 이름표(zh · ja · es)만 덮는다
+  const n = applyCityNames({ cities: {} }, tables, rows);
   console.log(`도시 이름표 ${rows.length}행 · 바뀐 칸 ${n}`);
   if (dry) return console.log("--dry: 파일은 그대로");
-  writeFileSync(REGIONS, JSON.stringify(regions, null, 2) + "\n", "utf8");
   for (const [l, t] of Object.entries(tables))
     writeFileSync(
       resolve(NAMES, `${l}.json`),

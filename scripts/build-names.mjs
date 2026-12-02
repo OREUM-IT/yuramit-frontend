@@ -3,17 +3,19 @@
 //   src/features/names/data/zh.json · ja.json · es.json   { regions, cities, places }
 // 그 언어 화면일 때만 서버에서 불러온다(src/features/names/server.ts). 다른 언어 사용자에게는 싣지 않는다.
 //
+// 장소 정본 이관(2026-12, 6단계) 뒤로 장소 부분은 멈췄다. 장소 공식 이름(zh · ja의 places)은 yuramit-data 정본
+// (nameZh · nameJa)에서 scripts/pull-places.mjs로 받는다. 이 스크립트는 권역 · 도시 이름만 다시 만들고 places는 지금 파일 값을 그대로 둔다
+// (스페인어 places는 원천에 없어 비어 있다). 공식 명칭 거르기(official-name-fixes.mjs)도 yuramit-data가 한다.
+//
 // 사용법:
-//   node scripts/build-names.mjs <Tour Planner.dc.html> <파생 데이터 폴더>
+//   node scripts/build-names.mjs <Tour Planner.dc.html>
 //   npm run format   # JSON을 리포 포맷으로 맞춘다
 //
 // 원천 (Tour-Navigator-App, 원천 파일은 이 리포에 넣지 않는다):
 //   - Tour Planner.dc.html   REG(권역 zh · ja · es) · CITY_NAME(도시 zh · ja · es) · I18N.locs(도시 [zh, ja])
-//   - 파생 데이터/장소.csv   장소명(중문) · 장소명(일문). 한자 · 가나가 들어 있을 때만 적힌 공식 명칭(중문 832 · 일문 958곳)
 //
 // 규칙:
 //   - 값이 없으면 넣지 않는다(지어내지 않는다). 화면은 영어 → 한국어 순으로 떨어진다(src/features/names/names.ts)
-//   - 스페인어 장소 이름은 원천에 없어 넣지 않는다(화면은 영어 이름을 쓴다)
 //   - 도시는 regions.json의 도시(플래너 · 테마 · 시티투어가 쓰는 한국어 도시 이름)만 넣는다
 //   - 도시 이름은 마지막에 scripts/data/city-names.csv(사람이 관리하는 도시 이름표)로 덮는다(scripts/city-names.mjs)
 
@@ -22,62 +24,18 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { applyCityNames, loadCityNames } from "./city-names.mjs";
-import { isOfficialName } from "./official-name-fixes.mjs";
 
-const [plannerPath, derivedDir] = process.argv.slice(2);
-if (!plannerPath || !derivedDir) {
+const [plannerPath, ...rest] = process.argv.slice(2);
+if (!plannerPath || rest.length > 0) {
   console.error(
-    "사용법: node scripts/build-names.mjs <Tour Planner.dc.html> <파생 데이터 폴더>",
+    "사용법: node scripts/build-names.mjs <Tour Planner.dc.html>\n" +
+      "(장소 공식 이름은 yuramit-data에서 받는다: node scripts/pull-places.mjs)",
   );
   process.exit(1);
 }
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT_DIR = resolve(ROOT, "src/features/names/data");
-
-// ── CSV (scripts/build-planner.mjs와 같다) ─────────────────────────
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (quoted) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else quoted = false;
-      } else field += ch;
-    } else if (ch === '"') quoted = true;
-    else if (ch === ",") {
-      row.push(field);
-      field = "";
-    } else if (ch === "\n" || ch === "\r") {
-      if (ch === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else field += ch;
-  }
-  if (field !== "" || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows;
-}
-
-function readCsv(path) {
-  const text = readFileSync(path, "utf8").replace(/^﻿/, "");
-  const [header, ...body] = parseCsv(text).filter(
-    (r) => r.length > 1 || r[0] !== "",
-  );
-  return body.map((r) =>
-    Object.fromEntries(header.map((h, i) => [h, r[i] ?? ""])),
-  );
-}
 
 // ── Tour Planner.dc.html 상수 ───────────────────────────────────────
 const plannerLines = readFileSync(plannerPath, "utf8").split("\n");
@@ -115,7 +73,6 @@ const regionsData = JSON.parse(
   readFileSync(resolve(ROOT, "src/features/planner/data/regions.json"), "utf8"),
 );
 const cityKeys = Object.keys(regionsData.cities);
-const placeRows = readCsv(resolve(derivedDir, "장소.csv"));
 
 const LANGS = ["zh", "ja", "es"];
 const present = (v) => typeof v === "string" && v.trim() !== "";
@@ -139,15 +96,10 @@ for (const lang of LANGS) {
     if (name) cities[c] = name;
   }
 
-  const places = {};
-  const column = { zh: "장소명(중문)", ja: "장소명(일문)" }[lang];
-  if (column) {
-    // 한글이 섞인 값(예: 「カン톤市場夜市」)은 원천의 입력 실수, 다른 항목이 붙은 값(명동대성당 → 피부과)은 WRONG_OFFICIAL_NAMES(official-name-fixes.mjs).
-    // 둘 다 공식 명칭으로 쓰지 않는다(앱이 옮긴 이름 → 영어 이름으로 떨어진다)
-    for (const row of placeRows)
-      if (isOfficialName(lang, row.id, row[column]))
-        places[row.id] = row[column].trim();
-  }
+  // 장소 공식 이름은 정본에서 받은 값을 그대로 둔다(pull-places.mjs)
+  const places =
+    JSON.parse(readFileSync(resolve(OUT_DIR, `${lang}.json`), "utf8")).places ??
+    {};
 
   // 도시 이름은 사람이 관리하는 표(scripts/data/city-names.csv)가 원천 값을 덮는다(원천에 없는 도시 · 고친 이름)
   applyCityNames({ cities: {} }, { [lang]: { cities } }, loadCityNames());
@@ -160,6 +112,6 @@ for (const lang of LANGS) {
     lang,
     `권역 ${Object.keys(regions).length}/${REG.length}`,
     `도시 ${Object.keys(cities).length}/${cityKeys.length}`,
-    `장소 ${Object.keys(places).length}/${placeRows.length}`,
+    `장소 ${Object.keys(places).length}(받은 값 그대로)`,
   );
 }

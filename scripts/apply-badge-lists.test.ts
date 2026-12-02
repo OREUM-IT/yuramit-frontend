@@ -5,11 +5,12 @@ import {
   applyK100Details,
   k100Info,
   listIds,
-  parseCsv,
 } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 import addedPlaces from "../src/features/planner/data/added-places.json";
 import places from "../src/features/planner/data/places.json";
 import course from "../src/features/course/data/places.json";
+import aliases from "../src/features/planner/data/place-aliases.json";
 
 const read = (f: string) =>
   parseCsv(readFileSync(new URL(`./data/${f}`, import.meta.url), "utf8"));
@@ -21,6 +22,10 @@ const all = [...places, ...addedPlaces] as {
   k100: boolean;
   bf: boolean;
 }[];
+// 명단의 id를 받은 별칭으로 푼다. 명단 정본은 yuramit-data places/lists/*.csv이고 합치기(place-merge)는 그쪽 명단을 고친다.
+// 이 리포의 표(scripts/data)는 이관 전 기록이라, 뒤에 합친 장소는 남긴 장소로 읽는다
+const resolved = (ids: Set<string>) =>
+  new Set([...ids].map((id) => (aliases as Record<string, string>)[id] ?? id));
 
 describe("한국관광 100선 · 열린관광지 명단 → 배지", () => {
   it("100선은 2025~2026 100건, 대응 장소가 없는 건 제주올레길뿐", () => {
@@ -45,9 +50,15 @@ describe("한국관광 100선 · 열린관광지 명단 → 배지", () => {
     const k100 = listIds(k100Rows);
     const bf = listIds(bfRows);
     const ids = new Set(all.map((p) => p.id));
-    expect([...k100, ...bf].filter((id) => !ids.has(id))).toEqual([]);
-    expect(new Set(all.filter((p) => p.k100).map((p) => p.id))).toEqual(k100);
-    expect(new Set(all.filter((p) => p.bf).map((p) => p.id))).toEqual(bf);
+    expect(
+      [...resolved(k100), ...resolved(bf)].filter((id) => !ids.has(id)),
+    ).toEqual([]);
+    expect(new Set(all.filter((p) => p.k100).map((p) => p.id))).toEqual(
+      resolved(k100),
+    );
+    expect(new Set(all.filter((p) => p.bf).map((p) => p.id))).toEqual(
+      resolved(bf),
+    );
     for (const list of Object.values(course) as {
       id: string;
       k100: boolean;
@@ -94,7 +105,7 @@ describe("한국관광 100선 · 열린관광지 명단 → 배지", () => {
     const un = listIds(unRows);
     expect(
       new Set(all.filter((p) => (p as { un?: boolean }).un).map((p) => p.id)),
-    ).toEqual(un);
+    ).toEqual(resolved(un));
     // 오대산 월정사는 산사 7곳에 들지 않는다(옛 플래그)
     expect(un.has("nax521")).toBe(false);
   });

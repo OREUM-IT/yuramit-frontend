@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 원장(place-ledger.json)은 yuramit-data 정본에서 scripts/pull-places.mjs로 받는다.
+// 실행하면 안내만 내고 멈춘다. 내보낸 함수(retiredIds · appendActive · syncLedger)는 멈춘 추가 장소 스크립트와 테스트가 쓴다(11단계에서 지운다).
 // 투어 플래너 장소 id 원장(src/features/planner/data/place-ledger.json)을 장소 데이터에 맞춘다.
 // 원장은 develop · main에 한 번이라도 들어간 플래너 장소 id를 모두 적는다. 웹 전체 이력(2026-09-25 첫 커밋부터)으로 시작했다:
 // 4,987개 = 지금 장소 4,855(active) + 같은 장소로 합친 90(merged) + 아주 뺀 42(removed: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5)
@@ -22,6 +24,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(ROOT, "src/features/planner/data");
@@ -139,8 +142,12 @@ export function syncLedger(
 }
 
 async function main() {
+  movedToYuramitData(
+    "scripts/place-ledger.mjs",
+    "원장은 places/master.csv(id · status)와 aliases.csv다. 합치기는 make place-merge, 빼기는 묘비 행, 그 뒤 make places → web/planner/place-ledger.json으로 받는다",
+  );
   // add-*-places.mjs가 이 파일을 import하므로 CSV 파서는 실행할 때만 불러 순환 import를 피한다
-  const { parseCsv } = await import("./add-manual-places.mjs");
+  const { parseCsv } = await import("./lib/csv.mjs");
   const dry = process.argv.includes("--dry");
   const read = (f) => JSON.parse(readFileSync(resolve(DATA, f), "utf8"));
   const ledger = read(LEDGER_FILE);
