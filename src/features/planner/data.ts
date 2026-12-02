@@ -5,15 +5,14 @@ import placesData from "./data/places.json";
 import { REGION_KEYS, type RegionKey } from "./regions";
 
 // 투어 플래너의 장소와 장소로 계산하는 값(도시별 장소 수 · 도시 묶음 · 권역 가운데). 권역 · 도시 이름 · 관문 · 출발지는 regions.ts.
-// data/places.json: Tour-Navigator-App/체류시간 산정/체류시간_장소별.csv(체류 · 운영시간 · 플래그 · 배지)와
-//                   Tour Planner.dc.html DATA · 파생 데이터/장소.csv를 id로 합친 장소 3,109곳의 가벼운 필드(맥도날드 9곳은 빌드에서 뺀다, EXCLUDED).
-//                   분류(cat) · 영어 이름 · 지정구역(vz) · 데이터랩 인기 순위(popRank)는 yuramit-data data/derived/places.json 값이다(scripts/data-server.mjs)
+// data/places.json · added-places.json · place-details.json · signgu.json · place-aliases.json은 yuramit-data(장소 정본)의
+// 웹 투영 파일을 scripts/pull-places.mjs로 받은 것이다(받은 버전은 data/DATA_VERSION.json). 손으로 고치지 않는다 — 고칠 것은 yuramit-data에서
+// 고쳐 다시 받는다(docs/structure.md 「장소 데이터는 yuramit-data에서 받는다」).
+// data/places.json: PoC 앱 장소(옛 Tour-Navigator-App 체류시간 CSV · DATA에서 온 3,031곳)의 가벼운 필드. 분류(cat)는 정본 catFinal.
 // 설명 · 사진 · 중일 이름 · 좌표 근거 · 카카오 장소 URL 같은 무거운 필드는 data/place-details.json에 따로 두고,
 // 장소 시트를 열 때 Route Handler(/api/planner/places/[id])로 받는다(use-place-detail.ts). 이 파일은 그 JSON을 import하지 않는다.
-// scripts/build-planner.mjs로 만든다. 손으로 고치지 않는다.
-// data/added-places.json: 인기 관광지(한국관광공사 집중률)에서 모아 누적한 추가 장소(id pop<contentid>, scripts/add-popular-places.mjs ·
-//                   lib/tour-collect.ts). places.json 뒤에 이어 붙어 지도 · 목록 · 코스 · 장소 시트가 앱 장소와 똑같이 쓴다.
-//                   시군구 코드는 signgu.json, 무거운 필드는 place-details.json, 도시별 장소 수는 regions.json에 같이 넣는다
+// data/added-places.json: 그 뒤에 더한 장소(인기 관광지 pop<contentid> · 오디 odii<tid> · 수기 ctm<해시>). places.json 뒤에 이어 붙어
+//                   지도 · 목록 · 코스 · 장소 시트가 앱 장소와 똑같이 쓴다
 // 장소 필드는 course/places.ts의 Place와 같아서 일정 모듈(course/schedule.ts)이 그대로 쓴다.
 
 export type PlannerPlace = Place & {

@@ -1,4 +1,4 @@
-// 장소 시트에서만 쓰는 무거운 필드. data/place-details.json(scripts/build-planner.mjs)의 값 모양이다.
+// 장소 시트에서만 쓰는 무거운 필드. data/place-details.json(yuramit-data에서 scripts/pull-places.mjs로 받는다)의 값 모양이다.
 // 클라이언트 번들에 넣지 않고 Route Handler(app/api/planner/places/[id]/route.ts)가 한 곳씩 돌려준다.
 
 export type PlannerPlaceDetail = {
