@@ -58,7 +58,12 @@ import { useNameTable } from "@/features/names/NamesProvider";
 import { courseOverlay, dayColor, roadLegQuery } from "./course-map";
 import { withStayOverrides } from "./course-edit";
 import { usePlannerCourse, useToday } from "./course-store";
-import { canonicalKnownId, findAnyPlace, isKnownPlace } from "./place-lookup";
+import {
+  canonicalKnownId,
+  findAnyPlace,
+  initialSelection,
+  isKnownPlace,
+} from "./place-lookup";
 import { buildPlannerSchedule } from "./schedule";
 import { splitStays, STAY_SAMPLES } from "./stays";
 import { roadLegKey } from "./road-legs";
@@ -110,17 +115,14 @@ export function PlannerMapTab({ scope, initialPlace }: PlannerMapTabProps) {
   const [badge, setBadge] = useState<BadgeKey | null>(null);
   const [query, setQuery] = useState("");
   const [shown, setShown] = useState(INITIAL_ROWS);
-  // ?place=의 옛 id(합쳐서 뺀 장소, data/place-aliases.json)는 남긴 장소로 연다. 아주 뺀 장소(묘비)는 지금처럼 열지 않는다.
+  // ?place=로 처음 열 장소(place-lookup.ts initialSelection). 옛 id(합쳐서 뺀 장소, data/place-aliases.json)는 남긴 장소로 열고,
+  // 아주 뺀 장소(묘비)는 지금처럼 열지 않는다. 신규 관광지는 기억해 두기 전(링크로 바로 연 때)이라도 고른다. 아래에서 받아 기억하면 시트가 열린다.
   // 시트를 닫을 때 돌아갈 자리(returnFromSheet)는 받은 주소 그대로(initialPlace)와 맞춘다
+  const [selectedId, setSelectedId] = useState<string | null>(() =>
+    initialSelection(initialPlace, scopeIds),
+  );
   const initialId =
     initialPlace === undefined ? undefined : canonicalPlaceId(initialPlace);
-  // 신규 관광지는 기억해 두기 전(링크로 바로 연 때)이라도 고른다. 아래에서 받아 기억하면 시트가 열린다
-  const [selectedId, setSelectedId] = useState<string | null>(
-    initialId &&
-      (isKtoId(initialId) || scopePlaces.some((p) => p.id === initialId))
-      ? initialId
-      : null,
-  );
   // 「더 보기」 뒤 초점을 옮길 첫 새 행
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -736,10 +738,12 @@ export function PlannerMapTab({ scope, initialPlace }: PlannerMapTabProps) {
                     ? ts("remove")
                     : ts("add")}
               </Button>
+              {/* 옛 id(합쳐서 뺀 장소)로 저장한 북마크도 남긴 장소의 「저장됨」으로 보고, 저장소를 남긴 장소 id로 고쳐 쓴다 */}
               <SavePlaceButton
                 key={selected.id}
                 place={selected}
                 source={PLANNER_SOURCE}
+                canonical={canonicalPlaceId}
               />
             </>
           )

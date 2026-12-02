@@ -16,6 +16,12 @@ import {
 } from "./data";
 import { BADGE_KEYS, hasBadge } from "./badges";
 import { parseCourse, withKnownPlaces } from "./course-store";
+import {
+  canonicalSavedPlaces,
+  isPlaceSaved,
+  PLANNER_SOURCE,
+  type SavedPlace,
+} from "../../lib/local-store";
 import { PLACE_TOMBSTONES } from "./place-tombstones";
 import { sortPlaces } from "./list-order";
 import {
@@ -426,28 +432,43 @@ const SEED = {
 const PLACE_ID =
   /^(?:(?:ro|nax|rs|ctt|ctu|na|kdx?|jdx?|bcx?|gjx?|gzx?|ywx?)\d+[a-c]?|ctm[0-9a-f]{8}|pop\d+|odii\d+)$/;
 
+type Base = {
+  /** 기준 브랜치 ref(또는 커밋) */
+  ref: string;
+  /** 비교할 커밋 */
+  commit: string;
+  /** commit이 HEAD와 ref의 갈림점(merge-base)이면 true, 갈림점을 못 구해 ref 끝이면 false */
+  mergeBase: boolean;
+};
+
 /**
- * 비교할 기준 브랜치(PR이면 GITHUB_BASE_REF, 아니면 develop)의 원격 추적 ref. 없으면(얕은 체크아웃 · git 없음) null.
- * CI는 체크아웃 뒤 기준 브랜치를 받아 둔다(.github/workflows/ci.yml). PLACE_LEDGER_BASE로 다른 ref를 줄 수 있다
+ * 비교할 기준 커밋. 기준 ref(PLACE_LEDGER_BASE, PR이면 origin/<GITHUB_BASE_REF>, 아니면 origin/develop) 가운데 있는 첫 ref와
+ * HEAD의 갈림점(git merge-base)을 쓴다. 기준 브랜치가 앞서 나가도(git fetch 뒤 develop에 새 장소) 이 브랜치가 잃은 id만 잡는다.
+ * 갈림점을 못 구하면(얕은 체크아웃) ref 끝을 쓴다. CI는 PR 머지 커밋의 첫 부모(머지 커밋을 만들 때의 기준 브랜치 끝)를 받아
+ * PLACE_LEDGER_BASE로 넘긴다(.github/workflows/ci.yml). 어느 ref도 없으면(git 없음 · 기준 브랜치를 받지 않음) null
  */
-function findBaseRef(): string | null {
+function findBase(): Base | null {
+  const git = (args: string[]) =>
+    execFileSync("git", args, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
   const refs = [
     process.env.PLACE_LEDGER_BASE,
     process.env.GITHUB_BASE_REF && `origin/${process.env.GITHUB_BASE_REF}`,
     "origin/develop",
   ].filter((r): r is string => !!r);
   for (const ref of refs) {
+    let tip: string;
     try {
-      execFileSync(
-        "git",
-        ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`],
-        {
-          stdio: "ignore",
-        },
-      );
-      return ref;
+      tip = git(["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
     } catch {
-      // 다음 후보
+      continue; // 다음 후보
+    }
+    try {
+      return { ref, commit: git(["merge-base", "HEAD", tip]), mergeBase: true };
+    } catch {
+      return { ref, commit: tip, mergeBase: false };
     }
   }
   return null;
@@ -585,6 +606,27 @@ describe("장소 id 원장(place-ledger.json)", () => {
     ).toMatchObject({ placeIds: [], city: null });
   });
 
+  it("플래너에서 저장한 장소(북마크)의 합친 id는 남긴 장소로 풀려 「저장됨」이 되고(같은 장소는 하나), 뺀 id는 지금처럼 남는다", () => {
+    const merged = LEDGER.filter((r) => r.status === "merged");
+    const removed = LEDGER.filter((r) => r.status === "removed");
+    const saved: SavedPlace[] = [...merged, ...removed].map((r, i) => ({
+      id: r.id,
+      source: PLANNER_SOURCE,
+      savedAt: i,
+      name: { ko: r.id, en: r.id },
+    }));
+    const list = canonicalSavedPlaces(saved, {
+      source: PLANNER_SOURCE,
+      id: canonicalPlaceId,
+    });
+    expect(list.map((p) => p.id)).toEqual([
+      ...new Set(merged.map((r) => r.aliasOf)),
+      ...removed.map((r) => r.id),
+    ]);
+    for (const r of merged)
+      expect(isPlaceSaved(list, r.aliasOf, PLANNER_SOURCE), r.id).toBe(true);
+  });
+
   it("테마 코스 장소 id(스탬프 · 저장 키)는 모두 원장에 있고, 합친 4곳(kdx10 · kdx47 · jdx50 · bcx30)은 테마 층이 그대로 가진다", () => {
     const status = new Map(LEDGER.map((r) => [r.id, r]));
     const ids = Object.values(themePlaces).flatMap((list) =>
@@ -597,11 +639,18 @@ describe("장소 id 원장(place-ledger.json)", () => {
       expect(activeIds.has(status.get(id)!.aliasOf), id).toBe(true);
   });
 
-  const baseRef = findBaseRef();
-  it.skipIf(!baseRef)(
-    `기준 브랜치(${baseRef ?? "없음"})에 있던 장소 id는 별명 · 묘비 없이 빠지지 않고, 원장 행은 그대로 앞에 남는다`,
+  const base = findBase();
+  const baseLabel = base
+    ? `${base.ref} ${base.mergeBase ? "갈림점" : "끝"} ${base.commit.slice(0, 7)}`
+    : "없음";
+  it.skipIf(!base)(
+    `기준(${baseLabel})에 있던 장소 id는 별명 · 묘비 없이 빠지지 않고, 원장 행은 그대로 앞에 남는다`,
     () => {
-      const ref = baseRef!;
+      const ref = base!.commit;
+      // 갈림점을 못 구해 기준 브랜치 끝과 비교했으면, 이 브랜치에 없는 기준 브랜치의 새 장소가 빠진 것으로 보일 수 있다
+      const hint = base!.mergeBase
+        ? undefined
+        : `기준 브랜치 끝(${baseLabel})과 비교했다(갈림점을 못 구함). 기준 브랜치를 먼저 합치거나 이력을 더 받는다(git fetch --deepen)`;
       const idsOf = (file: string) =>
         (baseJson<{ id: string }[]>(ref, file) ?? []).map((p) => p.id);
       const baseLedger = baseJson<LedgerRow[]>(ref, "place-ledger.json") ?? [];
@@ -623,8 +672,8 @@ describe("장소 id 원장(place-ledger.json)", () => {
           !known.has(id) ||
           !(activeIds.has(id) || aliasIds.has(id) || tombIds.has(id)),
       );
-      expect(lost).toEqual([]);
-      expect(ledgerIds.slice(0, baseLedger.length)).toEqual(
+      expect(lost, hint).toEqual([]);
+      expect(ledgerIds.slice(0, baseLedger.length), hint).toEqual(
         baseLedger.map((r) => r.id),
       );
     },

@@ -20,11 +20,14 @@ jobs:
       - name: 체크아웃
         uses: actions/checkout@v7
 
-      # 장소 id 원장 테스트(src/features/planner/data.test.ts)가 기준 브랜치에 있던 장소 id와 비교한다
-      - name: 기준 브랜치 받기
-        run: git fetch --no-tags --depth=1 origin "+refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
-        env:
-          BASE_REF: ${{ github.base_ref }}
+      # 장소 id 원장 테스트(src/features/planner/data.test.ts)가 기준 커밋에 있던 장소 id와 비교한다.
+      # 기준 커밋은 PR 머지 커밋의 첫 부모(머지 커밋을 만들 때의 기준 브랜치 끝)다. 그 뒤에 기준 브랜치가 움직여도 비교 대상이 바뀌지 않는다
+      - name: 기준 커밋 받기
+        run: |
+          base="$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -n 1)"
+          test -n "$base"
+          git fetch --no-tags --depth=1 origin "$base"
+          echo "PLACE_LEDGER_BASE=$base" >> "$GITHUB_ENV"
 
       - name: Node.js 설치
         uses: actions/setup-node@v7

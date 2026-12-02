@@ -183,7 +183,8 @@ id 원장(`features/planner/data/place-ledger.json`, 2026-12-02 웹 전체 이�
 
 - 화면(`use-place-detail.ts`)은 2xx가 아니면 칸을 비운다(404와 410을 가르지 않는다). 뺀 장소는 저장된 코스 · 플랜에서 지금처럼 조용히 빠지고(`course-store.ts` `withKnownPlaces`),
   새 안내 화면은 두지 않는다(2026-12-02 결정)
-- 옛 id로 연 주소(`/planner?place=<옛 id>`, ME 「저장한 장소」 링크 포함)는 지도 탭이 남긴 장소의 시트를 연다(`PlannerMapTab.tsx`, `canonicalPlaceId`)
+- 옛 id로 연 주소(`/planner?place=<옛 id>`, ME 「저장한 장소」 링크 포함)는 지도 탭이 남긴 장소의 시트를 연다(`place-lookup.ts` `initialSelection`).
+  옛 id로 저장한 북마크는 그 시트의 저장 버튼이 「저장됨」으로 보고 저장소를 남긴 장소 id로 고쳐 쓴다(`lib/local-store.ts` `canonicalSavedPlaces`, 같은 장소는 하나만 남는다)
 - 원장의 모든 id를 이 Route Handler로 불러 보는 테스트가 `app/api/planner/places/[id]/route.test.ts`에 있다
 
 ### 신규 관광지 `kto:<contentid>` · `GET /api/tour/spot?id=`

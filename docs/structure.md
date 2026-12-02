@@ -280,7 +280,7 @@ data-server 합치기 (`scripts/data-server.mjs`)
   웹 전체 이력으로 시작한 4,987개 = 지금 장소 4,855(`active`) + 같은 장소로 합친 90(`merged`, `place-aliases.json`) + 아주 뺀 42(`removed`, 묘비 `place-tombstones.json`: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5).
   id는 저장된 값이라 이름 · 도시로 다시 계산하지 않고, 원장은 줄지 않는다(새 id는 끝에 붙인다). 장소를 더하거나 합치거나 뺀 뒤 `node scripts/place-ledger.mjs`로 원장을 맞춘다
   (추가 장소 스크립트는 새 id를 스스로 붙이고, 합치거나 뺀 id는 다시 넣지 않는다). `features/planner/data.test.ts`가 원장 · 장소 · 별명 · 묘비가 서로 맞는지와
-  기준 브랜치(CI는 PR의 기준 브랜치를 받아 둔다)에 있던 id가 빠지지 않았는지를 검사한다. 장소 상세 API의 응답은 `docs/api.md` 「플래너 장소 상세」
+  기준 브랜치와의 갈림점(git merge-base, CI는 PR 머지 커밋의 첫 부모)에 있던 id가 빠지지 않았는지를 검사한다. 장소 상세 API의 응답은 `docs/api.md` 「플래너 장소 상세」
 - 신규 관광지(`kto:<contentid>`): `places.json`에 없는 한국관광공사 관광지. 홈 인기 관광지가 이름 · 위치로도 앱 장소를 못 찾을 때 만들고,
   브라우저가 localStorage `tn.extraPlaces`(`features/planner/extra-places.ts`)에 같은 필드로 기억해 지도 · 장소 시트 · 코스가 앱 장소처럼 쓴다.
   무거운 필드 · 장소 시트 칸은 서버가 한국관광공사 공통정보로 만든다(`lib/tour-spot.ts`, `docs/api.md` 「신규 관광지」)

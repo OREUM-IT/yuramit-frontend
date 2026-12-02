@@ -86,7 +86,8 @@ export function MePanel() {
         {
           ...p,
           from: tn("title"),
-          // planner/query.ts(plannerHref)는 장소 데이터를 불러와서 주소를 여기서 적는다
+          // planner/query.ts(plannerHref)는 장소 데이터를 불러와서 주소를 여기서 적는다.
+          // 옛 id(합쳐서 뺀 장소)는 지도 탭이 남긴 장소의 시트로 열고, 그 시트의 저장 버튼이 저장소를 남긴 장소 id로 고쳐 쓴다(ME는 장소 데이터를 싣지 않는다)
           href: `/planner?place=${encodeURIComponent(p.id)}`,
         },
       ];
