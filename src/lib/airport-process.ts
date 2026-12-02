@@ -2,7 +2,7 @@
 // Route Handler(app/api/airport/process)가 서버 키(DATA_GO_KR_KEY)로 부르고, 카드(features/planner/FlightCard)가 그린다.
 // PoC Tour Planner.dc.html getAirportProcess와 같은 규칙: STY_TCT_AVG_*는 초 → 분(반올림).
 //   A 체크인→신분확인 · B 신분확인→보안검색 · C 보안검색→탑승 · D 탑승→출발 · ALL 합계. 김포 · 제주 · 김해 · 청주 · 대구만 제공된다
-// 여기에는 서버 · 화면이 함께 쓰는 순수 함수만 둔다(키를 읽지 않는다). 테스트가 "@/" 경로를 풀지 못해 상대 경로만 쓴다.
+// 여기에는 서버 · 화면이 함께 쓰는 순수 함수만 둔다(키를 읽지 않는다).
 
 /** 한국공항공사 공항 소요시간 주소 */
 export const AIRPORT_PROCESS_URL =

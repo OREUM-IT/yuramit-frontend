@@ -13,7 +13,7 @@
 //     ③ 신규 관광지: 그래도 없으면 한국관광공사 콘텐츠 id로 신규 관광지(kto:<contentid>)를 만든다. 장소 시트 칸 · 지도 · 코스가 앱 장소처럼 된다
 //        (features/planner/kto-place.ts). 한국관광공사에서도 못 찾으면 id 없이 글자만 둔다
 //   - 집중률은 방문 예측 지표이고 순위는 「그날 붐빌 것으로 예측된 순서」다(인기 = 방문 집중)
-// 테스트(vitest)가 "@/" 경로를 풀지 못해 상대 경로로 import한다. 이름표(중 · 일 · 서)는 Route Handler가 넘긴다.
+// 이름표(중 · 일 · 서)는 Route Handler가 넘긴다.
 import { PLANNER_PLACES, type PlannerPlace } from "../features/planner/data";
 import type { NameTable } from "../features/names/names";
 import { placeName } from "../features/theme/place-meta";

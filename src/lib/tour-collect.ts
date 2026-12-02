@@ -51,7 +51,7 @@ import { seoulDate } from "./weather";
 // yuramit-analytics 저장소 tools/add_popular_places.py와 같은 규칙 · 같은 id(pop<contentid>)라 두 저장소의 장소 표가 같게 늘어난다.
 // 개발 서버의 Route Handler /api/tour/popular/collect가 부르고, scripts/add-popular-places.mjs가 그 결과를 데이터 파일에 합친다.
 // 관광지 오디오 가이드(오디) 해설이 있는 관광지도 같은 모양으로 모은다(collectOdii, yuramit-analytics tools/add_odii_places.py와 같은 규칙).
-// 서버 전용(키를 쓴다). 테스트가 "@/" 경로를 풀지 못해 상대 경로로 import한다
+// 서버 전용(키를 쓴다)
 
 /** 추가 장소 id 접두사. kto:<contentid>(브라우저가 기억하는 신규 관광지)와 달리 데이터 파일에 들어가는 앱 장소다 */
 export const ADDED_PREFIX = "pop";
