@@ -5,8 +5,9 @@
 //   src/features/planner/data/regions.json        권역 7개 · 도시 · 관문 · 출발지 · 도시별 장소 수(placeCounts)
 //
 // 사용법:
-//   node scripts/build-planner.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <파생 데이터 폴더> [data-server 폴더]
-//   (data-server 폴더를 빼면 DATA_SERVER_DIR 환경변수, 그것도 없으면 ../data-server. places.json이 없으면 멈춘다)
+//   node scripts/build-planner.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <파생 데이터 폴더> [yuramit-data 폴더]
+//   (yuramit-data 폴더를 빼면 DATA_SERVER_DIR 환경변수, 그것도 없으면 ../yuramit-data, 그 폴더가 없으면 옛 이름 ../data-server.
+//    places.json이 없으면 멈춘다)
 //   npm run format   # JSON을 리포 포맷으로 맞춘다
 //
 // 원천 (Tour-Navigator-App main f44eb97 · 2026-09-27, 원천 파일은 이 리포에 넣지 않는다):
@@ -16,7 +17,7 @@
 //   - 파생 데이터/장소.csv                 3,118곳. 중 · 일 장소명 · 지정구역(vz) · 시티투어경유(ct) · 연관관광지(rs) · 카카오장소URL(url)
 //   - 파생 데이터/지역거점.csv (110)        관문 수단(수도권 전철 metro를 더한 화면 실행 값)
 //   - 파생 데이터/출발지.csv (61)           출발지 수단(위와 같다)
-//   - data-server data/derived/places.json  (develop ac9eb34 · 2026-09-28) 분류 · 영어 이름 · 인기 순위 · 지정구역.
+//   - yuramit-data data/derived/places.json (develop ac9eb34 · 2026-09-28) 분류 · 영어 이름 · 인기 순위 · 지정구역.
 //                                          합치는 규칙은 scripts/data-server.mjs. 만든 커밋을 끝에 출력한다(docs/structure.md에 적는다)
 //
 // 규칙:
@@ -70,7 +71,7 @@ import { fillPlaceNames } from "./place-names.mjs";
 const [csvPath, plannerPath, derivedDir, dataServerArg] = process.argv.slice(2);
 if (!csvPath || !plannerPath || !derivedDir) {
   console.error(
-    "사용법: node scripts/build-planner.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <파생 데이터 폴더> [data-server 폴더]",
+    "사용법: node scripts/build-planner.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <파생 데이터 폴더> [yuramit-data 폴더]",
   );
   process.exit(1);
 }

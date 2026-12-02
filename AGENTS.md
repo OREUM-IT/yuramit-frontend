@@ -8,10 +8,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Tour Navigator Frontend
+# yuramit-frontend
 
+유람잇(옛 이름 Tour Navigator) 웹 프론트엔드. 저장소는 `OREUM-IT/yuramit-frontend`(옛 `TourLabOrganization/frontend`)다.
 Next.js 16 (App Router) / React 19 / TypeScript / Tailwind CSS 4. 모바일부터 데스크톱까지 한 코드로 도는 반응형 웹앱.
-백엔드는 `TourLabOrganization/backend`(Spring Boot 4, REST + JWT)다.
+백엔드는 `OREUM-IT/yuramit-backend`(Spring Boot 4, REST + JWT)다.
 `CLAUDE.md`는 이 파일을 불러오기만 한다. 규칙은 이 파일에 쓴다.
 
 ## 작업 전에 읽을 문서

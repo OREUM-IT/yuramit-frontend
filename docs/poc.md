@@ -1,6 +1,6 @@
 # PoC에서 가져오기
 
-`TourLabOrganization/Tour-Navigator-App`은 PoC(개념 증명)다.
+`OREUM-IT/Tour-Navigator-App`은 PoC(개념 증명)다.
 어떤 기능과 데이터, 화면 흐름이 필요한지 확인하는 참고 자료이고, 코드 · 구조 · 디자인을 그대로 옮기지 않는다.
 
 최신 PoC는 `main`보다 앞선 작업 브랜치에 있을 수 있다. 팀 시스템 구성도(2026-09-25 초안)의 기준 브랜치는

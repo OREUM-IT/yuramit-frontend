@@ -2,7 +2,7 @@ import type { Interest, SurveyResult, TypeId } from "./survey";
 import { type ThemeSlug, THEMES } from "./themes";
 
 // 명세서 6.5 추천 연결(§13~§15): 최종 유형 E · α → 5범주 간접 선호 u → 테마 적합도 지수. 순수 함수만 둔다.
-// 정본: 팀 명세서 integrated 6.5(2026-09-29)의 참조 계산(Data-Analytics reference_calc/recommend_reference.recommend의 테마 부분)을 옮겼다.
+// 정본: 팀 명세서 integrated 6.5(2026-09-29)의 참조 계산(yuramit-analytics reference_calc/recommend_reference.recommend의 테마 부분)을 옮겼다.
 // data-server가 API를 내면 그 API를 부르도록 바꿀 임시본이다(docs/api.md).
 // 지역 가산 G · 한류 H · 연령 A · 인구통계 D는 신규 설문만으로 필수 입력을 얻을 수 없어 0이다(§14 · §29 · §30).
 // 지수는 구성 적합도 순서이고 확률 · 퍼센트가 아니다(§15). 지역 시티투어 코사인 점수(§16)와 더하지 않는다

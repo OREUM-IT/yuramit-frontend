@@ -33,7 +33,7 @@ import {
 import { REFERENCE_CASES } from "./data/reference-cases";
 
 // 명세서 §15 · §37 · 설문 문항지 예제: 30대 · 혼자 · 천천히 · 역사·유적과 자연·숲길 · 한적한 곳 · 아침 일찍부터
-// + B2 문화유산 산책 · B3 없음 (Data-Analytics reference_calc/demo_answers.json)
+// + B2 문화유산 산책 · B3 없음 (yuramit-analytics reference_calc/demo_answers.json)
 const COMMON: Answers = {
   s1: "30s",
   s2: "solo",
@@ -214,7 +214,7 @@ describe("명세서 §37 전체 응답 원장 (설문 6.4, S4 두 가지 · 100�
   });
 });
 
-describe("Python 참조 계산과 같은 값 (Data-Analytics score_survey.py · recommend_reference.py)", () => {
+describe("Python 참조 계산과 같은 값 (yuramit-analytics score_survey.py · recommend_reference.py)", () => {
   for (const [n, c] of REFERENCE_CASES.entries()) {
     it(`사례 ${n + 1}: 점수 · E · α`, () => {
       const result = complete(c.answers);

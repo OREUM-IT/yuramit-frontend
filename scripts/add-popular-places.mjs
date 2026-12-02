@@ -13,7 +13,7 @@
 //      --source related: 연관 관광지 전수 재조사(collectRelated). 장소가 있는 시군구마다 「함께 많이 가는 관광지」 전체 목록을 받아 앱에 없는 곳을 모은다(시군구 211곳, 오래 걸린다. --regions 로 좁힐 수 있다)
 //   3) npm run format   # JSON을 리포 포맷으로 맞춘다
 //
-// 규칙(lib/tour-collect.ts, Data-Analytics tools/add_popular_places.py와 같다):
+// 규칙(lib/tour-collect.ts, yuramit-analytics tools/add_popular_places.py와 같다):
 //   - scope all(기본): 장소가 있는 시군구 전부 · home: 홈 칩 10개 도시. 지역마다 집중률 상위 top곳이 후보
 //   - 같은 지역 장소와 이름(점수 2 이상) · 위치(관광정보 좌표 250m 안)로 맞춰 보고 남는 곳만 추가 장소 pop<contentid>로 만든다
 //   - 이미 있는 id는 다시 넣지 않는다(값도 바꾸지 않는다). --dry 는 파일을 바꾸지 않고 요약만 찍는다

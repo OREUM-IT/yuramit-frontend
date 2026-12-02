@@ -1,6 +1,6 @@
 # 백엔드 연동
 
-백엔드는 `TourLabOrganization/backend`(Spring Boot 4)다.
+백엔드는 `OREUM-IT/yuramit-backend`(Spring Boot 4)다.
 API 목록은 백엔드의 `/swagger-ui.html`, 명세 JSON은 `/v3/api-docs`에 있다.
 
 ## 응답 규약
@@ -126,14 +126,14 @@ const tfi = await api<TfiResponse>("/api/v1/tfi", {
 
 홈 「지금 인기 관광지」(`features/home/PopularAttractions`). 코드는 `app/api/tour/popular/route.ts`, 처리는 `lib/tour-popular.ts`(서버 전용), 공통 타입은 `lib/tour.ts`.
 
-서버에 키가 없거나 호출이 실패 · 비면 수기 목록을 보인다(2026-10-03): `features/home/popular-fallback.ts` · `data/popular-fallback.json`(`scripts/build-popular-fallback.mjs`가 `scripts/data/popular-manual.csv`로 만든다. 홈 칩 도시 8곳 × 10곳, 모두 플래너 장소 id라 장소 시트가 열린다. 근거는 한국관광 데이터랩 인기 관광지 2025-09~2026-08 순위(Data-Analytics `age_upgrade/data/raw`)와 집중률 상위 상례). 집중률 값이 없어 순위만 보이고, 머리에 「{날짜} 수기 조사 기준」 · 출처 줄에 「한국관광 데이터랩 … 수기 정리」를 적는다. 키가 있고 호출이 성공하면 실시간 목록이 우선이다.
+서버에 키가 없거나 호출이 실패 · 비면 수기 목록을 보인다(2026-10-03): `features/home/popular-fallback.ts` · `data/popular-fallback.json`(`scripts/build-popular-fallback.mjs`가 `scripts/data/popular-manual.csv`로 만든다. 홈 칩 도시 8곳 × 10곳, 모두 플래너 장소 id라 장소 시트가 열린다. 근거는 한국관광 데이터랩 인기 관광지 2025-09~2026-08 순위(yuramit-analytics `age_upgrade/data/raw`)와 집중률 상위 상례). 집중률 값이 없어 순위만 보이고, 머리에 「{날짜} 수기 조사 기준」 · 출처 줄에 「한국관광 데이터랩 … 수기 정리」를 적는다. 키가 있고 호출이 성공하면 실시간 목록이 우선이다.
 
 - **원천**: 장소 시트 방문 집중률과 같은 한국관광공사 관광지 집중률 방문자 추이 예측 `TatsCnctrRateService/tatsCnctrRatedList`.
   관광지 이름(`tAtsNm`) 없이 `areaCd` · `signguCd`만 넣어 그 시군구 관광지 전체의 날짜별 집중률을 받는다(쪽당 1,000행, 시군구당 최대 5쪽).
   받은 행은 그 시군구 것(`signguCd`가 그 코드 또는 옛 · 새 코드: 강원 42 ↔ 51 · 전북 45 ↔ 52)만 남긴다 — 서비스가 시군구 조건을 무시하고 전국 결과를 주면
   다른 도시 관광지(제주 우도 등)가 강릉 · 속초 · 전주 목록에 섞였다(2026-09-29 대표 제보). 새 코드로 그 시군구 행이 없으면 옛 코드로 한 번 더 부르고,
   행의 코드는 앱 코드(새 법정동)로 맞춘다(`districtItems`, `lib/tour-api.ts` `signguVariants` · `inSigngu`). 장소 시트 방문 집중률도 같은 규칙이다
-- **이름 대조의 회사 표기 · 숙박**(2026-10-04): 이름을 맞출 때 「(주)」 · 「㈜」 · 「주식회사」 · 「재단법인」 같은 회사 표기를 뺀다(`spotName`). 숙박 장소는 같은 시군구에서 이름이 같을(3점) 때만 잇고(속초 「㈜금호리조트 설악」 → 금호리조트 설악), 품는 이름 · 위치 · 시군구 경계 대조에서는 계속 뺀다(호텔 옆 관광지가 호텔로 이어지지 않게). 같은 점수면 숙박이 아닌 장소가 먼저. Data-Analytics `tools/add_popular_places.py match_by_name`도 같다
+- **이름 대조의 회사 표기 · 숙박**(2026-10-04): 이름을 맞출 때 「(주)」 · 「㈜」 · 「주식회사」 · 「재단법인」 같은 회사 표기를 뺀다(`spotName`). 숙박 장소는 같은 시군구에서 이름이 같을(3점) 때만 잇고(속초 「㈜금호리조트 설악」 → 금호리조트 설악), 품는 이름 · 위치 · 시군구 경계 대조에서는 계속 뺀다(호텔 옆 관광지가 호텔로 이어지지 않게). 같은 점수면 숙박이 아닌 장소가 먼저. yuramit-analytics `tools/add_popular_places.py match_by_name`도 같다
 - **도시**: 칩 9곳(`POPULAR_CITIES`: 서울 · 부산 · 제주 · 경주 · 강릉 · 전주 · 인천 · 속초 · 대구. 대구는 2026-10-04 추가)과 검색칸(춘천 칩 자리, 2026-10-06). 검색칸은 관광지(숙박 제외 플래너 장소) 50곳 이상인 15개 도시(`POPULAR_SEARCH_CITIES`: 칩 9곳 + 창원 · 대전 · 여수 · 울산 · 거제 · 안동)를 한국어 · 화면 언어 이름으로 찾는다(`features/home/popular-search.ts`). 서버는 이 15곳만 받는다(`isPopularCity`). 수기 목록(키 없음 · 실패)은 칩 도시만 있어, 검색으로 고른 도시는 키가 없으면 「예측이 아직 없어요」를 보인다. 도시마다 플래너 장소(숙박 제외)가 많은 시군구 순으로 장소 5곳 이상인 곳 최대 4곳을 부른다(부산: 해운대 · 기장 · 영도 · 부산진). 서울 · 부산 · 대구 · 인천 · 대전 · 울산 · 창원은 `POPULAR_DISTRICTS`로 구 · 군 전부를 부른다(2026-10-06 요청: 서울 25 · 부산 16 · 대구 9 · 대전 5 · 울산 5 · 창원 5, 인천은 옛 10개 구 · 군과 2026 개편 코드 14개. 못 박은 도시는 4곳 상한이 없다)
 - **순위**: 기준 날짜(오늘, 없으면 오늘 이후 가장 이른 날)의 집중률이 높은 순 10곳. 수준(여유 · 보통 · 혼잡)은 장소 시트와 같은 40 · 70% 기준
 - **장소 연결**: 세 단계로 잇고, 홈 목록은 이은 줄을 투어 플래너 지도의 장소 시트(`/planner?city=&place=`)로 연다
@@ -164,7 +164,7 @@ const tfi = await api<TfiResponse>("/api/v1/tfi", {
 | ② 위치        | `resolveSpot` · `matchByLocation`                  | 같은 시군구 관광정보(`pickSpotItem`)의 좌표 250m 안(1km 안은 이름 절반 겹침). 같은 시군구 관광정보가 없으면(검색 실패 포함) 시군구 경계 장소로 보고 앱 장소만 찾는다(`boundaryMatch`, 신규 관광지는 만들지 않음): 같은 도시의 이름 같은 장소(`matchPlaceElsewhere`) → 같은 시도의 이름 같은 관광정보(`pickSpotItemLoose`) 좌표 1km 안에서 이름도 맞는 장소(`matchByLocationNamed`, 이름 없는 250m 규칙은 쓰지 않음). 1100고지 습지는 집중률이 제주시, 앱 장소 · 관광정보가 서귀포시(2026-10-04). 모으기도 같은 함수에 그 지역 풀만 넘긴다 | —                                                                                                                                                                                                                                                                                         |
 | ③ 신규 관광지 | `kto:<contentid>`(`features/planner/kto-place.ts`) | 장소 데이터에 없는 곳. 브라우저가 기억(`extra-places.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | 모으기(`/api/tour/popular/collect` · `scripts/add-popular-places.mjs`)로 `pop<contentid>` 추가 장소가 되면, `data.ts` `canonicalPlaceId`가 `kto:<contentid>` → `pop<contentid>`로 이어 담은 코스 · 기억한 신규 관광지가 그 장소가 된다(합쳐서 뺀 장소의 `place-aliases.json`과 같은 자리) |
 
-수기 목록(`scripts/data/popular-manual.csv`)은 키가 없을 때의 대체 목록이고 모두 플래너 장소 id다(빌드가 id · 도시 · 숙박 아님을 확인). Data-Analytics의 짝은 데이터랩 교차표 `age_upgrade/data/datalab_place_crosswalk.csv`(데이터랩 이름 → 장소 id)와 `analysis/popular_match.csv`(같은 대조표)다. 2026-10-04 점검: 데이터랩 전국 70곳 중 장소가 있는 곳은 규칙 ①로 모두 이어지고 3곳만 ⓞ에 적었다(영화관 · 골프장 7곳은 장소가 없고 넣지 않는다).
+수기 목록(`scripts/data/popular-manual.csv`)은 키가 없을 때의 대체 목록이고 모두 플래너 장소 id다(빌드가 id · 도시 · 숙박 아님을 확인). yuramit-analytics의 짝은 데이터랩 교차표 `age_upgrade/data/datalab_place_crosswalk.csv`(데이터랩 이름 → 장소 id)와 `analysis/popular_match.csv`(같은 대조표)다. 2026-10-04 점검: 데이터랩 전국 70곳 중 장소가 있는 곳은 규칙 ①로 모두 이어지고 3곳만 ⓞ에 적었다(영화관 · 골프장 7곳은 장소가 없고 넣지 않는다).
 
 ### 신규 관광지 `kto:<contentid>` · `GET /api/tour/spot?id=`
 
@@ -203,12 +203,12 @@ const tfi = await api<TfiResponse>("/api/v1/tfi", {
   이미 있는 추가 장소면 `existing-id`, 관광정보에 없으면 `missing`, 나머지가 `new`
 - **추가 장소**: id `pop<contentid>`(브라우저가 기억하는 `kto:`와 다르다 — 데이터 파일에 들어가 모든 사용자에게 보인다). 필드는 신규 관광지(`toKtoPlace`)와 같고
   도시 · 도시 고르기 도시는 그 지역, 권역은 그 지역 장소의 권역, 외국어 이름은 `withForeignNames`. 설명은 관광정보 개요, 없으면 「○○ 인기 관광지 n위(날짜 집중률 기준)」.
-  좌표 근거에 주소 · 집중률 · contentid를 적는다. Data-Analytics `tools/add_popular_places.py`와 같은 규칙 · 같은 id다
+  좌표 근거에 주소 · 집중률 · contentid를 적는다. yuramit-analytics `tools/add_popular_places.py`와 같은 규칙 · 같은 id다
 - **오디 해설 관광지**(`source=odii`): 인기 관광지 대신 관광지 오디오 가이드(오디) 한국어 관광지 목록(`Odii/themeBasedList`, 쪽당 1,000행 · 최대 5쪽)의 관광지 전부가 후보다(`collectOdii`).
   지역은 주소(addr1 시도 · addr2 시군구)로 정하고(`odiiRegion`: 광역시 · 특별시 · 세종은 그 이름, 제주 · 서귀포 → 제주, 그 밖은 시군구에서 시 · 군을 뗀 것, 강원 고성 → 고성(강원), 경기 광주 → 경기광주),
   장소 표에 없는 지역이면 30km 안 가장 가까운 장소의 지역, 그것도 없으면 `no-region`. 같은 지역 장소와 이름 → 위치로 잇고, 남는 곳은 국문 관광정보(같은 이름 · 1km 안)에서 찾으면 `pop<contentid>`와 그 분류,
   못 찾으면 `odii<tid>`와 이름 낱말 분류(`odiiRuleCategory`: 해변 · 섬 → sea, 시장 → food, 체험 · 파크 → activity, 사 · 궁 · 유적 · 박물관 → herit, 공원 · 숲 · 오름 → heal, 그 밖은 herit).
-  출처에 「오디 tid」를 적는다. Data-Analytics `tools/add_odii_places.py`와 같은 규칙 · 같은 id
+  출처에 「오디 tid」를 적는다. yuramit-analytics `tools/add_odii_places.py`와 같은 규칙 · 같은 id
 - **시티투어 경유지 관광지**(`source=citytour`, 2026-10-03): 시티투어 280노선의 경유지 중 앱 장소와 맞지 않는 곳(`cityTourStops`: 식사 · 역 · 터미널 · 안내소 등 `NOT_SIGHT`와 「박물관」 · 「2곳」 같은 일반 명사 `CITYTOUR_GENERIC`을 뺀 360곳 안팎,
   지역은 노선의 첫 여행지 `visits[0]`, 같은 지역 · 같은 이름은 노선 수로 모은다)이 후보다(`collectCityTour`). 여행지 도시들의 장소 풀(`visitPool`)에서 이름 → 국문 관광정보 검색(그 도시 시군구 코드와 맞는 결과만, 코드 없는 행은 둔다) → 위치 → `pop<contentid>` 추가 장소.
   출처에 「시티투어 경유지(n개 노선)」을 적고 설명은 관광정보 개요(없으면 「○○ 시티투어 경유지(n개 노선)」). 모은 뒤 `node scripts/build-citytour.mjs`를 다시 돌리면 노선의 `placeIds`가 새 장소까지 잇는다(대조 풀에 `added-places.json`을 넣는다).
@@ -224,7 +224,7 @@ const tfi = await api<TfiResponse>("/api/v1/tfi", {
 - **연관 관광지 전수 재조사**(`source=related`, 2026-10-03): 장소가 있는 시군구 전부(`allTargets`, `regions`로 좁힐 수 있다)마다 관광지별 연관 관광지 시군구 전체 목록(`TarRlteTarService1/areaBasedList1`, 기준월 2개월 전 → 비면 3 · 4개월 전, 쪽당 2,000행 · 최대 5쪽)을 받아
   「함께 많이 가는 관광지」로 나오는 모든 관광지(`rlteTatsNm`)를 시군구 코드 · 정규화 이름으로 모은다(`relatedStops`: 연계 수 · 최고 순위 · 기준 관광지 최대 3곳. 주차장 · 화장실 · 체인 브랜드는 장소 시트와 같이 뺀다).
   지역은 그 코드가 든 조회 대상 지역(없으면 관광정보 좌표에서 30km 안 가장 가까운 장소의 지역). 그 지역 장소 풀에서 이름 → 국문 관광정보 검색(같은 시군구 코드 결과만, 숙소는 숙박 타입도 받는다) → 위치 → `pop<contentid>` 추가 장소(숙박은 `stay`).
-  관광정보에 없으면 좌표를 몰라 `missing`(후보 표에만). 출처에 「연관 관광지(연계 n회 · 기준 관광지)」, 설명은 관광정보 개요(없으면 「○○ 등과 함께 많이 찾는 곳 (연관 n회)」, 장소 표의 기존 연관 관광지 행과 같은 꼴). Data-Analytics `tools/add_related_places.py`와 같은 규칙 · 같은 id.
+  관광정보에 없으면 좌표를 몰라 `missing`(후보 표에만). 출처에 「연관 관광지(연계 n회 · 기준 관광지)」, 설명은 관광정보 개요(없으면 「○○ 등과 함께 많이 찾는 곳 (연관 n회)」, 장소 표의 기존 연관 관광지 행과 같은 꼴). yuramit-analytics `tools/add_related_places.py`와 같은 규칙 · 같은 id.
   시군구 211곳 × 최대 5쪽을 부르므로 오래 걸린다(`--regions`로 나눠 돌릴 수 있다). 응답 `{ "source", "months": { 시군구: 기준월 }, "candidates": [{ "region", "name", "signgu", "category", "stay", "links", "bestRank", "bases", "verdict", "id" }], "places" }`
 
 ### 축제 · 행사 `GET /api/tour/festival?city=&locale=`

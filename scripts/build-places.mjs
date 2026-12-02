@@ -4,16 +4,17 @@
 // 경주 2박3일 예시 재현 테스트용 목록(src/features/course/fixtures/gyeongju-nation.json)도 함께 만든다.
 //
 // 사용법:
-//   node scripts/build-places.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <RESCENE Route.dc.html> [data-server 폴더]
-//   (data-server 폴더를 빼면 DATA_SERVER_DIR 환경변수, 그것도 없으면 ../data-server. places.json이 없으면 멈춘다)
+//   node scripts/build-places.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <RESCENE Route.dc.html> [yuramit-data 폴더]
+//   (yuramit-data 폴더를 빼면 DATA_SERVER_DIR 환경변수, 그것도 없으면 ../yuramit-data, 그 폴더가 없으면 옛 이름 ../data-server.
+//    places.json이 없으면 멈춘다)
 //   npm run format   # JSON을 리포 포맷으로 맞춘다
 //
 // 원천 (Tour-Navigator-App main f44eb97 · 2026-09-27, 원천 파일은 이 리포에 넣지 않는다):
 //   - 체류시간 산정/체류시간_장소별.csv   장소 3,118곳 (UTF-8 BOM, 따옴표 칸 있음. 목록 밖은 「목록외」, 무장애는 「열린관광지」 열)
 //   - Tour Planner.dc.html                 REGION_HUB · ORIGINS · METRO_NET 상수
 //   - RESCENE Route.dc.html                DATA (RESCENE 장소 id)
-//   - data-server data/derived/places.json (develop ac9eb34 · 2026-09-28) 테마 장소의 cat ← catFinal, en ← nameEn(다를 때),
-//                                          vz ← zone, popRank. 규칙은 scripts/data-server.mjs. 만든 커밋을 끝에 출력한다
+//   - yuramit-data data/derived/places.json (develop ac9eb34 · 2026-09-28) 테마 장소의 cat ← catFinal, en ← nameEn(다를 때),
+//                                           vz ← zone, popRank. 규칙은 scripts/data-server.mjs. 만든 커밋을 끝에 출력한다
 //     (테마 코스 3안의 「한적」은 분류가 heal인 장소를 우대하므로 분류가 바뀌면 코스가 바뀔 수 있다)
 //
 // 테마 ↔ CSV `화면` 열:
@@ -42,7 +43,7 @@ const [csvPath, plannerPath, rescenePath, dataServerArg] =
   process.argv.slice(2);
 if (!csvPath || !plannerPath || !rescenePath) {
   console.error(
-    "사용법: node scripts/build-places.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <RESCENE Route.dc.html> [data-server 폴더]",
+    "사용법: node scripts/build-places.mjs <체류시간_장소별.csv> <Tour Planner.dc.html> <RESCENE Route.dc.html> [yuramit-data 폴더]",
   );
   process.exit(1);
 }
