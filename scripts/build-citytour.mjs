@@ -23,6 +23,11 @@
 //   - 실제 여행지(visits)는 citytour-match.ts의 TOUR_VISITS(운영 도시와 다른 노선만 적은 표), 없으면 운영 도시 하나.
 //     지역별 검색 · 여행 정보 탭 · 지역 집계는 visits로 센다(원천의 도시는 운영 지자체라 서울 출발 EG투어버스가 서울로 집계되던 것을 고쳤다, 2026-10-02)
 //   - 값은 원천 그대로 두고 지어내지 않는다
+//
+// 주의(장소 정본 이관 9단계, 2026-12): 지금 citytour.json에는 원천에서 다시 만들 수 없는 값이 들어 있다.
+//   - 홈페이지 주소 고침 91건(Android 앱 text-fixes에서 옮김. 원천의 「주소1+주소2」 · 붙은 주소를 한 주소로)
+//   - 합친 장소로 옮긴 경유지(scripts/apply-place-ledger.mjs. 이름 대조로는 합쳐 뺀 장소 이름을 더 찾지 못해 9개 노선에서 경유지가 빠진다)
+//   다시 만들면 이것이 사라지므로, 돌린 뒤 git diff로 url · placeIds 차이를 보고 되돌린다
 
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";

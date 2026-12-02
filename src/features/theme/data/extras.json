@@ -181,12 +181,12 @@
     },
     "ywx7": {
       "desc": {
-        "ko": "청령포 건너편 곤충 표본관. 청령포 관람과 묶기 좋다.",
-        "en": "An insect collection across from Cheongnyeongpo, easily paired with the visit."
+        "ko": "동강생태공원 안 곤충 표본관. 동강생태정보센터와 묶어 보기 좋다.",
+        "en": "An insect collection inside Donggang Eco Park, easily paired with the Donggang Eco Information Center next door."
       },
       "src": {
-        "ko": "영월읍 청령포로 61 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Cheongnyeongpo-ro 61 (verify)"
+        "ko": "영월읍 동강로 716 동강생태공원 안 · 공개 자료 좌표",
+        "en": "Inside Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data"
       }
     },
     "ywx8": {
@@ -201,12 +201,12 @@
     },
     "ywx9": {
       "desc": {
-        "ko": "어라연 들머리의 안내 시설. 트레킹 코스 상태와 래프팅 운항을 여기서 확인한다.",
-        "en": "The trailhead centre for Eorayeon — check path conditions and rafting operations here."
+        "ko": "동강생태공원 안의 전시관. 동강의 지형·지질과 물고기·새를 보여 주고 3D 가상 래프팅 체험관이 있다.",
+        "en": "An exhibition hall in Donggang Eco Park on the river's landforms, fish and birds, with a 3D virtual rafting ride."
       },
       "src": {
-        "ko": "영월읍 거운리 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Geoun-ri (verify)"
+        "ko": "영월읍 동강로 716 동강생태공원 · 공개 자료 좌표 — 재검증 권장",
+        "en": "Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data (verify)"
       }
     }
   },
@@ -2139,8 +2139,8 @@
         "en": "A single tree in open field, just below Saebyeol Oreum."
       },
       "src": {
-        "ko": "제주시 애월읍 봉성리 주소 기반 좌표",
-        "en": "Address-based: 제주시 애월읍 봉성리"
+        "ko": "제주시 한림읍 금악리 · 광산로 길 안내 기준 대략 위치 (반경 300m)",
+        "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location from road directions (300 m radius)"
       }
     },
     "jdx73": {
@@ -3318,8 +3318,8 @@
         "en": "A theme park recreating the Silla capital, built around performances and hanbok experiences."
       },
       "src": {
-        "ko": "경주시 관광지 현황(공공데이터) 보문로 484-7 · 지오코딩 확인",
-        "en": "Gyeongju city tourism dataset; geocoded"
+        "ko": "엑스포로 55-12 라궁(공원 안 한옥호텔) 기준 · 공개 자료 좌표",
+        "en": "Lagung hanok hotel in the park, Expo-ro 55-12 · Coordinates corrected to public data"
       }
     },
     "gjx21": {
@@ -3806,8 +3806,8 @@
         "en": "A ski resort in winter and a water park in summer; the setting of the first summer-holiday episode."
       },
       "src": {
-        "ko": "하이원길 424 지오코딩 확인",
-        "en": "High1 Resort official coordinates"
+        "ko": "사북읍 하이원길 175 하이원 워터월드 매표소 기준",
+        "en": "High1 Water World ticket office, 175 High1-gil, Sabuk-eup"
       }
     },
     "na5": {
