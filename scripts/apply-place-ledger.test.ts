@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  LAYER_FILES,
   applyPlaceLedger,
+  newlyDropped,
   remapAppNames,
   remapIdKeys,
   remapIdList,
@@ -12,7 +14,10 @@ import {
   withDroppedNames,
 } from "./apply-place-ledger.mjs";
 import addedPlaces from "../src/features/planner/data/added-places.json";
+import placeAliases from "../src/features/planner/data/place-aliases.json";
 import places from "../src/features/planner/data/places.json";
+import tombstones from "../src/features/planner/data/place-tombstones.json";
+import namesEn from "../src/features/translations/data/names.en.json";
 import citytour from "../src/features/home/data/citytour.json";
 import popularFallback from "../src/features/home/data/popular-fallback.json";
 import { POPULAR_MATCH } from "../src/lib/popular-match";
@@ -111,6 +116,68 @@ describe("apply-place-ledger: 웹 전용 id 키 층을 원장에 맞춘다", () 
     });
   });
 
+  it("newlyDropped: 받기 전 원장에 없던 합친 id · 뺀 id만 고르고, 이름은 받기 전 웹 행 → 정본 v2 행 순으로 찾는다", () => {
+    const res = newlyDropped({
+      aliases: { d1: "k1", d2: "k2", d3: "k1" },
+      oldAliases: { d1: "k1" },
+      removed: new Set(["gone", "anim", "v2only"]),
+      oldRemoved: new Set(["gone"]),
+      oldById: new Map([
+        ["d2", { ko: "둘", en: "Two" }],
+        ["anim", { ko: "애니메이션박물관", en: "Animation Museum" }],
+      ]),
+      byId: new Map([
+        ["k1", { ko: "하나", en: "One" }],
+        ["k2", { ko: "둘째", en: "Second" }],
+      ]),
+      droppedNames: {
+        d3: { ko: "셋", en: "Three" },
+        v2only: { ko: "정본에만", en: "Only In Data" },
+        anim: { ko: "무시", en: "Ignored" },
+      },
+    });
+    expect(res.merged).toEqual([
+      {
+        id: "d2",
+        drop: { ko: "둘", en: "Two" },
+        keep: { ko: "둘째", en: "Second" },
+      },
+      {
+        id: "d3",
+        drop: { ko: "셋", en: "Three" },
+        keep: { ko: "하나", en: "One" },
+      },
+    ]);
+    expect(res.removed).toEqual([
+      { id: "anim", place: { ko: "애니메이션박물관", en: "Animation Museum" } },
+      { id: "v2only", place: { ko: "정본에만", en: "Only In Data" } },
+    ]);
+  });
+
+  it("새로 뺀 장소(새 묘비)의 한국어 → 영어 이름이 names.en.json 끝에 들어간다(시티투어 경로 번역이 끊기지 않게)", async () => {
+    const id = Object.keys(tombstones).sort()[0];
+    const ko = "시험용 새로 뺀 장소";
+    expect(namesEn).not.toHaveProperty(ko);
+    const res = await applyPlaceLedger({
+      old: {
+        aliases: placeAliases,
+        places: [
+          ...places,
+          ...addedPlaces,
+          { id, ko, en: "Test Removed Place" },
+        ],
+        tombstones: Object.keys(tombstones).filter((t) => t !== id),
+      },
+      dry: true,
+    });
+    expect(res.removed).toEqual([id]);
+    expect(res.merged).toEqual([]);
+    expect(res.changed).toEqual([LAYER_FILES.namesEn]);
+    const next = JSON.parse(res.texts[LAYER_FILES.namesEn]);
+    expect(Object.keys(next)).toEqual([...Object.keys(namesEn), ko]);
+    expect(next[ko]).toBe("Test Removed Place");
+  });
+
   it("remapPopularMatch: 핀 id를 풀고, 뺀 장소를 가리키면 멈춘다", () => {
     const src = '[{ city: "서울", name: "가", id: "d1", note: "n" }]';
     expect(remapPopularMatch(src, aliases, removed)).toBe(
@@ -125,6 +192,7 @@ describe("apply-place-ledger: 웹 전용 id 키 층을 원장에 맞춘다", () 
     const res = await applyPlaceLedger({ dry: true });
     expect(res.changed).toEqual([]);
     expect(res.merged).toEqual([]);
+    expect(res.removed).toEqual([]);
   });
 
   it("[교차 참조] 시티투어 · 홈 수기 인기 장소 · 인기 대조표 핀은 모두 지금 장소다", () => {
@@ -138,11 +206,13 @@ describe("apply-place-ledger: 웹 전용 id 키 층을 원장에 맞춘다", () 
 });
 
 describe("pull-places가 apply-place-ledger를 부른다", () => {
-  it("받은 뒤 원장 정리를 돌리고, 받기 전 별칭 · 장소를 넘긴다", () => {
+  it("받은 뒤 원장 정리를 돌리고, 받기 전 별칭 · 장소 · 묘비와 정본의 합친 · 뺀 행 이름을 넘긴다", () => {
     const src = readFileSync(
       new URL("./pull-places.mjs", import.meta.url),
       "utf8",
     );
     expect(src).toMatch(/applyPlaceLedger\(\{ old, droppedNames \}\)/);
+    expect(src).toMatch(/tombstones: Object\.keys\(/);
+    expect(src).toMatch(/p\.status === "merged" \|\| p\.status === "removed"/);
   });
 });

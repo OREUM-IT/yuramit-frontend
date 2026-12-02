@@ -236,7 +236,7 @@ async function main() {
   const release = readRelease(dir, ref);
   if (!release.tag && prev?.commit === release.commit) release.tag = prev.tag;
 
-  // 받기 전 상태(새로 합친 장소의 이름을 apply-place-ledger에 넘긴다)
+  // 받기 전 상태(새로 합친 장소 · 새로 뺀 장소와 그 이름을 apply-place-ledger에 넘긴다)
   const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"));
   const old = {
     aliases: read(TARGETS["web/planner/place-aliases.json"].target),
@@ -244,6 +244,9 @@ async function main() {
       ...read(TARGETS["web/planner/places.json"].target),
       ...read(TARGETS["web/planner/added-places.json"].target),
     ],
+    tombstones: Object.keys(
+      read(TARGETS["web/planner/place-tombstones.json"].target),
+    ),
   };
 
   const changed = [];
@@ -266,13 +269,13 @@ async function main() {
     changed.push(spec.target);
   }
 
-  // 정본 places.json v2의 합친 행 이름(받기 전 웹에 없던 장소가 같은 릴리스에서 합쳐진 경우)
+  // 정본 places.json v2의 합친 · 뺀 행 이름(받기 전 웹에 없던 장소가 같은 릴리스에서 합쳐지거나 빠진 경우)
   const v2 = JSON.parse(
     git(dir, ["show", `${release.commit}:data/derived/places.json`]),
   );
   const droppedNames = Object.fromEntries(
     v2.places
-      .filter((p) => p.status === "merged")
+      .filter((p) => p.status === "merged" || p.status === "removed")
       .map((p) => [p.id, { ko: p.nameKo, en: p.nameEn }]),
   );
   const ledger = await applyPlaceLedger({ old, droppedNames });
@@ -294,6 +297,8 @@ async function main() {
     console.log(`  원장에 맞춤 ${relative(ROOT, f)}`);
   if (ledger.merged.length)
     console.log(`  새로 합친 id ${ledger.merged.join(" ")}`);
+  if (ledger.removed.length)
+    console.log(`  새로 뺀 id ${ledger.removed.join(" ")}`);
   console.log(
     changed.length + ledger.changed.length
       ? "바뀐 파일이 있다. npm run check 뒤 DATA_VERSION.json과 함께 커밋한다"

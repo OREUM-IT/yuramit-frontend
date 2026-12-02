@@ -249,7 +249,8 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   Android `sync_web_assets.sh`가 `*.json`을 복사하므로 같이 간다. `scripts/pull-places.test.ts`가 받은 파일에서 정본 몫을 다시 뽑아 sha256이 같은지 본다 —
   받은 파일을 손으로 고치면 실패한다
 - 받은 뒤 `scripts/apply-place-ledger.mjs`가 웹 전용 id 키 층(시티투어 `placeIds` · 홈 수기 인기 장소 · 앱 번역 이름 zh · ja · es · 테마 칸 · 이야기 ·
-  인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소의 한국어 → 영어 이름은 `names.en.json`에 더한다
+  인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소와 새로 뺀 장소의 한국어 → 영어 이름은
+  `names.en.json`에 더한다(정본에서 빠진 이름이 시티투어 경로 · 설명 글 번역에서 끊기지 않게)
 - 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 처음 받은 것은 yuramit-data `claude/places-single-source`
   브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다
 - 멈춘 스크립트(실행하면 yuramit-data 명령을 알려 주고 종료 코드 1): `add-manual-places` · `add-popular-places` · `merge-same-places` · `apply-place-fixes` ·

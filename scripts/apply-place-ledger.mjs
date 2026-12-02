@@ -14,7 +14,8 @@
 //   - theme/data/extras.json                          테마 장소 칸. 테마 목록(course/data/places.json)의 행 id면 테마 층 소유라 그대로 둔다
 //   - planner/data/stories.json                       한국어 장소 이름 키. 새로 합친 장소 이름의 이야기를 남긴 장소 이름으로 옮긴다
 //   - src/lib/popular-match.ts                        홈 인기 관광지 수기 대조표 핀 id
-//   - translations/data/names.en.json                 새로 합친 장소의 한국어 → 영어 이름을 더한다(설명 글 · 시티투어 경로 번역이 끊기지 않게)
+//   - translations/data/names.en.json                 새로 합친 장소 · 새로 뺀 장소의 한국어 → 영어 이름을 더한다(설명 글 · 시티투어 경로 번역이 끊기지 않게.
+//                                                     정본에서 빠진 장소는 place-names.en.json · 장소 en에서 사라진다)
 // 규칙: 합친 id(별칭 drop)는 남긴 id(keep)로 옮기고 남긴 쪽에 값이 있으면 그 값이 이긴다. 뺀 id(묘비)는 지운다.
 //   수기 대조표 핀이 뺀 장소를 가리키면 멈춘다(사람이 고른다).
 //   정본에서 받은 파일(places · added-places · place-details · signgu · place-aliases · place-ledger · place-tombstones ·
@@ -144,7 +145,39 @@ export function remapStories(stories, merged) {
 }
 
 /**
- * 고유명사 영어 표(names.en.json, 한국어 → 영어)에 뺀 장소의 이름을 더한다(merge-same-places.mjs에서 옮김).
+ * 받기 전 원장과 지금 원장을 비교해 이번에 새로 합친 장소 · 새로 뺀 장소와 그 이름을 구한다.
+ * 이름은 받기 전 웹 장소 행(oldById)에서, 없으면 정본 places.json v2의 합친 · 뺀 행 이름(droppedNames)에서 가져온다
+ * @param {{ aliases: Record<string, string>, oldAliases: Record<string, string>, removed: Set<string>, oldRemoved: Set<string>,
+ *   oldById: Map<string, { ko?: string, en?: string }>, byId: Map<string, { ko?: string, en?: string }>,
+ *   droppedNames?: Record<string, { ko?: string, en?: string }> }} opts
+ */
+export function newlyDropped({
+  aliases,
+  oldAliases,
+  removed,
+  oldRemoved,
+  oldById,
+  byId,
+  droppedNames = {},
+}) {
+  const name = (id) => oldById.get(id) ?? droppedNames[id];
+  const merged = Object.keys(aliases)
+    .filter((drop) => oldAliases[drop] === undefined)
+    .sort()
+    .map((drop) => ({
+      id: drop,
+      drop: name(drop),
+      keep: byId.get(aliases[drop]),
+    }));
+  const removedNow = [...removed]
+    .filter((id) => !oldRemoved.has(id))
+    .sort()
+    .map((id) => ({ id, place: name(id) }));
+  return { merged, removed: removedNow };
+}
+
+/**
+ * 고유명사 영어 표(names.en.json, 한국어 → 영어)에 뺀 장소(합친 장소의 drop · 묘비)의 이름을 더한다(merge-same-places.mjs에서 옮김).
  * 표에 이미 있거나 영어 이름에 한글이 섞였으면 넣지 않는다(표 순서는 그대로, 새 이름은 뒤에)
  */
 export function withDroppedNames(names, dropped) {
@@ -187,8 +220,11 @@ export async function formatFile(file, text) {
 
 /**
  * 웹 층을 지금 원장에 맞춰 쓴다. 바뀐 파일 경로 목록을 돌려준다.
- * old: 받기 전 상태 { aliases, places } — 새로 합친 장소(names.en · 이야기)를 가린다. 없으면 지금 별칭과 같다고 본다
- * droppedNames: id → { ko, en } 받기 전 웹에 없던 합친 장소 이름(정본 places.json의 merged 행)
+ * old: 받기 전 상태 { aliases, places, tombstones } — 새로 합친 장소(names.en · 이야기)와 새로 뺀 장소(names.en)를 가린다.
+ *   없으면(혼자 돌릴 때) 지금 별칭 · 묘비와 같다고 본다. tombstones는 받기 전 묘비 id 목록
+ * droppedNames: id → { ko, en } 받기 전 웹에 없던 합친 · 뺀 장소 이름(정본 places.json의 merged · removed 행)
+ * @param {{ old?: { aliases: Record<string, string>, places: { id: string, ko?: string, en?: string }[], tombstones?: string[] },
+ *   droppedNames?: Record<string, { ko?: string, en?: string }>, dry?: boolean }} [opts]
  */
 export async function applyPlaceLedger({
   old,
@@ -202,16 +238,15 @@ export async function applyPlaceLedger({
     ...readJson(LAYER_FILES.added),
   ];
   const byId = new Map(places.map((p) => [p.id, p]));
-  const oldAliases = old?.aliases ?? aliases;
-  const oldById = new Map((old?.places ?? []).map((p) => [p.id, p]));
-  const merged = Object.keys(aliases)
-    .filter((drop) => oldAliases[drop] === undefined)
-    .sort()
-    .map((drop) => ({
-      id: drop,
-      drop: oldById.get(drop) ?? droppedNames[drop],
-      keep: byId.get(aliases[drop]),
-    }));
+  const { merged, removed: removedNow } = newlyDropped({
+    aliases,
+    oldAliases: old?.aliases ?? aliases,
+    removed,
+    oldRemoved: old?.tombstones ? new Set(old.tombstones) : removed,
+    oldById: new Map((old?.places ?? []).map((p) => [p.id, p])),
+    byId,
+    droppedNames,
+  });
 
   const writes = [];
   const json = (file, before, after) => {
@@ -263,7 +298,7 @@ export async function applyPlaceLedger({
   }
   json(LAYER_FILES.extras, extras, extrasNew);
 
-  // 이야기 · 고유명사 영어 표: 새로 합친 장소만
+  // 이야기: 새로 합친 장소만. 고유명사 영어 표: 새로 합친 장소와 새로 뺀 장소
   const stories = readJson(LAYER_FILES.stories);
   const storiesNew = { ...stories };
   remapStories(storiesNew, merged);
@@ -272,7 +307,12 @@ export async function applyPlaceLedger({
   json(
     LAYER_FILES.namesEn,
     namesEn,
-    withDroppedNames(namesEn, merged.map((m) => m.drop).filter(Boolean)),
+    withDroppedNames(
+      namesEn,
+      [...merged.map((m) => m.drop), ...removedNow.map((r) => r.place)].filter(
+        Boolean,
+      ),
+    ),
   );
 
   // 홈 인기 관광지 수기 대조표(TS 원문)
@@ -281,17 +321,30 @@ export async function applyPlaceLedger({
   if (matchNew !== match) writes.push([LAYER_FILES.popularMatch, matchNew]);
 
   const done = [];
+  /** @type {Record<string, string>} 파일 → 쓴(--dry면 쓸) 텍스트 */
+  const texts = {};
   for (const [file, text] of writes) {
     const formatted = await formatFile(file, text);
     if (!dry) writeFileSync(file, formatted, "utf8");
     done.push(file);
+    texts[file] = formatted;
   }
   for (const m of merged)
     if (!m.drop)
       console.warn(
         `주의: 새로 합친 ${m.id}의 이름을 몰라 names.en.json · 이야기를 옮기지 않았다`,
       );
-  return { changed: done, merged: merged.map((m) => m.id) };
+  for (const r of removedNow)
+    if (!r.place)
+      console.warn(
+        `주의: 새로 뺀 ${r.id}의 이름을 몰라 names.en.json에 더하지 않았다`,
+      );
+  return {
+    changed: done,
+    merged: merged.map((m) => m.id),
+    removed: removedNow.map((r) => r.id),
+    texts,
+  };
 }
 
 async function main() {
