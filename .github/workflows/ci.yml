@@ -40,3 +40,45 @@ jobs:
 
       - name: 린트 · 타입 검사 · 포맷 검사 · 빌드
         run: npm run check
+
+  # 장소 파일은 yuramit-data(장소 정본, 공개 저장소)에서 받는다(scripts/pull-places.mjs, docs/structure.md 「장소 데이터는 yuramit-data에서 받는다」).
+  # DATA_VERSION.json에 적은 커밋으로 다시 받아 커밋된 파일과 한 바이트도 다르지 않은지 본다.
+  # 받은 파일을 손으로 고쳤거나, 받지 않고 DATA_VERSION만 바꿨거나, 웹 전용 id 키 층을 원장에 맞추지 않았으면 실패한다
+  places:
+    name: places
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: 체크아웃
+        uses: actions/checkout@v7
+
+      - name: Node.js 설치
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: 고정한 yuramit-data 커밋 읽기
+        run: |
+          commit="$(node -p 'require("./src/features/planner/data/DATA_VERSION.json").commit')"
+          echo "$commit" | grep -Eq '^[0-9a-f]{40}$'
+          echo "DATA_COMMIT=$commit" >> "$GITHUB_ENV"
+
+      - name: yuramit-data 체크아웃
+        uses: actions/checkout@v7
+        with:
+          repository: OREUM-IT/yuramit-data
+          ref: ${{ env.DATA_COMMIT }}
+          path: .yuramit-data
+          persist-credentials: false
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 장소 다시 받기
+        run: node scripts/pull-places.mjs --data .yuramit-data
+
+      - name: 받은 파일이 커밋과 같은지
+        run: git diff --exit-code
