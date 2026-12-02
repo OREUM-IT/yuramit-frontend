@@ -192,7 +192,7 @@
     "url": "",
     "date": "2026-07-30",
     "city": "대구",
-    "placeIds": ["ctm6ac41f30", "ctt10", "ctt11"]
+    "placeIds": ["ctt9", "ctt10", "ctt11"]
   },
   {
     "region": "대구",
@@ -729,7 +729,7 @@
     "url": "http://tour.hscity.go.kr/citytour/",
     "date": "2026-08-01",
     "city": "화성",
-    "placeIds": ["ctt76", "ctt77", "ctu21"]
+    "placeIds": ["nax1513", "ctt77", "ctu21"]
   },
   {
     "region": "화성",
@@ -1434,7 +1434,7 @@
     "url": "http://www.2000green.com/",
     "date": "2026-07-06",
     "city": "이천",
-    "placeIds": ["ctt132"]
+    "placeIds": ["nax1196"]
   },
   {
     "region": "이천",
@@ -1797,7 +1797,7 @@
     "url": "http://www.gbtour.kr/",
     "date": "2026-06-30",
     "city": "안동",
-    "placeIds": ["nax158", "ctt171", "nax157", "nax162"]
+    "placeIds": ["nax158", "nax1137", "nax157", "nax162"]
   },
   {
     "region": "안동",
@@ -2271,7 +2271,7 @@
     "url": "https://mirihae.com/itoct",
     "date": "2026-03-13",
     "city": "인천",
-    "placeIds": ["ctm49424e71", "nax716", "ctm55dd9900", "ctmc944883e"]
+    "placeIds": ["ctm49424e71", "nax716", "ctm55dd9900", "ro42"]
   },
   {
     "region": "인천",
@@ -2863,7 +2863,7 @@
     "url": "",
     "date": "2025-12-29",
     "city": "태안",
-    "placeIds": ["ctmf52d1536", "nax316", "nax315", "nax314"]
+    "placeIds": ["ctt234", "nax316", "nax315", "nax314"]
   },
   {
     "region": "춘천",
@@ -2945,7 +2945,7 @@
     "url": "https://citytour.ticketplay.zone/",
     "date": "2026-03-09",
     "city": "춘천",
-    "placeIds": ["ctt238", "nax232", "ctm1a44365c"]
+    "placeIds": ["ctt238", "nax232", "ro489"]
   },
   {
     "region": "춘천",
@@ -3155,7 +3155,7 @@
     "url": "https://www.garamtour.kr/",
     "date": "2026-02-19",
     "city": "포항",
-    "placeIds": ["nax227", "ctm396d139f", "nax827", "ctm879b63b6"]
+    "placeIds": ["nax227", "nax229", "nax827", "ctm879b63b6"]
   },
   {
     "region": "포항",
@@ -3365,7 +3365,7 @@
     "url": "https://www.nbtour.co.kr/",
     "date": "2024-01-29",
     "city": "전주",
-    "placeIds": ["nax109", "ctm468a27c7", "ctt282"]
+    "placeIds": ["nax109", "ctt281", "ctt282"]
   },
   {
     "region": "완주",
@@ -3405,7 +3405,7 @@
     "url": "",
     "date": "2025-06-20",
     "city": "평창",
-    "placeIds": ["nax521", "nax524", "ctme5d08768"]
+    "placeIds": ["nax521", "nax524", "ctt283"]
   },
   {
     "region": "공주",
@@ -3652,7 +3652,7 @@
     "url": "",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctt305", "ctu60", "ctmc9abb537"]
+    "placeIds": ["ctt305", "ctu60", "nax22"]
   },
   {
     "region": "대전",
@@ -3716,7 +3716,7 @@
     "url": "",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctmc9abb537", "nax22", "ctt308", "ro697"]
+    "placeIds": ["nax22", "ctt308", "ro697"]
   },
   {
     "region": "대전",
@@ -3796,7 +3796,7 @@
     "url": "",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctmc1225c3e", "nax653", "ctt318"]
+    "placeIds": ["nax656", "nax653", "ctt318"]
   },
   {
     "region": "아산",
@@ -3812,7 +3812,7 @@
     "url": "",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctt319", "ctm80acc61b", "nax654", "ctmc1225c3e"]
+    "placeIds": ["ctt319", "ctm80acc61b", "nax654", "nax656"]
   },
   {
     "region": "대전",
@@ -3947,7 +3947,7 @@
     "url": "",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctt323", "ctt324", "nax5", "ctmc9abb537", "nax830", "ctt325"]
+    "placeIds": ["ctt323", "ctt324", "nax5", "nax22", "nax830", "ctt325"]
   },
   {
     "region": "태안",
@@ -4195,7 +4195,7 @@
     "url": "",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctt319", "ctmc1225c3e", "nax654"]
+    "placeIds": ["ctt319", "nax656", "nax654"]
   },
   {
     "region": "대전",
@@ -4598,7 +4598,7 @@
     "url": "",
     "date": "2024-02-01",
     "city": "안산",
-    "placeIds": ["ctmb12d44f4", "ctt76"]
+    "placeIds": ["ctmb12d44f4", "nax1513"]
   },
   {
     "region": "서울",
@@ -4646,7 +4646,7 @@
     "url": "",
     "date": "2024-02-01",
     "city": "시흥",
-    "placeIds": ["ctm3de96d9a", "ctt76"]
+    "placeIds": ["ctm3de96d9a", "nax1513"]
   },
   {
     "region": "서울",

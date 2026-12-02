@@ -22,10 +22,10 @@ describe("?place= 첫 선택(initialSelection)", () => {
     expect(initialSelection("nax701", SEOUL)).toBe("kdx26");
   });
 
-  it("원장의 합친 id 90개는 모두 남긴 장소를, 아주 뺀 id 42개는 아무것도 고르지 않는다(시트를 열지 않는다)", () => {
+  it("원장의 합친 id 118개(웹 90 + Android 앱 병합 28)는 모두 남긴 장소를, 아주 뺀 id 42개는 아무것도 고르지 않는다(시트를 열지 않는다)", () => {
     const merged = LEDGER.filter((r) => r.status === "merged");
     const removed = LEDGER.filter((r) => r.status === "removed");
-    expect([merged.length, removed.length]).toEqual([90, 42]);
+    expect([merged.length, removed.length]).toEqual([118, 42]);
     for (const r of merged)
       expect(initialSelection(r.id, NATION), r.id).toBe(r.aliasOf);
     for (const r of removed)

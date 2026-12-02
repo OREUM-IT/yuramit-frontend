@@ -23,14 +23,15 @@ describe("haversineKm · distanceLabel", () => {
     expect(haversineKm(YEONGWOL, YEONGWOL)).toBe(0);
   });
 
-  it("목업 영월 목록과 같은 거리(도시 center에서 장소까지)", () => {
+  it("영월 목록 거리(도시 center에서 장소까지, 목업에 좌표 고침을 반영)", () => {
     const core = corePlaces(getThemePlaces("kings-warden"));
-    // 목업(9/27 warden.html) 지도 탭: 청령포 2.7 · 관풍헌 1.3 · 영월 장릉 0.8 · 선돌 3.3 · 어라연 8.1 km
+    // 목업(9/27 warden.html) 지도 탭: 청령포 2.7 · 관풍헌 1.3 · 영월 장릉 0.8 · 선돌 3.3 · 어라연 8.1 km.
+    // 관풍헌(yw3) · 선돌(yw4)은 Android 좌표 고침을 흡수해(장소 정본 8 · 9단계) 1.5 · 2.9 km가 되었다
     expect(core.map((p) => distanceLabel(p, YEONGWOL))).toEqual([
       "2.7",
-      "1.3",
+      "1.5",
       "0.8",
-      "3.3",
+      "2.9",
       "8.1",
     ]);
   });
