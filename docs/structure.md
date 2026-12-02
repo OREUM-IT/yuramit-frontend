@@ -239,7 +239,8 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
 | 새 버전 받기                                                      | `node scripts/pull-places.mjs --ref <태그\|커밋>` → `npm run check` → `DATA_VERSION.json`과 함께 커밋                                |
 | 받은 것 확인                                                      | `node scripts/pull-places.mjs`(DATA_VERSION.json의 커밋을 다시 받는다) → `git diff`가 비어야 한다. CI `places` job이 같은 일을 한다  |
 
-- yuramit-data 폴더: `--data <폴더>` → 환경변수 `YURAMIT_DATA_DIR` → 이 리포 옆 `../yuramit-data`(git 클론). 그 커밋에서 `git show`로 읽고
+- yuramit-data 폴더: `--data <폴더>` → 환경변수 `YURAMIT_DATA_DIR` → 이 리포 옆 `../yuramit-data`(git 클론). CI처럼 이 리포 안 `.yuramit-data`에 클론해도 된다
+  (`.gitignore` · eslint가 건너뛴다). 그 커밋에서 `git show`로 읽고
   파일마다 sha256을 `data/derived/places.manifest.json`과 맞춘다. 다르거나 빠지거나 받을 자리를 정하지 않은 새 투영 파일이 있으면 멈춘다
 - 받는 파일: 통째 8개(`planner/data`의 `places` · `added-places` · `place-details` · `signgu` · `place-aliases` · `place-ledger` · `place-tombstones`,
   `translations/data/place-names.en`)는 바이트 그대로 쓰고 `.prettierignore`에 넣었다. 섞인 4개는 키 단위로 합친 뒤 prettier를 돌린다:

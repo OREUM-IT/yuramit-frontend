@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // yuramit-data(장소 정본) 클론. CI places job과 같은 자리에 받았을 때(.gitignore)
+    ".yuramit-data/**",
   ]),
 ]);
 
