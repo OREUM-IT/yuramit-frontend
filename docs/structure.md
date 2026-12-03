@@ -279,6 +279,16 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   git 이력(c95fcb6)과 yuramit-analytics `analysis/treasure_sites.csv`에 있다. 지운 코드도 git 이력에 있다.
   관광공사 API로 `pop<contentid>` · `odii<tid>` 장소를 모으던 수집기는 yuramit-data로 옮기지 않았다. 새 장소는 yuramit-data `make place-add`(id `ctm<해시>`)로 더한다.
   `scripts/official-name-fixes.mjs`(그 장소가 아닌 중 · 일 공식 명칭 목록과 시험)는 같은 검사가 yuramit-data 시험으로 머지될 때까지 남긴다.
+  같은 까닭으로 지운 시험 중 받은 장소 파일만 읽던 검사는 `src/features/planner/data.test.ts` 「받은 장소 파일 지킴」으로 옮겼다(yuramit-data develop 223a0e0에는
+  같은 시험이 없다): 좌표 기준 `src.ko`에 작업 기록(날짜 · 사용자 요청 · 검증 · 확인 필요 · 좌표 수기 입력 · 노선 표기)이 없다(옛 `clean-place-sources`),
+  숙소 말고는 같은 도시에 정규화한 이름이 같은 장소가 없다 · 합친 id와 뺀 id는 `place-details` · `signgu`에 없고 남긴 장소는 둘 다 있다(옛 `merge-same-places`),
+  명단 문장을 붙인 11곳의 설명에 그 명단 이름이 있다(옛 `apply-place-notes`). yuramit-data는 같은 이름 · 가까운 장소를 합칠 후보로 보고만 하고(150m 안) 실패하지 않으며,
+  `make place-add`는 수기 표에 `coord` 칸이 비면 `src.ko`에 「좌표 수기 입력(지도 검증 필요, 날짜)」를 적는다. 그대로 받으면 위 시험이 실패하므로
+  yuramit-data에서 `coord`를 채우거나 `src`를 고쳐 다시 만든 뒤 받는다.
+  배지 명단 검사(옛 `apply-badge-lists` 「k100 · un · bf는 명단의 장소에만」, 플래너 · 테마 코스)는 명단 표가 이 리포에 없어 옮기지 못했다.
+  웹은 대리 검사만 한다: 배지 수(100선 153 · 유네스코 95 · 열린관광지 203), 100선 배지 ⇔ `place-details`의 100선 선정 정보(99건, 건마다 장소 수),
+  테마 코스 장소의 배지 = 같은 장소(테마 층 소유 행은 남긴 장소)의 플래너 배지. yuramit-data는 명단 id가 원장에 있는지만 보므로(`key_layers`) 명단 ⇔ 배지(`master.csv`의
+  `k100` · `un` · `bf`)가 같은지 보는 시험을 그쪽에 더해야 한다. 이 검사들이 yuramit-data 시험으로 머지되면 웹 쪽은 지워도 된다.
   장소 부분만 멈춘 것: `build-planner`(관문 · 출발지만), `build-names`(권역 · 도시 이름만), `city-names`(중 · 일 · 스페인어 도시 이름만.
   영어 도시 이름은 정본과 같은지만 본다), `manual-regions`(관문 · 출발지만. 수기 도시는 정본과 같은지만 본다), `names-sheet import`(웹 이름만 쓰고 장소 한국어 · 영어는
   yuramit-data 고침 명령 파일로 내보낸다). 공용 CSV 함수는 `scripts/lib/csv.mjs`.
