@@ -355,7 +355,7 @@ describe("번역의 숫자 열이 원문과 같다", () => {
     expect(bad.slice(0, 5)).toEqual([]);
   });
 
-  it("장소 이름 표의 장소는 places.json에 영어 이름으로 채워져 있다(scripts/place-names.mjs)", () => {
+  it("장소 이름 표의 장소는 places.json에 영어 이름으로 채워져 있다(둘 다 yuramit-data에서 받는다)", () => {
     for (const [id, en] of Object.entries(
       placeNamesEn as Record<string, string>,
     ))

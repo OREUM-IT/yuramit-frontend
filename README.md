@@ -14,7 +14,7 @@ git remote set-url origin https://github.com/OREUM-IT/yuramit-frontend.git
 ```
 
 팀 저장소도 같이 옮겼다: `backend` → `yuramit-backend`, `data-server` → `yuramit-data`, `adroid-app` → `yuramit-android`, `Data-Analytics` → `yuramit-analytics`(모두 `OREUM-IT`). PoC `Tour-Navigator-App`은 이름 그대로다.
-장소 데이터 스크립트는 이 리포 옆 `../yuramit-data` 폴더를 찾고, 없으면 옛 이름 `../data-server`를 쓴다(`DATA_SERVER_DIR`로 바꿀 수 있다).
+장소 데이터를 받는 `scripts/pull-places.mjs`는 `--data <폴더>` → 환경변수 `YURAMIT_DATA_DIR` → 이 리포 옆 `../yuramit-data` 차례로 yuramit-data 클론을 찾는다.
 
 ## 기술 스택
 

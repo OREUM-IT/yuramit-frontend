@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 // 데이터 번역 표(설명 틀 · 운영시간 · 좌표 기준 · 시티투어 · 관광안내소 · 장면)는 서버에서만 읽는다(text.ts 머리 주석).
 // 클라이언트 컴포넌트("use client" 파일)에서 import(타입만 쓰는 import type은 빼고)를 따라가 번역 표에 닿지 않는지 본다.
-// 플래너 장소의 영어 이름은 places.json의 en에 이미 채워져 있어(scripts/place-names.mjs) 표를 따로 싣지 않는다
+// 플래너 장소의 영어 이름은 places.json의 en에 이미 채워져 있어(yuramit-data 정본에서 받는다) 표를 따로 싣지 않는다
 const SRC = resolve(__dirname, "../..");
 const DATA_DIR = resolve(SRC, "features/translations/data");
 const TEXT = resolve(SRC, "features/translations/text.ts");

@@ -19,7 +19,7 @@ export type PlannerPlaceDetail = {
   /** 한국관광공사 연관 관광지에서 추가된 장소 */
   rs?: true;
   /**
-   * 한국관광 100선 선정 정보(scripts/apply-badge-lists.mjs, 명단 scripts/data/k100-list.csv).
+   * 한국관광 100선 선정 정보(yuramit-data 정본, 명단 places/lists/k100.csv).
    * edition = 선정 판(2025~2026), entry = 명단 이름, places = 그 건이 묶은 장소 수(5대 고궁이면 5)
    */
   k100?: { edition: string; entry: string; places: number };

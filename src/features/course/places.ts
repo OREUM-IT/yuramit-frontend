@@ -8,7 +8,7 @@ import { legInfo, type TravelMode } from "./schedule";
 //                   같은 id 행의 좌표 · 배지(lat · lng · k100 · un · bf)는 yuramit-data 정본에서 scripts/pull-places.mjs가 덮는다.
 //                   테마 층 소유 행(합친 id kdx10 · kdx47 · jdx50 · bcx30)은 웹 값 그대로다
 // data/hubs.json:   Tour-Navigator-App/Tour Planner.dc.html 의 REGION_HUB(쓰는 시군만) · ORIGINS · METRO_NET
-// 처음에는 scripts/build-places.mjs 로 만들었다(장소 정본 이관 뒤 멈춤). 좌표 · 배지는 손으로 고치지 않는다.
+// 처음에는 build-places.mjs 로 만들었다(장소 정본 이관 뒤 멈추고 11단계에서 지움). 좌표 · 배지는 손으로 고치지 않는다.
 
 export type Place = SchedulePlace & {
   n: number | null;

@@ -1,6 +1,6 @@
 // 홈 「지금 인기 관광지」 ↔ 플래너 장소 연결의 수기 대조표.
 // 집중률 관광지 이름(tAtsNm, 한국관광 데이터랩 인기 관광지와 같은 명단)이 이름 규칙(tour-popular.ts nameScore: 같음 · 한쪽이 다른 쪽을 품음,
-// 표기 차이 맞춤)으로도 앱 장소와 이어지지 않을 때 여기에 적는다. matchPlace(홈) · matchInPool(모으기 tour-collect)이 규칙보다 먼저 본다.
+// 표기 차이 맞춤)으로도 앱 장소와 이어지지 않을 때 여기에 적는다. matchPlace(홈)가 규칙보다 먼저 본다.
 // 규칙으로 이어지는 이름은 적지 않는다(popular-match.test가 확인한다). 데이터랩 교차표(yuramit-analytics age_upgrade/data/datalab_place_crosswalk.csv)와 같은 짝이다.
 import { crowdName } from "./tour-crowd";
 

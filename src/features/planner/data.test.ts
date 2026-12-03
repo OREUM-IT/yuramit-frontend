@@ -3,7 +3,10 @@ import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import themePlaces from "../course/data/places.json";
 import addedPlaces from "./data/added-places.json";
+import placeDetails from "./data/place-details.json";
 import placeLedger from "./data/place-ledger.json";
+import signguCodes from "./data/signgu.json";
+import type { PlannerPlaceDetail } from "./place-detail";
 import {
   canonicalPlaceId,
   CITY_GROUPS,
@@ -55,8 +58,8 @@ const REGION_CITY_COUNT = {
   jeju: 2,
 };
 
-// 인기 관광지에서 누적한 추가 장소(added-places.json, scripts/add-popular-places.mjs)는 빌드 장소 뒤에 붙는다.
-// 빌드 장소 3,109곳에서 같은 장소 통합(scripts/data/same-places.csv, scripts/merge-same-places.mjs)으로 77곳을 뺀 3,032곳,
+// 추가 장소(added-places.json, 예전 인기 관광지 모으기 · 수기 표로 누적, 지금은 yuramit-data에서 받는다)는 빌드 장소 뒤에 붙는다.
+// 빌드 장소 3,109곳에서 같은 장소 통합(웹 merge-same-places, 지금은 yuramit-data 별칭)으로 77곳을 뺀 3,032곳,
 // 문을 닫은 충주 라이트월드(nax40, build-planner.mjs CLOSED_IDS, 2026-10-04)를 뺀 3,031곳
 // (이름 혼용 전수 점검으로 14곳을 더 합쳤다: 김녕성세기해변 → 김녕해수욕장, 인사동 문화의거리 → 인사동 …),
 // Android 앱 병합(장소 정본 8단계)으로 11곳을 더 합친 3,020곳
@@ -237,9 +240,9 @@ describe("플래너 데이터", () => {
   });
 
   // 데이터랩 인기 · 관광특구 · 관광단지는 yuramit-data(develop ac9eb34) popRank · zone 기준
-  // 100선 · 열린관광지는 공식 명단 표(scripts/data/k100-list.csv · open-tourism-list.csv, scripts/apply-badge-lists.mjs) 기준:
+  // 100선 · 열린관광지는 공식 명단 표(yuramit-data places/lists/k100.csv · open-tourism.csv) 기준:
   // 100선 100건이 묶은 장소 153곳(5대 고궁 5곳 · 한강공원 10곳 …), 열린관광지 2015~2026 211건이 가리키는 장소 203곳
-  // 유네스코는 세계유산 17건 구성요소 표(scripts/data/unesco-list.csv) 기준 95곳(2025 반구천의 암각화 포함, 2026-10-04)
+  // 유네스코는 세계유산 17건 구성요소 표(yuramit-data places/lists/unesco.csv) 기준 95곳(2025 반구천의 암각화 포함, 2026-10-04)
   it("배지 필터 장소 수: 데이터랩 인기 173 · 유네스코 95 · 100선 153 · 열린관광지 203 · 관광특구 · 관광단지 203", () => {
     expect(
       Object.fromEntries(
@@ -328,7 +331,7 @@ describe("도시별 장소 수(regions.json placeCounts)", () => {
 });
 
 describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목록 장소도 그 도시에", () => {
-  // 전용 화면 묶음과 전국 목록에 함께 있던 같은 장소는 하나로 합쳐 뺐다(scripts/merge-same-places.mjs, 2026-10-03). [남긴 id, 뺀 id]
+  // 전용 화면 묶음과 전국 목록에 함께 있던 같은 장소는 하나로 합쳐 뺐다(같은 장소 통합, 2026-10-03). [남긴 id, 뺀 id]
   // 뺀 id는 place-aliases.json으로 남긴 장소에 이어진다. 전용 화면 쪽을 남기고 전국 목록 쪽의 인기 순위를 옮겼다(서울스카이 · 올레시장 · 사려니숲길)
   const SAME: readonly [string, string][] = [
     ["bc10", "ctt7"], // 부산 BIFF 광장 = BIFF광장
@@ -439,7 +442,124 @@ describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목�
   });
 });
 
-// id 원장(data/place-ledger.json, scripts/place-ledger.mjs): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
+// 받은 장소 파일 지킴: 11단계(정리)에서 지운 장소 스크립트 시험 중 받은 파일만 읽던 검사를 옮겼다(옛 시험 이름은 각 it 위 주석).
+// 같은 검사가 yuramit-data 시험에 없어서, 그쪽에 생길 때까지 웹이 받을 때(pull-places → npm run check) 잡는다(docs/structure.md).
+// 명단 표(100선 · 열린관광지 · 유네스코)는 이 리포에 없어 「배지는 명단의 장소에만」은 그대로 옮기지 못하고 대리 검사로 본다
+const DETAILS = placeDetails as Record<string, PlannerPlaceDetail>;
+const SIGNGU = signguCodes as Record<string, string>;
+
+describe("받은 장소 파일 지킴(11단계에서 지운 스크립트 시험을 옮김)", () => {
+  const activeIds = new Set(PLANNER_PLACES.map((p) => p.id));
+  const byId = new Map(PLANNER_PLACES.map((p) => [p.id, p]));
+
+  // 옛 clean-place-sources.test 「장소 데이터의 좌표 기준에 작업 기록이 남지 않았다」.
+  // yuramit-data make place-add는 수기 표에 좌표 근거(coord)가 없으면 src.ko에 「좌표 수기 입력(지도 검증 필요, 날짜)」를 적고,
+  // 장소 시트는 한국어 화면에서 src.ko를 그대로 보인다(외국어 화면은 옮기지 못한 조각을 조용히 뺀다). 받기 전에 yuramit-data에서 고친다
+  it("좌표 기준(place-details.json src.ko)에 작업 기록(날짜 · 사용자 요청 · 검증 · 확인 필요 · 좌표 수기 입력 · 노선 표기)이 없다", () => {
+    const left = Object.entries(DETAILS).filter(([, d]) =>
+      /\d{4}-\d{2}-\d{2}|사용자 요청|검증 필요|확인 필요|좌표 수기 입력|노선 표기/.test(
+        d.src?.ko ?? "",
+      ),
+    );
+    expect(left.map(([id]) => id)).toEqual([]);
+  });
+
+  // 옛 merge-same-places.test. yuramit-data는 150m 안의 합칠 후보를 보고만 하고 실패하지 않는다
+  it("같은 도시에 정규화한 이름이 같은 장소가 없다(숙소 빼고. 앞의 도시 이름도 뗀다: 「부여 무량사」 = 「무량사」)", () => {
+    const norm = (s: string, city: string) => {
+      let k = s
+        .replace(/\(.*?\)|\[.*?\]/g, "")
+        .replace(/[\s·\-_.,'"]/g, "")
+        .toLowerCase();
+      if (k.startsWith(city) && k.length > city.length + 1)
+        k = k.slice(city.length);
+      return k;
+    };
+    const seen = new Map<string, string>();
+    const same: string[] = [];
+    for (const p of PLANNER_PLACES) {
+      if (p.cat === "stay") continue;
+      const key = `${p.locKo}|${norm(p.ko, p.locKo)}`;
+      const other = seen.get(key);
+      if (other) same.push(`${p.id} ${p.ko} = ${other}`);
+      else seen.set(key, p.id);
+    }
+    expect(same).toEqual([]);
+  });
+
+  // 옛 merge-same-places.test 「합친 id는 상세 · 시군구 표에 없고, 남긴 장소는 둘 다 있다」.
+  // 시군구 표의 키가 장소 id와 같은지는 lib/tour-api.test.ts가 본다
+  it("합친 id · 뺀 id는 상세 · 시군구 표에 없고, 남긴 장소는 둘 다 있으며, 상세 표의 키는 장소 id와 같다", () => {
+    for (const [drop, keep] of Object.entries(PLACE_ALIASES)) {
+      expect(drop in DETAILS, drop).toBe(false);
+      expect(drop in SIGNGU, drop).toBe(false);
+      expect(activeIds.has(keep), keep).toBe(true);
+      expect(keep in DETAILS, keep).toBe(true);
+      expect(keep in SIGNGU, keep).toBe(true);
+    }
+    for (const id of Object.keys(PLACE_TOMBSTONES)) {
+      expect(id in DETAILS, id).toBe(false);
+      expect(id in SIGNGU, id).toBe(false);
+    }
+    expect(Object.keys(DETAILS).sort()).toEqual([...activeIds].sort());
+  });
+
+  // 옛 apply-badge-lists.test 「배지는 표의 장소에만 있다」(플래너 · 테마 코스)의 대리 검사.
+  // 명단 표가 없어 k100 · un · bf가 명단과 같은지는 여기서 못 본다(배지 수 153 · 95 · 203은 위 「배지 필터 장소 수」가 본다).
+  // 명단 ⇔ 배지 검사는 yuramit-data 시험에 더해야 한다(docs/structure.md)
+  it("100선 배지(k100)는 상세에 100선 선정 정보가 있는 장소에만 있고, 선정 정보는 99건(100건 중 제주올레길은 장소 없음)으로 건마다 장소 수가 맞다", () => {
+    const flagged = PLANNER_PLACES.filter((p) => p.k100).map((p) => p.id);
+    const withInfo = Object.keys(DETAILS).filter((id) => DETAILS[id].k100);
+    expect(flagged.sort()).toEqual(withInfo.sort());
+    const byEntry = new Map<string, number[]>();
+    for (const id of withInfo) {
+      const k = DETAILS[id].k100!;
+      expect(k.edition, id).toBe("2025~2026");
+      byEntry.set(k.entry, [...(byEntry.get(k.entry) ?? []), k.places]);
+    }
+    expect(byEntry.size).toBe(99);
+    for (const [entry, counts] of byEntry)
+      expect(counts, entry).toEqual(counts.map(() => counts.length));
+  });
+
+  it("테마 코스 장소의 k100 · un · bf는 같은 장소(합친 테마 층 소유 행은 남긴 장소)의 플래너 배지와 같다", () => {
+    for (const list of Object.values(themePlaces))
+      for (const p of list) {
+        const q = byId.get(canonicalPlaceId(p.id));
+        expect(q, p.id).toBeDefined();
+        expect([p.k100, p.un, p.bf], p.id).toEqual([q!.k100, q!.un, q!.bf]);
+      }
+  });
+
+  // 옛 apply-place-notes.test 「표의 문장이 데이터 설명에 들어가 있다」. 문장 표는 yuramit-data places/lists/notes.csv이고
+  // 여기서는 그 표가 문장을 붙인 11곳의 한국어 설명에 그 명단 이름이 남았는지만 본다(문장 전체 · 새 행은 보지 않는다)
+  it("명단 문장(한식당 100선 · 식객 · 빵지도)을 붙인 11곳의 한국어 설명에 그 명단 이름이 있다", () => {
+    const LIST_NAME = {
+      한식당100선: "「한국인이 사랑하는 오래된 한식당 100선」",
+      식객: "『식객』",
+      빵지도: "「전국 빵지도」",
+    } as const;
+    const NOTED: readonly [string, keyof typeof LIST_NAME][] = [
+      ["ctmfd1d62c9", "한식당100선"],
+      ["ro115", "한식당100선"],
+      ["ro233", "한식당100선"],
+      ["ro262", "식객"],
+      ["ctm8ae05855", "식객"],
+      ["ctmda2ea78c", "빵지도"],
+      ["ro771", "빵지도"],
+      ["na6", "빵지도"],
+      ["ro264", "빵지도"],
+      ["nax286", "빵지도"],
+      ["ro163", "빵지도"],
+    ];
+    for (const [id, list] of NOTED)
+      expect(DETAILS[canonicalPlaceId(id)]?.desc?.ko, id).toContain(
+        LIST_NAME[list],
+      );
+  });
+});
+
+// id 원장(data/place-ledger.json, yuramit-data places/master.csv에서 받는다): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
 // 웹 전체 이력(2026-09-25 첫 커밋 ~ 2026-12-02 77d85d3)으로 시작했다: 4,987개 = 장소 4,855 + 합친 90 + 아주 뺀 42.
 // Android 앱 병합 28쌍을 흡수한 뒤(장소 정본 8단계): 4,987개 = 장소 4,827 + 합친 118 + 아주 뺀 42.
 // id는 바꾸지 않고, 원장은 줄지 않는다. 장소를 빼면 별명(place-aliases.json)이나 묘비(place-tombstones.json)가 남아야 한다
@@ -581,7 +701,7 @@ describe("장소 id 원장(place-ledger.json)", () => {
         `${r.id}: 원장 ${r.status}, 데이터 ${where(r.id).join("+") || "없음"}`,
     );
     expect(wrong).toEqual([]);
-    // 거꾸로 장소 · 별명 · 묘비의 id는 모두 원장에 있다(새 장소는 scripts/place-ledger.mjs로 원장 끝에 붙인다)
+    // 거꾸로 장소 · 별명 · 묘비의 id는 모두 원장에 있다(새 장소는 yuramit-data가 원장 끝에 붙인다)
     const known = new Set(ledgerIds);
     const unknown = [...activeIds, ...aliasIds, ...tombIds].filter(
       (id) => !known.has(id),

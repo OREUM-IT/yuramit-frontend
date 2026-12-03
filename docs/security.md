@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
 
 - 서버 전용이다(`NEXT_PUBLIC_`을 붙이지 않는다). 지도 JavaScript 키와 같은 카카오 개발자 앱의 REST API 키
 - 장소 대표 사진 마지막 단계(카카오 로컬 · 이미지 검색, `app/api/tour/photo`)와 코스 지도 도로 경로(카카오모빌리티 자동차 길찾기 · 카카오내비, `app/api/route`,
-  `docs/api.md` 「도로 경로」)가 쓴다. 좌표 보정 스크립트(`scripts/geocode-heritage-places.mjs`)도 같은 키를 읽는다
+  `docs/api.md` 「도로 경로」)가 쓴다
 - 도로 경로는 카카오 개발자 앱에서 카카오내비 API를 켜고 권한을 받아야 부를 수 있다. 켜지 않으면 카카오가 401 · 403을 돌려주고,
   우리 서버는 503 `not configured`로 바꿔 지도가 직선 점선으로 그린다
 - 쿼터: 무료 일일 쿼터 안에서 쓴다(카카오가 공개한 자동차 길찾기 쿼터는 하루 약 10,000건, 바뀔 수 있어 카카오 개발자 콘솔에서 확인한다).

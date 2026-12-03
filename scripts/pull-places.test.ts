@@ -24,7 +24,7 @@ const ledger = JSON.parse(
 ) as { id: string; status: string }[];
 
 // 장소 정본 이관 6단계: 장소 파일은 yuramit-data에서 받는다(scripts/pull-places.mjs).
-// 예전 데이터 일치 테스트(merge-same-places · apply-place-fixes의 「표대로 데이터에 들어가 있다」)를 이것으로 바꿨다.
+// 예전 데이터 일치 테스트(지운 merge-same-places · apply-place-fixes의 「표대로 데이터에 들어가 있다」)를 이것으로 바꿨다.
 // 받은 파일을 손으로 고치면 여기서 실패한다 → yuramit-data에서 고치고 다시 받는다
 describe("yuramit-data에서 받은 장소 파일(DATA_VERSION.json)", () => {
   it("DATA_VERSION은 커밋 · inputsSha · 투영 파일 12개와 그 자리를 적는다", () => {

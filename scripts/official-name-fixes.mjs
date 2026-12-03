@@ -4,7 +4,7 @@
 // 값은 id → 왜 뺐는지.
 // 장소 정본 이관(2026-12, 6단계) 뒤로 장소 부분은 멈췄다: 공식 중 · 일 이름(names/data places · place-details zh · ja)은 yuramit-data 정본
 // (nameZh · nameJa)에서 받고, 거르는 일도 그쪽이 한다. 이 목록은 받은 이름표에 틀린 공식 명칭이 다시 들어오지 않는지
-// scripts/official-name-fixes.test.ts가 보는 데만 쓴다(11단계에서 yuramit-data 검사로 옮기고 지운다)
+// scripts/official-name-fixes.test.ts가 보는 데만 쓴다. 같은 검사(id · 언어 목록)가 yuramit-data 시험으로 머지된 뒤 이 파일과 시험을 지운다
 
 export const WRONG_OFFICIAL_NAMES = {
   ja: {

@@ -5,7 +5,7 @@
 //
 // 장소 정본 이관(2026-12, 6단계) 뒤로 장소 부분은 멈췄다. 장소 공식 이름(zh · ja의 places)은 yuramit-data 정본
 // (nameZh · nameJa)에서 scripts/pull-places.mjs로 받는다. 이 스크립트는 권역 · 도시 이름만 다시 만들고 places는 지금 파일 값을 그대로 둔다
-// (스페인어 places는 원천에 없어 비어 있다). 공식 명칭 거르기(official-name-fixes.mjs)도 yuramit-data가 한다.
+// (스페인어 places는 원천에 없어 비어 있다). 그 장소가 아닌 공식 명칭을 거르는 일도 yuramit-data가 한다(official-name-fixes.mjs는 받은 값만 시험한다).
 //
 // 사용법:
 //   node scripts/build-names.mjs <Tour Planner.dc.html>
