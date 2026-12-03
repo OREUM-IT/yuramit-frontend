@@ -9,7 +9,7 @@
 //   - 꼭짓점(vertexes, [경도, 위도, 경도, 위도, …])을 이어 [위도, 경도] 목록으로 바꾸고, 양 끝을 핀에 붙인 뒤 Douglas–Peucker로 줄인다
 //   - 저장하지 못해 같은 요청도 매번 카카오를 부르므로, 카카오 앞에서 다른 사이트 페이지의 브라우저 요청(403)과 IP마다 토큰 버킷(429)으로 막는다
 // 키 · 카카오 오류 문구는 응답 · 로그에 넣지 않는다. 일정 시각(분)은 바꾸지 않는다: 화면은 선 · 구간 거리 · 요약 거리에만 쓴다.
-// 테스트(vitest)가 "@/" 경로를 풀지 못해 처리를 이 파일에 두고 Route Handler(app/api/route)는 부르기만 한다.
+// 처리는 이 파일에 두고(테스트가 부른다) Route Handler(app/api/route)는 부르기만 한다.
 import { kakaoRestKey } from "./kakao-rest";
 
 type LatLng = { lat: number; lng: number };

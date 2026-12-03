@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   applyCityNames,
+  cityEnProblems,
   cityNameProblems,
   loadCityNames,
 } from "./city-names.mjs";
@@ -17,7 +18,7 @@ describe("도시 이름표(scripts/data/city-names.csv)", () => {
     expect(cityNameProblems(rows, cities)).toEqual([]);
   });
 
-  it("표가 regions.json(영어)과 이름표(중 · 일 · 스페인어)에 그대로 들어가 있다", () => {
+  it("표가 받은 regions.json(영어, yuramit-data 도시 등록부)과 같고 이름표(중 · 일 · 스페인어)에 그대로 들어가 있다", () => {
     const tables: Record<string, { cities: Record<string, string> }> = {
       zh,
       ja,
@@ -47,5 +48,8 @@ describe("도시 이름표(scripts/data/city-names.csv)", () => {
     expect(applyCityNames(reg, tables, row)).toBe(4);
     expect(applyCityNames(reg, tables, row)).toBe(0);
     expect(reg.cities.가.en).toBe("Ga");
+    expect(cityEnProblems(row, { 가: { en: "Ga" } })).toEqual([]);
+    expect(cityEnProblems(row, { 가: { en: "Gah" } })).toHaveLength(1);
+    expect(cityEnProblems(row, {})).toEqual([]);
   });
 });

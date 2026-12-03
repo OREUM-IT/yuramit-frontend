@@ -6,15 +6,18 @@
 //     엑셀에서 바로 열리게 UTF-8 BOM을 붙인다. 장소의 중 · 일 「공식」은 원천 공식 명칭(names/data), 「앱」은 앱이 옮긴 이름이다
 //
 //   받기: node scripts/names-sheet.mjs import <edited.csv> [--dry]
-//     지금 데이터와 다른 칸만 옮긴다
-//       - 도시: scripts/data/city-names.csv 의 그 칸을 고친다 → node scripts/city-names.mjs
-//       - 장소: scripts/data/place-fixes.csv 에 이름 열(ko · en · zh · ja · es)만 채운 행을 더한다 → node scripts/apply-place-fixes.mjs
-//         (공식 명칭이 있는 장소의 중 · 일 이름은 원천 값이 이겨 바뀌지 않는다. 그런 칸은 따로 알린다)
-//     그 뒤 npm run format · npm run check
-import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
+//     지금 데이터와 다른 칸만 옮긴다. 장소 정본 이관(2026-12) 뒤로 받는 길을 둘로 나눴다
+//       - 웹이 갖는 이름은 이 리포에 바로 쓴다
+//         · 도시 중 · 일 · 스페인어: scripts/data/city-names.csv 의 그 칸 → node scripts/city-names.mjs
+//         · 장소의 앱 번역 이름(공식 명칭이 없는 중 · 일, 스페인어): src/features/translations/data/place-names.<언어>.json
+//       - 정본(yuramit-data) 이름은 이 리포에 쓰지 않고 yuramit-data에 낼 고침으로 내보낸다(<edited.csv>.yuramit-data.sh)
+//         · 장소 한국어 · 영어 이름: pending 고침(place-fix --field name, 사람이 판정해 accepted로 바꾼다)
+//         · 도시 영어 이름(도시 등록부 data/mapping/cities.json) · 장소 공식 중 · 일 이름: 고칠 곳만 알린다
+//     그 뒤 npm run format · npm run check. yuramit-data 고침은 그쪽 PR → make places → node scripts/pull-places.mjs
+import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv, toCsv as csvText } from "./lib/csv.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => JSON.parse(readFileSync(resolve(ROOT, p), "utf8"));
@@ -29,14 +32,7 @@ export const SHEET_COLUMNS = [
   "ja_src",
 ];
 
-const csvCell = (v) => {
-  const s = String(v ?? "");
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
-export const toCsv = (rows, cols = SHEET_COLUMNS) =>
-  [cols, ...rows.map((r) => cols.map((c) => r[c]))]
-    .map((r) => r.map(csvCell).join(","))
-    .join("\n") + "\n";
+export const toCsv = (rows, cols = SHEET_COLUMNS) => csvText(rows, cols);
 
 /** 지금 앱 데이터의 이름 시트 행(도시 → 장소 순) */
 export function currentSheet() {
@@ -120,28 +116,71 @@ export function diffSheet(current, edited) {
   return { cities, places };
 }
 
+/**
+ * 바뀐 칸을 받는 곳별로 나눈다(장소 정본 이관 뒤).
+ *   cityNames: 도시 중 · 일 · 스페인어 → 웹 city-names.csv
+ *   appNames: 장소 앱 번역 이름(공식 명칭이 없는 중 · 일, 스페인어) → 웹 translations
+ *   dataFixes: 장소 한국어 · 영어 → yuramit-data pending 고침(id마다 한 행, set {ko?, en?})
+ *   cityEn · officialNames: yuramit-data에서 사람이 고칠 곳(도시 등록부 · 공식 중 · 일 이름)
+ * @typedef {{ ko: string, field: string, from: string, to: string }} CityEdit
+ * @typedef {{ id: string, field: string, from: string, to: string, official: boolean }} PlaceEdit
+ * @param {{ cities: CityEdit[], places: PlaceEdit[] }} diff
+ */
+export function splitSheetEdits(diff) {
+  /** @type {{ cityNames: CityEdit[], cityEn: CityEdit[], appNames: PlaceEdit[], dataFixes: { id: string, set: Record<string, string> }[], officialNames: PlaceEdit[] }} */
+  const out = {
+    cityNames: [],
+    cityEn: [],
+    appNames: [],
+    dataFixes: [],
+    officialNames: [],
+  };
+  for (const c of diff.cities)
+    (c.field === "en" ? out.cityEn : out.cityNames).push(c);
+  const byId = new Map();
+  for (const p of diff.places) {
+    if (p.field === "ko" || p.field === "en")
+      byId.set(p.id, { ...(byId.get(p.id) ?? {}), [p.field]: p.to });
+    else if (p.official) out.officialNames.push(p);
+    else out.appNames.push(p);
+  }
+  out.dataFixes = [...byId].map(([id, set]) => ({ id, set }));
+  return out;
+}
+
+/** 셸 작은따옴표 인용 */
+const sh = (s) => `'${String(s).replace(/'/g, "'\\''")}'`;
+
+/** yuramit-data에서 돌릴 고침 명령(pending, was는 도구가 지금 값으로 채운다) */
+export function dataFixCommands(fixes, sheetName) {
+  return fixes.map(
+    (f) =>
+      `python -m pipeline.place_tools.fix --id ${sh(f.id)} --field name --set ${sh(JSON.stringify(f.set))} ` +
+      `--source ${sh("웹 다국어 지명 검토 시트")} --evidence ${sh(`이름 고침 — 다국어 지명 검토 시트(${sheetName})`)}`,
+  );
+}
+
 function main() {
   const [cmd, file] = process.argv.slice(2);
   const dry = process.argv.includes("--dry");
   if (cmd === "export" && file) {
     const rows = currentSheet();
-    writeFileSync(file, "﻿" + toCsv(rows), "utf8");
+    writeFileSync(file, "\ufeff" + toCsv(rows), "utf8");
     console.log(`이름 시트 ${rows.length}행 → ${file}`);
     return;
   }
   if (cmd === "import" && file) {
-    const edited = parseCsv(readFileSync(file, "utf8").replace(/^﻿/, ""));
+    const edited = parseCsv(readFileSync(file, "utf8"));
     const d = diffSheet(currentSheet(), edited);
+    const s = splitSheetEdits(d);
     console.log(`바뀐 칸: 도시 ${d.cities.length} · 장소 ${d.places.length}`);
     for (const x of [...d.cities, ...d.places])
-      console.log(
-        `  ${x.ko ?? x.id} ${x.field}: ${x.from} → ${x.to}${x.official ? " (공식 명칭이 있어 반영되지 않음)" : ""}`,
-      );
+      console.log(`  ${x.ko ?? x.id} ${x.field}: ${x.from} → ${x.to}`);
     if (dry) return console.log("--dry: 파일은 그대로");
-    if (d.cities.length) {
+    if (s.cityNames.length) {
       const path = resolve(ROOT, "scripts/data/city-names.csv");
       const rows = parseCsv(readFileSync(path, "utf8"));
-      for (const x of d.cities) {
+      for (const x of s.cityNames) {
         const r = rows.find((y) => y.ko === x.ko);
         r[x.field] = x.to;
         r.source = "앱 번역(검토 시트)";
@@ -151,44 +190,47 @@ function main() {
         toCsv(rows, ["ko", "en", "zh", "ja", "es", "source"]),
         "utf8",
       );
-    }
-    const byId = new Map();
-    for (const x of d.places.filter((p) => !p.official))
-      byId.set(x.id, { ...(byId.get(x.id) ?? {}), [x.field]: x.to });
-    if (byId.size) {
-      const cols = [
-        "id",
-        "city",
-        "lat",
-        "lng",
-        "reason",
-        "ko",
-        "en",
-        "zh",
-        "ja",
-        "es",
-      ];
-      const lines = [...byId].map(([id, f]) =>
-        cols
-          .map((c) =>
-            csvCell(
-              c === "id"
-                ? id
-                : c === "reason"
-                  ? "이름 고침 — 다국어 지명 검토 시트"
-                  : (f[c] ?? ""),
-            ),
-          )
-          .join(","),
+      console.log(
+        `웹: 도시 이름 ${s.cityNames.length}칸 → scripts/data/city-names.csv (node scripts/city-names.mjs)`,
       );
-      appendFileSync(
-        resolve(ROOT, "scripts/data/place-fixes.csv"),
-        lines.join("\n") + "\n",
+    }
+    for (const lang of ["zh", "ja", "es"]) {
+      const edits = s.appNames.filter((x) => x.field === lang);
+      if (!edits.length) continue;
+      const rel = `src/features/translations/data/place-names.${lang}.json`;
+      const table = read(rel);
+      for (const x of edits) table[x.id] = x.to;
+      writeFileSync(
+        resolve(ROOT, rel),
+        JSON.stringify(table, null, 2) + "\n",
         "utf8",
       );
+      console.log(`웹: 장소 앱 번역 ${lang} ${edits.length}칸 → ${rel}`);
     }
+    if (s.dataFixes.length) {
+      const out = `${file}.yuramit-data.sh`;
+      writeFileSync(
+        out,
+        [
+          "# yuramit-data 폴더에서 돌린다. 장소 한국어 · 영어 이름 고침(pending). 판정한 뒤 accepted로 바꾸고 make places",
+          ...dataFixCommands(s.dataFixes, file.split(/[\\/]/).pop()),
+        ].join("\n") + "\n",
+        "utf8",
+      );
+      console.log(
+        `yuramit-data: 장소 한국어 · 영어 이름 고침 ${s.dataFixes.length}곳 → ${out}`,
+      );
+    }
+    for (const x of s.cityEn)
+      console.log(
+        `yuramit-data: 도시 ${x.ko} 영어 이름 ${x.from} → ${x.to} (data/mapping/cities.json cities · names)`,
+      );
+    for (const x of s.officialNames)
+      console.log(
+        `yuramit-data: ${x.id} 공식 ${x.field} 이름 ${x.from} → ${x.to} (정본 nameZh · nameJa, 사람이 고친다)`,
+      );
     console.log(
-      "옮겼다. node scripts/city-names.mjs · node scripts/apply-place-fixes.mjs → npm run format",
+      "웹 몫은 썼다 → npm run format · npm run check. yuramit-data 몫은 그쪽 PR → make places → node scripts/pull-places.mjs",
     );
     return;
   }

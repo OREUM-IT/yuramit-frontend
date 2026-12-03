@@ -13,7 +13,6 @@
 //      (c) 대표 사진이 없으면 카카오 이미지 검색(dapi.kakao.com/v2/search/image)을 「카카오맵 장소 이름 + 동」으로 좁혀 가로 500 · 세로 300px 이상 첫 사진.
 //      카카오맵에서 같은 장소를 못 찾으면 사진을 쓰지 않는다(엉뚱한 사진 방지). 이미지 검색 사진은 출처에 원 사이트 이름을 적는다
 // 키(DATA_GO_KR_KEY)가 없으면 ①②를 건너뛰고 ③만 쓴다. 사진 주소는 https로 바꿔 돌려준다.
-// 테스트(vitest)가 "@/" 경로를 풀지 못해 상대 경로로 import한다.
 import {
   fetchTourItems,
   parseTourQuery,

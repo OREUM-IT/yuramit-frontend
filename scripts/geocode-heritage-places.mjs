@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 국가유산 소재지 표(scripts/data/treasure-sites.csv)를 카카오 로컬 API로 좌표에 맞춰 수기 장소 표(add-manual-places.mjs 입력)로 만든다.
 //
 // 사용법 (키는 환경변수로만 받는다. 파일 · 저장소에 쓰지 않는다):
@@ -16,8 +18,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseCsv } from "./add-manual-places.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 import { romanize } from "../src/lib/romanize.ts";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const KAKAO = "https://dapi.kakao.com/v2/local";
@@ -263,6 +266,10 @@ async function regionEntries(cities, key, fetchImpl) {
 }
 
 async function main() {
+  movedToYuramitData(
+    "scripts/geocode-heritage-places.mjs",
+    "좌표를 사람이 확인해 수기 표에 적고 make place-add CSV=<표> APPLY=1 (새 도시는 data/mapping/cities.json)",
+  );
   const args = process.argv.slice(2);
   const key = process.env.KAKAO_REST_KEY;
   if (!key) {

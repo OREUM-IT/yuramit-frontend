@@ -2,3 +2,12 @@ package-lock.json
 # next dev가 관리 블록을 원문 그대로 비교한다. 포매터가 건드리면 블록이 다시 써진다
 AGENTS.md
 CLAUDE.md
+# yuramit-data(장소 정본)에서 바이트 그대로 받는 파일(scripts/pull-places.mjs). sha256을 DATA_VERSION.json과 맞춰 본다
+src/features/planner/data/places.json
+src/features/planner/data/added-places.json
+src/features/planner/data/place-details.json
+src/features/planner/data/signgu.json
+src/features/planner/data/place-aliases.json
+src/features/planner/data/place-ledger.json
+src/features/planner/data/place-tombstones.json
+src/features/translations/data/place-names.en.json

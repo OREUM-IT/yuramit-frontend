@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 아래는 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 테마 5개의 장소 데이터(src/features/course/data/places.json)와
 // 광역 이동 관문·출발지(src/features/course/data/hubs.json)를 만든다.
 // 경주 2박3일 예시 재현 테스트용 목록(src/features/course/fixtures/gyeongju-nation.json)도 함께 만든다.
@@ -38,6 +40,12 @@ import {
   mergeDataServer,
   resolveDataServerDir,
 } from "./data-server.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
+
+movedToYuramitData(
+  "scripts/build-places.mjs",
+  "테마 장소 좌표 · 배지는 정본(places/lists/theme.csv · fixes.csv)에서 web/course/places.fields.json으로 받는다. 테마 목록 · 테마 층 소유 행은 이 리포 course/data/places.json을 직접 고친다",
+);
 
 const [csvPath, plannerPath, rescenePath, dataServerArg] =
   process.argv.slice(2);

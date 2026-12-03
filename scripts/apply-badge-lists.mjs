@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 한국관광 100선(k100) · 열린관광지(bf) · 유네스코 세계유산(un) 배지를 공식 명단 표로 다시 매긴다(PoC 체류시간 CSV 플래그를 덮는다).
 //   scripts/data/k100-list.csv          2025~2026 한국관광 100선 100건. 열: no · edition(선정 판, 2025~2026) · sido · sigungu · name · status · placeIds · note · source
 //   scripts/data/open-tourism-list.csv  열린관광지 2015~2026 선정지. 열: year · sido · sigungu · name · placeIds · note · source
@@ -20,46 +22,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PLANNER = resolve(ROOT, "src/features/planner/data");
 const COURSE = resolve(ROOT, "src/features/course/data/places.json"); // 테마 키 → 장소 목록
-
-/** 따옴표 칸을 읽는 작은 CSV 파서 */
-export function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c === '"' && text[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell);
-      if (row.some((v) => v !== "")) rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += c;
-  }
-  if (cell !== "" || row.length > 0) {
-    row.push(cell);
-    if (row.some((v) => v !== "")) rows.push(row);
-  }
-  const [head, ...body] = rows;
-  return body.map((r) =>
-    Object.fromEntries(head.map((h, i) => [h.replace(/^﻿/, ""), r[i] ?? ""])),
-  );
-}
 
 /** 표의 placeIds를 모은 집합 */
 export function listIds(rows) {
@@ -107,6 +75,10 @@ export function applyBadges(places, k100, bf, un) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/apply-badge-lists.mjs",
+    "places/lists/{k100,unesco,open-tourism}.csv를 고치고 make place-fix ID=<id> FIELD=badge SET='{\"k100\": true}' …",
+  );
   const dry = process.argv.includes("--dry");
   const read = (f) => JSON.parse(readFileSync(f, "utf8"));
   const k100Rows = parseCsv(

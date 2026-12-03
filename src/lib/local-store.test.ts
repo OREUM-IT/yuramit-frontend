@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+  canonicalSavedPlaces,
   isPlaceSaved,
   overwritePlannerPlan,
   overwriteThemePlan,
@@ -77,6 +78,53 @@ describe("toggleSavedPlace", () => {
     expect(removed).toEqual([
       { id: "yw1", source: "kings-warden", savedAt: 1, name },
     ]);
+  });
+});
+
+describe("canonicalSavedPlaces", () => {
+  // 투어 플래너가 넘기는 규칙처럼: 합쳐서 뺀 옛 id → 남긴 장소
+  const aliases: Record<string, string> = { nax701: "kdx26", nax9: "kdx26" };
+  const planner = { source: "planner", id: (id: string) => aliases[id] ?? id };
+  const at = (id: string, source: string, savedAt: number): SavedPlace => ({
+    id,
+    source,
+    savedAt,
+    name,
+  });
+
+  it("그 출처의 옛 id를 지금 id로 바꾸고 자리 · 저장 시각 · 이름은 그대로 둔다", () => {
+    const list = [at("yw1", "planner", 1), at("nax701", "planner", 2)];
+    expect(canonicalSavedPlaces(list, planner)).toEqual([
+      at("yw1", "planner", 1),
+      at("kdx26", "planner", 2),
+    ]);
+    expect(
+      isPlaceSaved(canonicalSavedPlaces(list, planner), "kdx26", "planner"),
+    ).toBe(true);
+  });
+
+  it("같은 장소가 둘이 되면 먼저 저장한 하나만 남긴다", () => {
+    const list = [
+      at("nax701", "planner", 1),
+      at("yw1", "planner", 2),
+      at("kdx26", "planner", 3),
+      at("nax9", "planner", 4),
+    ];
+    expect(canonicalSavedPlaces(list, planner)).toEqual([
+      at("kdx26", "planner", 1),
+      at("yw1", "planner", 2),
+    ]);
+  });
+
+  it("다른 출처(테마)는 같은 id라도 그대로 두고, 바뀐 것이 없으면 같은 목록을 돌려준다", () => {
+    const list = [
+      at("nax701", "kings-warden", 1),
+      at("kdx26", "planner", 2),
+      at("ro466", "planner", 3),
+    ];
+    expect(canonicalSavedPlaces(list, planner)).toBe(list);
+    const theme = [at("nax701", "kings-warden", 1)];
+    expect(canonicalSavedPlaces(theme, planner)).toBe(theme);
   });
 });
 

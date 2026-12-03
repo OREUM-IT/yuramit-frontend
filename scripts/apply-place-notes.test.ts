@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 import { appendSentence, applyNotes } from "./apply-place-notes.mjs";
 import details from "../src/features/planner/data/place-details.json";
 import aliases from "../src/features/planner/data/place-aliases.json";

@@ -3,7 +3,6 @@ import {
   manualId,
   manualPlaces,
   nearExisting,
-  parseCsv,
   stayMedians,
 } from "./add-manual-places.mjs";
 import { mergeAdded } from "./add-popular-places.mjs";
@@ -58,16 +57,6 @@ const row = (over: Record<string, string> = {}) => ({
   desc: "새로 적은 정원",
   descEn: "A newly listed garden",
   ...over,
-});
-
-describe("parseCsv", () => {
-  it("큰따옴표 안 쉼표 · BOM · 빈 줄을 다룬다", () => {
-    const rows = parseCsv('﻿a,b,c\n1,"x, y",3\n\n2,"he said ""hi""",\n');
-    expect(rows).toEqual([
-      { a: "1", b: "x, y", c: "3" },
-      { a: "2", b: 'he said "hi"', c: "" },
-    ]);
-  });
 });
 
 describe("manualId", () => {

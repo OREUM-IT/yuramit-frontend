@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 // 브라우저 localStorage에 두는 값. 추천 결과(recommend) · 코스 저장(course) · ME(me) · 머리줄 알림(components/Notifications)이 함께 쓴다.
 // 사생활 보호 창처럼 저장소를 막은 브라우저에서도 화면이 깨지지 않게 읽기 · 쓰기를 모두 try/catch로 감싼다.
@@ -362,9 +362,48 @@ export function writeSavedPlaces(list: readonly SavedPlace[]): boolean {
   return writeLocal(SAVED_PLACES_KEY, JSON.stringify(list));
 }
 
-/** 저장한 장소 목록과 토글 · 지우기. 서버 렌더와 하이드레이션 중에는 빈 목록 */
-export function useSavedPlaces() {
-  const list = parseSavedPlaces(useLocalValue(SAVED_PLACES_KEY));
+/** 한 출처에서 저장한 장소 id를 지금 id로 푸는 규칙(투어 플래너: 합쳐서 뺀 옛 id → 남긴 장소, planner/data.ts canonicalPlaceId) */
+export type SavedPlaceCanonical = {
+  source: string;
+  id: (id: string) => string;
+};
+
+/**
+ * source에서 저장한 장소의 id를 canonical로 바꾼 목록. 같은 장소가 둘이 되면 먼저 저장한 하나만 남긴다(자리 · 저장 시각 · 이름은 그대로).
+ * 다른 출처 항목과 풀리지 않는 id(아주 뺀 장소 등)는 그대로 둔다. 바뀐 것이 없으면 list를 그대로 돌려준다
+ */
+export function canonicalSavedPlaces(
+  list: readonly SavedPlace[],
+  { source, id: canonical }: SavedPlaceCanonical,
+): readonly SavedPlace[] {
+  const seen = new Set<string>();
+  const next: SavedPlace[] = [];
+  for (const p of list) {
+    if (p.source !== source) {
+      next.push(p);
+      continue;
+    }
+    const id = canonical(p.id);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    next.push(id === p.id ? p : { ...p, id });
+  }
+  return next.length === list.length && next.every((p, i) => p === list[i])
+    ? list
+    : next;
+}
+
+/**
+ * 저장한 장소 목록과 토글 · 지우기. 서버 렌더와 하이드레이션 중에는 빈 목록.
+ * canonical을 주면 그 출처의 옛 id를 지금 id로 풀어 읽고(canonicalSavedPlaces), 바뀌었으면 저장소에도 고쳐 쓴다(담은 코스의 usePlannerCourse와 같다)
+ */
+export function useSavedPlaces(canonical?: SavedPlaceCanonical) {
+  const stored = parseSavedPlaces(useLocalValue(SAVED_PLACES_KEY));
+  const list = canonical ? canonicalSavedPlaces(stored, canonical) : stored;
+  const stale = list !== stored;
+  useEffect(() => {
+    if (stale) writeSavedPlaces(list);
+  });
   return {
     list,
     has: (id: string, source: string) => isPlaceSaved(list, id, source),

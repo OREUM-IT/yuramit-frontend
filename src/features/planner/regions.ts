@@ -3,11 +3,11 @@ import { EMPTY_NAMES, type NameTable } from "../names/names";
 import regionsData from "./data/regions.json";
 
 // 투어 플래너의 권역 · 도시(이름 · 가운데 좌표) · 관문 · 출발지. data/regions.json만 불러와서 가볍다.
-// 장소 목록(data/places.json, 3,109곳 · 약 850KB)이 필요 없는 곳(ME · 테마 화면 · 코스 저장소 · 일정 계산 · 도시 고르기 · 여행 정보 탭)은
+// 장소 목록(data/places.json · added-places.json, 약 4,800곳)이 필요 없는 곳(ME · 테마 화면 · 코스 저장소 · 일정 계산 · 도시 고르기 · 여행 정보 탭)은
 // data.ts 대신 이 파일을 쓴다. 도시별 장소 수도 regions.json(placeCounts)에 있다.
-// data/regions.json은 scripts/build-planner.mjs가 Tour Planner.dc.html의 REG · MACRO_REGION · MACRO_OF · CITY_NAME · REGION_HUB · ORIGINS와
-// 파생 데이터/지역거점.csv · 출발지.csv(수단)로 만든다. PoC에 없는 도시 · 관문 · 출발지(백령도 · 연평도 등)는
-// scripts/data/manual-regions.json에 두고 scripts/manual-regions.mjs가 덧붙인다(빌드 스크립트도 끝에 부른다).
+// data/regions.json의 regions · cities · placeCounts는 yuramit-data 도시 등록부 · 장소 정본에서 scripts/pull-places.mjs로 받는다.
+// hubs · origins는 웹 몫이다: scripts/build-planner.mjs가 Tour Planner.dc.html의 REGION_HUB · ORIGINS와 파생 데이터/지역거점.csv · 출발지.csv(수단)로
+// 맞추고, PoC에 없는 관문 · 출발지(백령도 · 연평도 등)는 scripts/data/manual-regions.json에 두고 scripts/manual-regions.mjs가 덧붙인다.
 
 /** 권역 key. Tour Planner.dc.html REG 순서 */
 export const REGION_KEYS = [

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 아래는 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 플래너 장소(3,118곳)의 시군구 코드(법정동 코드 앞 5자리)를 만든다. 한국관광공사 연관 관광지 · 집중률 API의 입력(areaCd = 앞 2자리, signguCd)이다.
 //   src/features/planner/data/signgu.json   { 장소 id: "47130" }   못 구한 곳은 ""
 // Route Handler(app/api/tour/*)만 읽는다(src/lib/tour-api.ts). 클라이언트 번들에 넣지 않는다.
@@ -22,6 +24,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -186,6 +189,10 @@ function geocode(page, coords) {
 }
 
 async function main() {
+  movedToYuramitData(
+    "scripts/build-signgu.mjs",
+    '시군구 코드는 make place-fix ID=<id> FIELD=signgu SET=\'{"signgu": "47130"}\' … (정본 signgu, 새 장소는 place-add가 채운다)',
+  );
   const key = kakaoKey();
   if (!key) {
     console.error(

@@ -40,6 +40,10 @@ yarn-error.log*
 # local AI tool state (oh-my-claudecode)
 .omc/
 
+# yuramit-data(장소 정본) 클론. CI places job이 여기에 체크아웃한다(pull-places --data .yuramit-data).
+# Prettier 3은 .gitignore도 읽으므로 format:check도 이 폴더를 건너뛴다
+/.yuramit-data/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

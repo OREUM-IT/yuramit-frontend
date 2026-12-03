@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 수기로 정리한 장소 목록(CSV)을 투어 플래너 추가 장소에 누적한다(관광공사 키 없이).
 //   scripts/data/citytour-manual-places.csv  시티투어 경유지 중 앱에 없는 관광지(lib/tour-collect.ts cityTourStops)를 사람이 골라 좌표를 적은 표
 //   scripts/data/related-manual-places.csv   기존 연관 관광지 행의 설명에 이름이 나오지만 앱에 없는 관광지(yuramit-analytics related_mentioned_missing)를 사람이 골라 적은 표
@@ -14,6 +16,8 @@
 //
 // 규칙(수집기 lib/tour-collect.ts와 같다):
 //   - id는 ctm<sha1(region|ko) 앞 8자리>: 같은 도시 · 같은 이름이면 다시 돌려도 같은 id라 두 번 들어가지 않는다(mergeAdded가 기존 id는 건너뛴다)
+//   - id는 처음 넣을 때 한 번만 계산하고, 그 뒤로는 저장된 id를 쓴다(이름 · 도시를 고쳐도 id는 그대로). id 원장(place-ledger.json)에서
+//     같은 장소로 합친 id는 남긴 장소로 보고, 뺀 id(묘비)는 되살리지 않는다(mergeAdded ledger). 새 id는 원장 끝에 붙인다(scripts/place-ledger.mjs)
 //   - 기존 장소(places.json + added-places.json)와 250m 안이거나, 1km 안에서 이름 글자쌍이 절반 넘게 겹치면 이미 있는 장소로 보고 넣지 않는다
 //   - 추천 체류는 범주의 기존 중앙값, 출처에 「좌표 수기 입력(지도 검증 필요)」을 적는다. 좌표는 관광정보가 아니라 사람이 적은 값이다
 //   - 권역은 그 도시 장소의 권역, 장소가 아직 없는 도시(김포 · 부천 · 광명)는 regions.json 권역 도시 목록에서. 그 도시는 regions.json cities에 en · lat · lng가 있어야 한다
@@ -21,8 +25,11 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeAdded } from "./add-popular-places.mjs";
+import { mergeAdded, retiredLine } from "./add-popular-places.mjs";
 import { cleanSource } from "./clean-place-sources.mjs";
+import { appendActive, LEDGER_FILE } from "./place-ledger.mjs";
+import { parseCsv } from "./lib/csv.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 // lib/tour-popular.ts의 SAME_SPOT_M · NEAR_SPOT_M · NEAR_SPOT_OVERLAP · meters · spotName · nameOverlap와 같다
 // (그 모듈은 플래너 데이터를 끌어와 node가 바로 못 읽는다)
@@ -74,43 +81,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA = resolve(ROOT, "src/features/planner/data");
 const DEFAULT_CSV = resolve(ROOT, "scripts/data/citytour-manual-places.csv");
 const DATE = "2026-10-03";
-
-/** 쉼표 · 큰따옴표를 다루는 작은 CSV 파서 */
-export function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-  const src = text.replace(/^﻿/, "");
-  for (let i = 0; i < src.length; i++) {
-    const c = src[i];
-    if (quoted) {
-      if (c === '"' && src[i + 1] === '"') {
-        cell += '"';
-        i++;
-      } else if (c === '"') quoted = false;
-      else cell += c;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") {
-      row.push(cell);
-      cell = "";
-    } else if (c === "\n" || c === "\r") {
-      if (c === "\r" && src[i + 1] === "\n") i++;
-      row.push(cell);
-      rows.push(row);
-      row = [];
-      cell = "";
-    } else cell += c;
-  }
-  if (cell !== "" || row.length > 0) {
-    row.push(cell);
-    rows.push(row);
-  }
-  const [head, ...body] = rows.filter((r) => r.some((v) => v !== ""));
-  return body.map((r) =>
-    Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])),
-  );
-}
 
 /** 수기 장소 id: ctm + sha1(도시|이름) 앞 8자리 */
 export function manualId(region, ko) {
@@ -245,6 +215,10 @@ export function manualPlaces(rows, pool, date = DATE, regions = []) {
 }
 
 function main() {
+  movedToYuramitData(
+    "scripts/add-manual-places.mjs",
+    "make place-add CSV=<표> APPLY=1 (수기 표는 places/manual/*.csv에 둔다. id는 한 번만 계산하고 원장과 겹치면 되살리기 · 재계산 규칙을 따른다)",
+  );
   const args = process.argv.slice(2);
   const dry = args.includes("--dry");
   const csvPath = resolve(args.find((a) => !a.startsWith("--")) ?? DEFAULT_CSV);
@@ -254,6 +228,7 @@ function main() {
     signgu: read("signgu.json"),
     regions: read("regions.json"),
     details: read("place-details.json"),
+    ledger: read(LEDGER_FILE),
   };
   const base = read("places.json");
   const pool = [...base, ...files.added];
@@ -269,12 +244,13 @@ function main() {
       `  - ${s.row.region} ${s.row.ko}: ${s.reason}${s.id ? ` (${s.id})` : ""}`,
     );
   const merged = mergeAdded(places, files);
+  for (const r of merged.retired) console.log(retiredLine(r));
   for (const id of merged.newIds) {
     const p = merged.added.find((x) => x.id === id);
     console.log(`  + ${id} ${p.ko} (${p.locKo} · ${p.cat})`);
   }
   console.log(
-    `표 ${rows.length}행 · 건너뜀 ${skipped.length} · 추가 장소 ${files.added.length} → ${merged.added.length}곳 (이번 ${merged.newIds.length}곳)`,
+    `표 ${rows.length}행 · 건너뜀 ${skipped.length + merged.retired.length} · 추가 장소 ${files.added.length} → ${merged.added.length}곳 (이번 ${merged.newIds.length}곳)`,
   );
   if (dry || merged.newIds.length === 0) {
     console.log(dry ? "--dry: 파일은 그대로" : "새 장소가 없어 파일은 그대로");
@@ -286,6 +262,7 @@ function main() {
   write("signgu.json", merged.signgu);
   write("regions.json", merged.regions);
   write("place-details.json", merged.details);
+  write(LEDGER_FILE, appendActive(files.ledger, merged.newIds));
   console.log("썼다. npm run format 을 돌려 포맷을 맞추세요");
 }
 

@@ -228,42 +228,70 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   지도 검색으로 제주 집 · 숙소를 출발지로 추가(`custom`, 그래서 도민 안내의 「검색으로 집 · 숙소를 지정」은 빼고 「첫날은 출발 시각부터」로 썼다),
   카페리 항만까지 운전의 카카오모빌리티 실측(`ownDriveMin` real, PoC 기본 식만 쓴다)
 
+### 장소 데이터는 yuramit-data에서 받는다
+
+장소 정본 이관 6단계(2026-12). 장소 목록 · 좌표 · 이름 · 배지 · 시군구 · 별칭 · 묘비 · id 원장은 yuramit-data(`OREUM-IT/yuramit-data`)가 정본이다.
+이 리포는 장소 행을 만들거나 고치지 않고, `scripts/pull-places.mjs`로 yuramit-data의 웹 투영 파일(`data/derived/web/*`)을 받는다.
+
+| 할 일                                                             | 하는 곳                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 장소 더하기 · 같은 장소 합치기 · 좌표 · 이름 · 배지 고치기 · 빼기 | yuramit-data `make place-add` · `make place-merge` · `make place-fix` → `make places` (그쪽 `docs/pipeline.md` 「장소 정본 다루기」) |
+| 새 버전 받기                                                      | `node scripts/pull-places.mjs --ref <태그\|커밋>` → `npm run check` → `DATA_VERSION.json`과 함께 커밋                                |
+| 받은 것 확인                                                      | `node scripts/pull-places.mjs`(DATA_VERSION.json의 커밋을 다시 받는다) → `git diff`가 비어야 한다. CI `places` job이 같은 일을 한다  |
+
+- yuramit-data 폴더: `--data <폴더>` → 환경변수 `YURAMIT_DATA_DIR` → 이 리포 옆 `../yuramit-data`(git 클론). CI처럼 이 리포 안 `.yuramit-data`에 클론해도 된다
+  (`.gitignore` · eslint가 건너뛴다). 그 커밋에서 `git show`로 읽고
+  파일마다 sha256을 `data/derived/places.manifest.json`과 맞춘다. 다르거나 빠지거나 받을 자리를 정하지 않은 새 투영 파일이 있으면 멈춘다
+- 받는 파일: 통째 8개(`planner/data`의 `places` · `added-places` · `place-details` · `signgu` · `place-aliases` · `place-ledger` · `place-tombstones`,
+  `translations/data/place-names.en`)는 바이트 그대로 쓰고 `.prettierignore`에 넣었다. 섞인 4개는 키 단위로 합친 뒤 prettier를 돌린다:
+  `regions.json`(regions · cities · placeCounts는 정본, hubs · origins는 웹) · `names/data/{zh,ja}.json`(places만 정본, 공식 이름) ·
+  `course/data/places.json`(같은 id 행의 lat · lng · k100 · un · bf만 정본. 테마 목록과 테마 층 소유 행 kdx10 · kdx47 · jdx50 · bcx30은 웹)
+- `src/features/planner/data/DATA_VERSION.json`: `{tag, commit, inputsSha, files{투영 경로: {target, sha256}}}`(yuramit-data `make data-version CONSUMER=web`과 같은 꼴).
+  Android `sync_web_assets.sh`가 `*.json`을 복사하므로 같이 간다. `scripts/pull-places.test.ts`가 받은 파일에서 정본 몫을 다시 뽑아 sha256이 같은지 본다 —
+  받은 파일을 손으로 고치면 실패한다
+- 받은 뒤 `scripts/apply-place-ledger.mjs`가 웹 전용 id 키 층(시티투어 `placeIds` · 홈 수기 인기 장소 · 앱 번역 이름 zh · ja · es · 테마 칸 · 이야기 ·
+  인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소와 새로 뺀 장소의 한국어 → 영어 이름은
+  `names.en.json`에 더한다(정본에서 빠진 이름이 시티투어 경로 · 설명 글 번역에서 끊기지 않게)
+- 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 지금 고정한 것은 yuramit-data `claude/places-single-source`
+  브랜치의 332ca23이다. 처음 받은 것은 같은 브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, 332ca23은 analytics 표의 영어 이름 규칙과
+  그 문서 · 시험만 바꿔 웹 투영 파일 12개와 inputsSha는 5cccfd6과 같다. data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다
+- 멈춘 스크립트(실행하면 yuramit-data 명령을 알려 주고 종료 코드 1): `add-manual-places` · `add-popular-places` · `merge-same-places` · `apply-place-fixes` ·
+  `apply-badge-lists` · `apply-place-notes` · `clean-place-sources` · `geocode-heritage-places` · `build-signgu` · `build-places` · `place-names` · `place-ledger`,
+  개발 서버 `/api/tour/popular/collect`(410). 장소 부분만 멈춘 것: `build-planner`(관문 · 출발지만), `build-names`(권역 · 도시 이름만), `city-names`(중 · 일 · 스페인어 도시 이름만.
+  영어 도시 이름은 정본과 같은지만 본다), `manual-regions`(관문 · 출발지만. 수기 도시는 정본과 같은지만 본다), `names-sheet import`(웹 이름만 쓰고 장소 한국어 · 영어는
+  yuramit-data 고침 명령 파일로 내보낸다). 공용 CSV 함수는 `scripts/lib/csv.mjs`. `scripts/data`의 장소 CSV는 옛 기록이다(정본은 yuramit-data `places/`). 11단계에서 함께 지운다
+
 ### 데이터 원본과 스크립트
 
 원본은 PoC(`Tour-Navigator-App`, 읽기만)이고 이 리포에 넣지 않는다. 만든 JSON은 손으로 고치지 않는다. 스크립트를 돌린 뒤 `npm run format`.
-마지막 동기화: 2026-09-27, PoC main f44eb97 (`docs/poc.md`). 장소 분류 · 영어 이름 · 지정구역 · 인기 순위는 yuramit-data(옛 data-server) develop ac9eb34(2026-09-28)로 덮었다(아래).
+마지막 동기화: 2026-09-27, PoC main f44eb97 (`docs/poc.md`). 장소 데이터는 2026-12부터 PoC가 아니라 yuramit-data에서 받는다(위 「장소 데이터는 yuramit-data에서 받는다」).
 
-| 스크립트                             | 입력(PoC)                                                                                                                                                                  | 출력                                                                                                                                                                           |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `scripts/build-planner.mjs`          | `체류시간 산정/체류시간_장소별.csv` · `Tour Planner.dc.html` · `파생 데이터/`(장소 · 지역거점 · 출발지 CSV) · yuramit-data `data/derived/places.json`                      | `features/planner/data/places.json`(3,109곳 → 같은 장소 통합 뒤 3,049곳, 가벼운 필드) · `place-details.json`(무거운 필드) · `regions.json`                                     |
-| `scripts/build-wide.mjs`             | `Tour Planner.dc.html`(`METRO_STATIONS` · `BUSAN_STATIONS` · 호선 순서 · 색 · 이름 · `ORIGIN_ALT`)                                                                         | `features/planner/data/wide.json`(지하철 출발 · 귀가역, 수단별 대체 관문)                                                                                                      |
-| `scripts/build-places.mjs`           | `체류시간_장소별.csv` · `Tour Planner.dc.html` · `RESCENE Route.dc.html` · yuramit-data `data/derived/places.json`                                                         | `features/course/data/places.json`(테마 5개 장소) · `hubs.json` · `fixtures/gyeongju-nation.json`                                                                              |
-| `scripts/merge-same-places.mjs`      | `scripts/data/same-places.csv`(같은 장소 쌍 keep · drop · reason). `build-planner.mjs` · 추가 장소 스크립트 뒤에 돌린다                                                    | `places.json` · `added-places.json` · `place-details.json` · `signgu.json` · `regions.json`(placeCounts) · 이름 표에서 drop을 빼고 `place-aliases.json`을 쓴다                 |
-| `scripts/build-citytour.mjs`         | `data/citytour.json`(시티투어 280노선). 플래너 `places.json` · `place-details.json`(ct) · `merge-same-places.mjs`를 먼저 돌린다                                            | `features/home/data/citytour.json`(노선 + 코스빌더에 넣을 장소 id + 실제 여행지 `visits`)                                                                                      |
-| `scripts/build-popular-fallback.mjs` | `scripts/data/popular-manual.csv`(홈 칩 도시 10곳 × 인기 관광지 10곳, 사람이 고른 플래너 장소 id와 근거)                                                                   | `features/home/data/popular-fallback.json`(「지금 인기 관광지」 수기 목록. 키가 없거나 집중률 호출이 실패 · 비면 보인다, 2026-10-03)                                           |
-| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`                                                                                                                                                  | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                                  |
-| `scripts/build-stays.mjs`            | `Tour Planner.dc.html`(`STAYS`)                                                                                                                                            | `features/planner/data/stays.json`(숙소 표본 153곳, 가격대 `band` 제외)                                                                                                        |
-| `scripts/build-region-shapes.mjs`    | 통계청(KOSTAT) 센서스용 행정구역경계 2018 시도 경계(southkorea/southkorea-maps `kostat/2018/json/skorea-provinces-2018-geo.json`). Turf.js는 `npm i --no-save`로 받아 쓴다 | `features/planner/data/region-shapes.json`(시도 17곳을 권역 7곳으로 합쳐 단순화한 바깥 경계, 20㎢ 미만 섬 제외)                                                                |
-| `scripts/build-ferry.mjs`            | `Tour Planner.dc.html`(`FERRY_ROUTES` · `FERRY_STATS`) · `scripts/data/ferry-manual.json`(백령도 · 연평도 수기 항로)                                                       | `features/planner/data/ferry.json`(배편 항로 제주 6 · 울릉 4 · 백령도 1 · 연평도 1, 운항 실적 9개 항로)                                                                        |
-| `scripts/manual-regions.mjs`         | `scripts/data/manual-regions.json`(PoC에 없는 도시 · 관문 · 출발지: 백령도 · 연평도, 인천항 연안여객터미널 백령 · 연평 항로). `build-planner.mjs`도 부른다                 | `features/planner/data/regions.json`에 덧붙인다(여러 번 돌려도 같다)                                                                                                           |
-| `scripts/build-flights.mjs`          | `Tour Planner.dc.html`(`JEJU_SCHED` · `JEJU_AIR_ROUTES` · `BUSAN_ROUTES` · `BUSAN_SCHED` · `ROUTE_AIRLINES` · `AIRLINE_SCHED`)                                             | `features/planner/data/flights.json`(제주 노선 10개 공항 · 김해 3개 노선 요약, 항공사표 5개 노선, 항공사 시간표 링크 10개)                                                     |
-| `scripts/build-names.mjs`            | `Tour Planner.dc.html`(`REG` · `CITY_NAME` · `I18N.locs`) · `파생 데이터/장소.csv`(중 · 일 장소명)                                                                         | `features/names/data/zh.json` · `ja.json` · `es.json`(권역 · 도시 · 장소 이름표, 그 언어 화면일 때만 싣는다)                                                                   |
-| `scripts/official-name-fixes.mjs`    | (원천 없음) 그 장소가 아닌 중 · 일 공식 명칭 id 목록 `WRONG_OFFICIAL_NAMES`와 판정 `isOfficialName`                                                                        | `build-names.mjs` · `build-planner.mjs`가 공식 명칭을 거를 때 쓴다(`docs/i18n.md`)                                                                                             |
-| `scripts/build-tic.mjs`              | `data/tic.json`(관광안내소 725곳, 칼럼은 `파생 데이터/관광안내소.csv`)                                                                                                     | `features/planner/data/tic.json`(칸 이름만 붙이고 값은 원천 그대로)                                                                                                            |
-| `scripts/add-popular-places.mjs`     | 개발 서버 `GET /api/tour/popular/collect`(한국관광공사 집중률 · 관광정보, `lib/tour-collect.ts`)                                                                           | `features/planner/data/added-places.json`(인기 관광지에서 누적한 추가 장소 `pop<contentid>`) · `signgu.json` · `regions.json`(`placeCounts`) · `place-details.json`에 덧붙인다 |
-| `scripts/add-manual-places.mjs`      | `scripts/data/citytour-manual-places.csv`(사람이 좌표를 적은 시티투어 경유지 표)                                                                                           | 같은 네 파일에 `ctm<해시>` 추가 장소를 덧붙인다(관광공사 키 없이. 기존 장소 250m 안 · 1km 안 이름 겹침은 건너뜀)                                                               |
+| 스크립트                             | 입력(PoC)                                                                                                                                                                                                                 | 출력                                                                                                                                                           |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/build-planner.mjs`          | `Tour Planner.dc.html`(`REGION_HUB` · `ORIGINS`) · `파생 데이터/`(지역거점 · 출발지 CSV). 장소 부분은 멈췄다(위 「장소 데이터는 yuramit-data에서 받는다」)                                                                | `features/planner/data/regions.json`의 `hubs` · `origins`만                                                                                                    |
+| `scripts/build-wide.mjs`             | `Tour Planner.dc.html`(`METRO_STATIONS` · `BUSAN_STATIONS` · 호선 순서 · 색 · 이름 · `ORIGIN_ALT`)                                                                                                                        | `features/planner/data/wide.json`(지하철 출발 · 귀가역, 수단별 대체 관문)                                                                                      |
+| `scripts/build-places.mjs`           | (멈춤) `체류시간_장소별.csv` · `Tour Planner.dc.html` · `RESCENE Route.dc.html` · yuramit-data `data/derived/places.json`                                                                                                 | (옛 출력) `features/course/data/places.json`(테마 5개 장소) · `hubs.json` · `fixtures/gyeongju-nation.json`. 테마 장소 좌표 · 배지는 이제 pull-places가 덮는다 |
+| `scripts/merge-same-places.mjs`      | (멈춤 → yuramit-data `make place-merge`) `scripts/data/same-places.csv`                                                                                                                                                   | (옛 출력) 장소 파일에서 drop을 빼고 `place-aliases.json`을 썼다. 웹 전용 층 다시 매기기는 `scripts/apply-place-ledger.mjs`로 옮겼다                            |
+| `scripts/build-citytour.mjs`         | `data/citytour.json`(시티투어 280노선). 플래너 `places.json` · `place-details.json`(ct) · `merge-same-places.mjs`를 먼저 돌린다                                                                                           | `features/home/data/citytour.json`(노선 + 코스빌더에 넣을 장소 id + 실제 여행지 `visits`)                                                                      |
+| `scripts/build-popular-fallback.mjs` | `scripts/data/popular-manual.csv`(홈 칩 도시 10곳 × 인기 관광지 10곳, 사람이 고른 플래너 장소 id와 근거)                                                                                                                  | `features/home/data/popular-fallback.json`(「지금 인기 관광지」 수기 목록. 키가 없거나 집중률 호출이 실패 · 비면 보인다, 2026-10-03)                           |
+| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`                                                                                                                                                                                                 | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                  |
+| `scripts/build-stays.mjs`            | `Tour Planner.dc.html`(`STAYS`)                                                                                                                                                                                           | `features/planner/data/stays.json`(숙소 표본 153곳, 가격대 `band` 제외)                                                                                        |
+| `scripts/build-region-shapes.mjs`    | 통계청(KOSTAT) 센서스용 행정구역경계 2018 시도 경계(southkorea/southkorea-maps `kostat/2018/json/skorea-provinces-2018-geo.json`). Turf.js는 `npm i --no-save`로 받아 쓴다                                                | `features/planner/data/region-shapes.json`(시도 17곳을 권역 7곳으로 합쳐 단순화한 바깥 경계, 20㎢ 미만 섬 제외)                                                |
+| `scripts/build-ferry.mjs`            | `Tour Planner.dc.html`(`FERRY_ROUTES` · `FERRY_STATS`) · `scripts/data/ferry-manual.json`(백령도 · 연평도 수기 항로)                                                                                                      | `features/planner/data/ferry.json`(배편 항로 제주 6 · 울릉 4 · 백령도 1 · 연평도 1, 운항 실적 9개 항로)                                                        |
+| `scripts/manual-regions.mjs`         | `scripts/data/manual-regions.json`(PoC에 없는 관문 · 출발지: 백령도 · 연평도, 인천항 연안여객터미널 백령 · 연평 항로). `build-planner.mjs`도 부른다. 수기 도시 · 권역 칸은 정본(yuramit-data 도시 등록부)과 같은지만 본다 | `features/planner/data/regions.json`의 `hubs` · `origins`에 덧붙인다(여러 번 돌려도 같다)                                                                      |
+| `scripts/build-flights.mjs`          | `Tour Planner.dc.html`(`JEJU_SCHED` · `JEJU_AIR_ROUTES` · `BUSAN_ROUTES` · `BUSAN_SCHED` · `ROUTE_AIRLINES` · `AIRLINE_SCHED`)                                                                                            | `features/planner/data/flights.json`(제주 노선 10개 공항 · 김해 3개 노선 요약, 항공사표 5개 노선, 항공사 시간표 링크 10개)                                     |
+| `scripts/build-names.mjs`            | `Tour Planner.dc.html`(`REG` · `CITY_NAME` · `I18N.locs`). 장소 공식 이름은 멈췄다(정본 `nameZh` · `nameJa`를 pull-places로 받는다)                                                                                       | `features/names/data/zh.json` · `ja.json` · `es.json`의 권역 · 도시 이름(places는 받은 값 그대로)                                                              |
+| `scripts/official-name-fixes.mjs`    | (장소 부분 멈춤) 그 장소가 아닌 중 · 일 공식 명칭 id 목록 `WRONG_OFFICIAL_NAMES`와 판정 `isOfficialName`                                                                                                                  | 받은 이름표에 틀린 공식 명칭이 다시 들어오지 않는지 테스트가 본다(거르기는 yuramit-data가 한다, `docs/i18n.md`)                                                |
+| `scripts/build-tic.mjs`              | `data/tic.json`(관광안내소 725곳, 칼럼은 `파생 데이터/관광안내소.csv`)                                                                                                                                                    | `features/planner/data/tic.json`(칸 이름만 붙이고 값은 원천 그대로)                                                                                            |
+| `scripts/add-popular-places.mjs`     | (멈춤 → yuramit-data `make place-add`) 개발 서버 `GET /api/tour/popular/collect`(이제 410)                                                                                                                                | (옛 출력) `added-places.json` · `signgu.json` · `regions.json`(`placeCounts`) · `place-details.json`에 `pop<contentid>`를 덧붙였다                             |
+| `scripts/add-manual-places.mjs`      | (멈춤 → yuramit-data `make place-add`) `scripts/data/*-places.csv`(사람이 좌표를 적은 표. 정본 사본은 yuramit-data `places/manual/`)                                                                                      | (옛 출력) 같은 네 파일에 `ctm<해시>` 추가 장소를 덧붙였다                                                                                                      |
 
-data-server 합치기 (`scripts/data-server.mjs`)
+data-server 합치기 (`scripts/data-server.mjs`, 멈춤)
 
-- data-server(팀 데이터 정본, 리포 `OREUM-IT/yuramit-data`, 읽기만)의 `data/derived/places.json`(3,118곳)을 id로 합친다. 맥도날드 드라이브스루 9곳은 빌드에서 뺀다(`build-planner.mjs` `EXCLUDED`, 대표 결정 2026-09-29) — 앱 장소는 3,109곳, 같은 장소 통합(`merge-same-places.mjs`) 뒤 3,049곳 + 추가 장소 162곳. 필드 뜻은 yuramit-data `docs/contract.md`
-- 경로: 두 스크립트의 마지막 인자 → 환경변수 `DATA_SERVER_DIR` → 기본값 `../yuramit-data`(이 리포 옆 클론. 그 폴더가 없으면 옛 이름 `../data-server`). 파일이 없으면 멈춘다.
-  스크립트가 끝에 data-server 커밋과 바뀐 값 수를 출력한다. 다시 만들면 위 「마지막 동기화」 줄의 커밋을 고친다
-- 합치는 필드(나머지 필드와 순서는 PoC 원천 그대로):
-  - `cat` ← `catFinal`(TourAPI 공식 분류로 교정한 값. 계약 문서가 `catApp` 말고 `catFinal`을 쓰라고 정했다). ac9eb34 기준 플래너 170곳 · 테마 장소 355곳 중 66곳이 바뀌었다
-  - `en` ← `nameEn`(다를 때만). ac9eb34의 6곳 차이는 모두 data-server 값에 JS 이스케이프(`\'` · `\u2019`)가 글자 그대로 남은 것이라, 풀고 비교해 바뀐 곳은 0곳이다
-  - `vz` ← `zone`(지정구역 문구, 210곳. PoC `파생 데이터/장소.csv` 지정구역과 같은 값) · `popRank`(데이터랩 인기관광지 순위, 173곳). 값이 있을 때만 넣는다
-- 테마 코스 3안 중 「한적」은 분류가 `heal`인 장소를 우대하므로(`course/scenarios.ts`) 분류가 바뀌면 코스가 바뀐다. 공용 식은 그대로다
-- `fixtures/gyeongju-nation.json`은 PoC 출력(`export_stay_csv.js`) 재현용이라 합치지 않는다
+- 예전에는 PoC에서 만든 장소에 yuramit-data `data/derived/places.json`의 `catFinal` · `nameEn` · `zone` · `popRank`를 id로 덮었다(`build-planner.mjs` · `build-places.mjs`).
+  이제 이 값을 포함한 장소 전체를 yuramit-data가 만들어 `pull-places.mjs`로 받으므로 쓰지 않는다. 옛 폴더 이름 `../data-server`로 되돌아가던 길은 지웠다.
+  분류는 `catFinal`(계약 문서가 `catApp` 말고 `catFinal`을 쓰라고 정했다). 테마 코스 3안 중 「한적」은 분류가 `heal`인 장소를 우대하므로(`course/scenarios.ts`) 분류가 바뀌면 코스가 바뀐다
+- `fixtures/gyeongju-nation.json`은 PoC 출력(`export_stay_csv.js`) 재현용이라 받지 않는다
 
 플래너 장소 필드
 
@@ -273,9 +301,15 @@ data-server 합치기 (`scripts/data-server.mjs`)
   `features/planner/use-place-detail.ts`(TanStack Query)가 받는다. 동적 import로 나누면 시트 하나를 열 때 3,000여 곳 전체(약 650KB)나 큰 조각을 받아야 해서 Route Handler를 골랐다
 - 추가 장소(`pop<contentid>` · `odii<tid>` · `ctm<해시>`, `features/planner/data/added-places.json`): 인기 관광지(한국관광공사 집중률)와 관광지 오디오 가이드(오디) 해설이 있는 관광지에서 모아 누적한 앱 장소. `data.ts`가 `places.json` 뒤에 이어 붙여
   지도 · 목록 · 코스 · 장소 시트가 빌드 장소와 똑같이 쓴다(가벼운 필드만. 시군구 코드는 `signgu.json`, 설명 · 사진 · 중 · 일 이름 · 좌표 근거는 `place-details.json`, 도시별 장소 수는 `regions.json`).
-  모으는 규칙은 `lib/tour-collect.ts`(`docs/api.md` 「인기 관광지 모으기」), 파일에 합치는 것은 `scripts/add-popular-places.mjs`. yuramit-analytics 저장소 `tools/add_popular_places.py`와 같은 규칙 · 같은 id라 두 저장소의 장소 표가 같게 늘어난다.
+  2026-12부터 추가 장소는 yuramit-data에서 더해(`make place-add`, 수기 표는 `places/manual/`) 받는다. 아래 모으기 · 수기 표 설명은 옛 기록이다.
+  모으는 규칙은 `lib/tour-collect.ts`(`docs/api.md` 「인기 관광지 모으기」), 파일에 합치는 것은 `scripts/add-popular-places.mjs`(멈춤). yuramit-analytics 저장소 `tools/add_popular_places.py`와 같은 규칙 · 같은 id라 두 저장소의 장소 표가 같게 늘어난다.
   갱신은 dev 서버를 띄우고 `node scripts/add-popular-places.mjs`(인기 관광지) · `--source odii`(오디 해설 관광지) · `--source citytour`(시티투어 경유지 중 앱에 없는 관광지, 2026-10-03) · `--source related`(연관 관광지 전수 재조사: 시군구마다 「함께 많이 가는 관광지」 전체 목록, 2026-10-03) → `npm run format` → `node scripts/build-citytour.mjs <원천>`(노선 `placeIds`가 새 장소까지 잇게). 이미 있는 id는 다시 넣지 않는다
   관광공사 키 없이 사람이 좌표를 적은 표(`scripts/data/citytour-manual-places.csv`)로도 넣는다(장소가 없던 도시 김포 · 부천 · 광명은 `regions.json` 권역 도시 목록에서 권역을 찾고, `cities`에 en · 중심 좌표를 적어 두었다. 2026-10-03 EG투어버스 경유지 10곳. `nearOk=1` 열은 기존 장소 250m 안이어도 사람이 다른 곳으로 확인한 이웃 장소 — 벽화골목 옆 종포해양공원 등 7곳. 연관 관광지 표 `scripts/data/related-manual-places.csv`(기존 연관 관광지 행의 설명에 이름이 나오지만 앱에 없는 곳, 언급 2회 이상에서 위치가 확실한 63곳, `source` 열로 출처 문구를 바꾼다)과 혼잡도 관광지 표 `scripts/data/crowd-manual-places.csv`(집중률 관광지와 같은 명단인 데이터랩 인기 관광지 연령대별 순위에서 앱에 없던 7곳: 삽교호관광지 · 동탄호수공원 · 헌인릉 · 국립과천과학관 · 비발디파크 오션월드 · 궁평항 · 대명포구)도 같은 스크립트로 넣었다): `node scripts/add-manual-places.mjs` → id `ctm<sha1(도시|이름) 8자리>`, 기존 장소와 250m 안(또는 1km 안 이름 절반 겹침)이면 넣지 않고, 출처에 「좌표 수기 입력(지도 검증 필요)」을 적는다(2026-10-03, 시티투어 경유지 85곳). `docs/api.md` 「시티투어 경유지 관광지」
+- 장소 id 원장(`features/planner/data/place-ledger.json`, 2026-12-02): develop · main에 한 번이라도 들어간 플래너 장소 id를 모두 적는다(행 `id` · `status` · `aliasOf` · `firstSeen` · `reason`).
+  웹 전체 이력으로 시작한 4,987개 = 지금 장소 4,855(`active`) + 같은 장소로 합친 90(`merged`, `place-aliases.json`) + 아주 뺀 42(`removed`, 묘비 `place-tombstones.json`: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5).
+  id는 저장된 값이라 이름 · 도시로 다시 계산하지 않고, 원장은 줄지 않는다(새 id는 끝에 붙인다). 2026-12부터 원장 · 별명 · 묘비는 yuramit-data 정본에서
+  `pull-places.mjs`로 받는다(`scripts/place-ledger.mjs`는 멈췄다). `features/planner/data.test.ts`가 원장 · 장소 · 별명 · 묘비가 서로 맞는지와
+  기준 브랜치와의 갈림점(git merge-base, CI는 PR 머지 커밋의 첫 부모)에 있던 id가 빠지지 않았는지를 검사한다. 장소 상세 API의 응답은 `docs/api.md` 「플래너 장소 상세」
 - 신규 관광지(`kto:<contentid>`): `places.json`에 없는 한국관광공사 관광지. 홈 인기 관광지가 이름 · 위치로도 앱 장소를 못 찾을 때 만들고,
   브라우저가 localStorage `tn.extraPlaces`(`features/planner/extra-places.ts`)에 같은 필드로 기억해 지도 · 장소 시트 · 코스가 앱 장소처럼 쓴다.
   무거운 필드 · 장소 시트 칸은 서버가 한국관광공사 공통정보로 만든다(`lib/tour-spot.ts`, `docs/api.md` 「신규 관광지」)

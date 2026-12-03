@@ -7,7 +7,6 @@ import { isKtoId, type KtoPlace } from "./kto-place";
 // 지도 · 목록 · 장소 시트 · 코스가 앱 장소(places.json)처럼 쓴다. 코스는 장소 id만 저장하므로(course-store.ts),
 // 담은 신규 관광지를 다시 그리려면 장소 자체를 이곳에 남겨 둔다. 저장소가 막힌 브라우저에서는 이번 화면에서만 쓴다.
 // 장소 데이터(places.json)를 import하지 않는다(홈이 쓴다). 앱 장소와 함께 찾는 함수는 place-lookup.ts.
-// 테스트(vitest)가 "@/" 경로를 풀지 못해 상대 경로로 import한다
 
 /** 신규 관광지 목록. KtoPlace[] JSON(최근에 연 곳이 뒤) */
 export const EXTRA_PLACES_KEY = "tn.extraPlaces";

@@ -95,10 +95,10 @@ describe("data-server 폴더 찾기", () => {
     base = "";
   });
 
-  it("기본값은 옆 폴더 yuramit-data이고, 옛 이름 data-server보다 먼저다", () => {
+  it("기본값은 옆 폴더 yuramit-data이고, 옛 이름 data-server로는 되돌아가지 않는다", () => {
     const root = setup();
-    const legacy = clone("data-server");
-    expect(resolveDataServerDir(root)).toBe(legacy);
+    clone("data-server");
+    expect(() => resolveDataServerDir(root)).toThrow(/yuramit-data/);
     const dir = clone("yuramit-data");
     expect(resolveDataServerDir(root)).toBe(dir);
   });

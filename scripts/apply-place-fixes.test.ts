@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseCsv } from "./apply-badge-lists.mjs";
+import { parseCsv } from "./lib/csv.mjs";
 import {
   applyCourseCoords,
   applyFixes,
@@ -10,7 +10,7 @@ import {
 import addedPlaces from "../src/features/planner/data/added-places.json";
 import places from "../src/features/planner/data/places.json";
 import regions from "../src/features/planner/data/regions.json";
-import course from "../src/features/course/data/places.json";
+import ledger from "../src/features/planner/data/place-ledger.json";
 
 const fixes = parseCsv(
   readFileSync(new URL("./data/place-fixes.csv", import.meta.url), "utf8"),
@@ -23,31 +23,16 @@ const all = [...places, ...addedPlaces] as {
   lng: number;
 }[];
 
+// 표(place-fixes.csv)대로 데이터에 들어가 있는지 보던 테스트(플래너 · 테마 코스 좌표)는 장소 정본 이관(6단계)으로
+// scripts/pull-places.test.ts(받은 파일의 sha가 DATA_VERSION과 같다)로 바꿨다. 고침 사슬은 이제 yuramit-data places/fixes.csv다
 describe("장소 도시 · 좌표 수정 표", () => {
-  it("표대로 데이터에 들어가 있다(대전 시티투어 경유지의 영동 · 금산 · 옥천 …)", () => {
-    const byId = new Map(all.map((p) => [p.id, p]));
-    for (const f of fixes) {
-      const p = byId.get(f.id)!;
-      expect(p, f.id).toBeDefined();
-      if (f.city) expect([p.locKo, p.pickCity], f.id).toEqual([f.city, f.city]);
-      if (f.lat)
-        expect([p.lat, p.lng], f.id).toEqual([Number(f.lat), Number(f.lng)]);
-    }
-    expect(byId.get("ctm12e9fdbb")!.locKo).toBe("옥천");
+  it("수정 표의 id는 모두 원장에 있다(이관 전 기록. 원장은 줄지 않는다)", () => {
+    const ids = new Set(ledger.map((r) => r.id));
+    expect(fixes.length).toBeGreaterThan(0);
+    for (const f of fixes) expect(ids.has(f.id), f.id).toBe(true);
   });
 
-  it("테마 코스 장소에 같은 id가 있으면 그 좌표도 표대로다(광치기해변 · 흰여울문화마을 …)", () => {
-    const fixed = new Map(fixes.filter((f) => f.lat).map((f) => [f.id, f]));
-    const lists = Object.values(course) as {
-      id: string;
-      lat: number;
-      lng: number;
-    }[][];
-    for (const p of lists.flat()) {
-      const f = fixed.get(p.id);
-      if (f)
-        expect([p.lat, p.lng], p.id).toEqual([Number(f.lat), Number(f.lng)]);
-    }
+  it("테마 코스 좌표 덮기는 여러 번 해도 같다", () => {
     const xs = { t: [{ id: "a", lat: 1, lng: 2 }] };
     expect(applyCourseCoords(xs, [{ id: "a", lat: "3", lng: "4" }])).toBe(1);
     expect(applyCourseCoords(xs, [{ id: "a", lat: "3", lng: "4" }])).toBe(0);

@@ -10,13 +10,22 @@ type SavePlaceButtonProps = {
   place: { id: string; ko: string; en: string };
   /** 저장한 곳. 테마 slug 또는 PLANNER_SOURCE */
   source: string;
+  /**
+   * 이 출처에서 저장한 옛 id → 지금 id(투어 플래너는 canonicalPlaceId). 주면 옛 id로 저장한 같은 장소도 「저장됨」으로 보고,
+   * 저장소를 지금 id로 고쳐 쓴다(lib/local-store.ts canonicalSavedPlaces). 같은 장소가 두 번 저장되지 않는다
+   */
+  canonical?: (id: string) => string;
 };
 
 // 장소 시트의 「저장」 ↔ 「저장됨」 토글(북마크). localStorage tn.savedPlaces(lib/local-store.ts)에 둔다.
 // 누른 결과는 화면 읽기에 알린다(role="status")
-export function SavePlaceButton({ place, source }: SavePlaceButtonProps) {
+export function SavePlaceButton({
+  place,
+  source,
+  canonical,
+}: SavePlaceButtonProps) {
   const t = useTranslations("PlaceSheet");
-  const saved = useSavedPlaces();
+  const saved = useSavedPlaces(canonical && { source, id: canonical });
   const [status, setStatus] = useState("");
   const on = saved.has(place.id, source);
 

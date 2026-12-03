@@ -1,16 +1,15 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 장소 영어 이름(places.json en)과 앱이 만든 영어 이름 표(place-names.en.json)는
+// yuramit-data 정본(nameEn · nameEnSource=app)에서 scripts/pull-places.mjs로 받는다. 실행하면 안내만 내고 멈춘다.
+// 아래 함수는 옛 규칙 기록이다(11단계에서 지운다):
 // 투어 플래너 장소의 영어 이름 채우기. 원천(PoC · data-server)에 영어 이름이 없어 한국어가 그대로 들어간 장소(en = ko 또는 한글이 섞인 en)에
 // 앱이 만든 영어 이름(src/features/translations/data/place-names.en.json, 장소 id → 영어)을 넣는다.
-// 원천에 영어 이름이 있는 장소는 건드리지 않는다. scripts/build-planner.mjs가 places.json을 쓰기 전에 부르고,
-// 번역 표만 고쳤을 때는 이 파일을 바로 실행해 지금 places.json에 다시 채운다(여러 번 실행해도 결과가 같다).
-//
-// 사용법:
-//   node scripts/place-names.mjs   # src/features/planner/data/places.json의 en을 채운다
-//   npm run format
+// 원천에 영어 이름이 있는 장소는 건드리지 않는다.
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TABLE = resolve(
@@ -40,11 +39,8 @@ export function fillPlaceNames(places) {
   return { filled, missing };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const file = resolve(ROOT, "src/features/planner/data/places.json");
-  const places = JSON.parse(readFileSync(file, "utf8"));
-  const { filled, missing } = fillPlaceNames(places);
-  writeFileSync(file, JSON.stringify(places, null, 2) + "\n", "utf8");
-  console.log(`영어 이름 채움 ${filled}곳, 표에 없음 ${missing.length}곳`);
-  if (missing.length) console.log(missing.join(" "));
-}
+if (process.argv[1] === fileURLToPath(import.meta.url))
+  movedToYuramitData(
+    "scripts/place-names.mjs",
+    '앱이 만든 영어 이름(nameEnSource=app)은 make place-fix ID=<id> FIELD=name SET=\'{"en": "…"}\' … 로 고치고, web/translations/place-names.en.json으로 받는다',
+  );

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// 멈춤(장소 정본 이관 6단계, 2026-12): 실행하면 yuramit-data로 옮겼다는 안내만 내고 멈춘다(scripts/lib/moved.mjs).
+// 내보낸 함수는 테스트가 쓰므로 남겨 둔다. 아래 main은 옛 동작 기록이고 11단계에서 파일째 지운다.
 // 인기 관광지(한국관광공사 집중률)에서 앱 장소 목록에 없는 곳을 투어 플래너 장소 데이터에 누적한다.
 //   src/features/planner/data/added-places.json   추가 장소(가벼운 필드, places.json 뒤에 이어 붙는다. data.ts)
 //   src/features/planner/data/signgu.json         추가 장소의 시군구 코드
@@ -17,11 +19,14 @@
 //   - scope all(기본): 장소가 있는 시군구 전부 · home: 홈 칩 10개 도시. 지역마다 집중률 상위 top곳이 후보
 //   - 같은 지역 장소와 이름(점수 2 이상) · 위치(관광정보 좌표 250m 안)로 맞춰 보고 남는 곳만 추가 장소 pop<contentid>로 만든다
 //   - 이미 있는 id는 다시 넣지 않는다(값도 바꾸지 않는다). --dry 는 파일을 바꾸지 않고 요약만 찍는다
+//   - id 원장(place-ledger.json, scripts/place-ledger.mjs)에서 합치거나 뺀 id도 다시 넣지 않는다. 새 id는 원장 끝에 붙인다
 // 브라우저가 기억하는 신규 관광지(kto:, extra-places.ts)와 달리 여기 들어간 곳은 앱 장소라 모든 사용자에게 같이 보인다
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { appendActive, LEDGER_FILE, retiredIds } from "./place-ledger.mjs";
+import { movedToYuramitData } from "./lib/moved.mjs";
 
 const DATA = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -54,12 +59,19 @@ const LIGHT_KEYS = [
 
 /**
  * 모은 추가 장소를 데이터 파일 내용에 합친다(순수 함수, 테스트용). 이미 있는 id는 건너뛴다.
+ * ledger(id 원장)를 주면 합치거나 뺀 id(merged · removed)도 건너뛰고 retired에 적는다. 같은 도시 · 이름이라 같은 ctm id가 다시 나와도
+ * 합친 장소는 남긴 장소(저장된 id)로, 뺀 장소는 묘비를 지우기 전까지 되살리지 않는다
  * @param {Record<string, unknown>[]} collected
- * @param {{ added: Record<string, unknown>[], signgu: Record<string, string>, regions: { placeCounts: Record<string, number> } & Record<string, unknown>, details: Record<string, Record<string, unknown>> }} files
- * @returns {{ added: Record<string, unknown>[], signgu: Record<string, string>, regions: { placeCounts: Record<string, number> } & Record<string, unknown>, details: Record<string, Record<string, unknown>>, newIds: string[] }}
+ * @param {{ added: Record<string, unknown>[], signgu: Record<string, string>, regions: { placeCounts: Record<string, number> } & Record<string, unknown>, details: Record<string, Record<string, unknown>>, ledger?: { id: string, status: string, aliasOf: string, reason: string }[] }} files
+ * @returns {{ added: Record<string, unknown>[], signgu: Record<string, string>, regions: { placeCounts: Record<string, number> } & Record<string, unknown>, details: Record<string, Record<string, unknown>>, newIds: string[], retired: { id: string, status: string, aliasOf: string, reason: string }[] }}
  */
-export function mergeAdded(collected, { added, signgu, regions, details }) {
+export function mergeAdded(
+  collected,
+  { added, signgu, regions, details, ledger },
+) {
   const known = new Set([...added.map((p) => p.id), ...Object.keys(signgu)]);
+  const retiredById = retiredIds(ledger);
+  const retired = [];
   const outAdded = [...added];
   const outSigngu = { ...signgu };
   const outRegions = {
@@ -71,6 +83,11 @@ export function mergeAdded(collected, { added, signgu, regions, details }) {
   for (const p of collected) {
     if (!p || typeof p.id !== "string" || known.has(p.id)) continue;
     known.add(p.id);
+    const gone = retiredById.get(p.id);
+    if (gone) {
+      retired.push(gone);
+      continue;
+    }
     const light = {};
     for (const k of LIGHT_KEYS) light[k] = p[k];
     outAdded.push(light);
@@ -95,7 +112,15 @@ export function mergeAdded(collected, { added, signgu, regions, details }) {
     regions: outRegions,
     details: outDetails,
     newIds,
+    retired,
   };
+}
+
+/** mergeAdded가 건너뛴 합친 · 뺀 id 한 줄 */
+export function retiredLine(r) {
+  return r.status === "merged"
+    ? `  - ${r.id}: 합친 장소라 넣지 않는다(→ ${r.aliasOf})`
+    : `  - ${r.id}: 뺀 장소라 넣지 않는다(${r.reason}). 되살리려면 묘비를 지우고 원장 행을 active로 바꾼다(scripts/place-ledger.mjs)`;
 }
 
 function arg(name, fallback) {
@@ -104,6 +129,10 @@ function arg(name, fallback) {
 }
 
 async function main() {
+  movedToYuramitData(
+    "scripts/add-popular-places.mjs",
+    "make place-add CSV=<표> APPLY=1 (인기 관광지 · 오디 · 시티투어 · 연관 관광지 후보는 표로 만들어 넣는다. 관광공사 장소 id는 pop<contentid>)",
+  );
   const base = arg("base", process.env.BASE_URL ?? "http://localhost:5173");
   const source = arg("source", "popular");
   const scope = arg("scope", "all");
@@ -128,6 +157,7 @@ async function main() {
     signgu: read("signgu.json"),
     regions: read("regions.json"),
     details: read("place-details.json"),
+    ledger: read(LEDGER_FILE),
   };
   const verdicts = {};
   for (const c of body.candidates ?? [])
@@ -136,6 +166,7 @@ async function main() {
     `지역 ${body.targets?.length ?? 0}곳 · 후보 ${body.candidates?.length ?? 0}곳 ${JSON.stringify(verdicts)}`,
   );
   const merged = mergeAdded(body.places ?? [], files);
+  for (const r of merged.retired) console.log(retiredLine(r));
   for (const id of merged.newIds) {
     const p = merged.added.find((x) => x.id === id);
     console.log(`  + ${id} ${p.ko} (${p.locKo} · ${p.cat})`);
@@ -153,6 +184,7 @@ async function main() {
   write("signgu.json", merged.signgu);
   write("regions.json", merged.regions);
   write("place-details.json", merged.details);
+  write(LEDGER_FILE, appendActive(files.ledger, merged.newIds));
   console.log("썼다. npm run format 을 돌려 포맷을 맞추세요");
 }
 
