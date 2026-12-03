@@ -36,8 +36,10 @@
 //
 // 주의(장소 정본 이관 9단계, 2026-12): 지금 extras.json에는 PoC에서 다시 만들 수 없는 값이 들어 있다.
 //   - Android 앱 글자 고침으로 고친 테마 장소 칸 7건(좌표 기준 · 설명)
-//   - 좌표 기준(src): 같은 id의 정본 장소 상세(planner/data/place-details.json src)와 같게 맞춘 74곳
-//     (yuramit-data가 Android 좌표를 받아 끝 조각을 바꾼 73곳과 jdx19). theme-data.test.ts가 같은 id면 같은지 본다
+//   - 좌표 기준(src)을 고친 75곳: 같은 id의 정본 장소 상세(planner/data/place-details.json src)와 같게 맞춘 74곳
+//     (yuramit-data가 Android 좌표를 받아 끝 조각을 바꾼 73곳과 jdx19)과, 정본 상세가 없는 테마 층 소유 행 중
+//     웹이 Android 좌표 고침을 직접 넣은 kdx10(그 고침의 좌표 기준 문구 「앱 점검 좌표」, kd9와 같은 점).
+//     theme-data.test.ts가 같은 id면 정본과 같은지, kdx10은 그 문구인지 본다
 //   다시 만들면 이것이 사라지므로, 돌린 뒤 git diff로 desc · src 차이를 보고 되돌린다
 
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";

@@ -6,7 +6,8 @@ import type { ThemeCity } from "./place-list";
 // 테마 화면(지도 · 영화 탭)의 장소 부가 정보와 장면 목록.
 // data/extras.json · data/scenes.json · data/cities.json은 scripts/build-theme-extras.mjs가 PoC 테마 파일 5개
 // (Tour-Navigator-App/*Route.dc.html)의 DATA · VMETA에서 만든다. 손으로 고치지 않는다.
-// 예외: 좌표 기준(src)은 같은 id의 정본 장소 상세(place-details.json src)와 같게 둔다(theme-data.test.ts).
+// 예외: 좌표 기준(src)은 같은 id의 정본 장소 상세(place-details.json src)와 같게 둔다. 정본 상세가 없는 테마 층 소유 행 중
+// 웹이 Android 좌표 고침을 넣은 kdx10은 그 고침의 좌표 기준 문구를 둔다(theme-data.test.ts).
 // 설명 · 장면 제목은 장소 데이터에 딸린 문장이라 messages가 아니라 여기에 둔다(docs/i18n.md).
 
 export type PlaceExtra = {
@@ -22,7 +23,7 @@ export type PlaceExtra = {
   desc?: { ko?: string; en?: string };
   /** 영상 시작 시각(초). RESCENE 일부 장소 */
   ytAt?: number;
-  /** 좌표 기준 (PoC srcKo · srcEn). 정본 장소 상세가 있는 id면 그 src와 같다 */
+  /** 좌표 기준 (PoC srcKo · srcEn). 정본 장소 상세가 있는 id면 그 src와 같다(테마 층 kdx10은 Android 고침의 문구) */
   src?: { ko?: string; en?: string };
   /** 카카오맵 장소 페이지 (PoC url) */
   url?: string;
