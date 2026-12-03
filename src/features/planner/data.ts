@@ -8,7 +8,7 @@ import { REGION_KEYS, type RegionKey } from "./regions";
 // data/places.json · added-places.json · place-details.json · signgu.json · place-aliases.json은 yuramit-data(장소 정본)의
 // 웹 투영 파일을 scripts/pull-places.mjs로 받은 것이다(받은 버전은 data/DATA_VERSION.json). 손으로 고치지 않는다 — 고칠 것은 yuramit-data에서
 // 고쳐 다시 받는다(docs/structure.md 「장소 데이터는 yuramit-data에서 받는다」).
-// data/places.json: PoC 앱 장소(옛 Tour-Navigator-App 체류시간 CSV · DATA에서 온 3,031곳)의 가벼운 필드. 분류(cat)는 정본 catFinal.
+// data/places.json: PoC 앱 장소(옛 Tour-Navigator-App 체류시간 CSV · DATA에서 온 3,020곳. Android 앱 병합으로 11곳을 더 합쳤다)의 가벼운 필드. 분류(cat)는 정본 catFinal.
 // 설명 · 사진 · 중일 이름 · 좌표 근거 · 카카오 장소 URL 같은 무거운 필드는 data/place-details.json에 따로 두고,
 // 장소 시트를 열 때 Route Handler(/api/planner/places/[id])로 받는다(use-place-detail.ts). 이 파일은 그 JSON을 import하지 않는다.
 // data/added-places.json: 그 뒤에 더한 장소(인기 관광지 pop<contentid> · 오디 odii<tid> · 수기 ctm<해시>). places.json 뒤에 이어 붙어

@@ -64,5 +64,53 @@
     "zh": "韩国观光公社坐标",
     "ja": "韓国観光公社の座標",
     "es": "Coordenadas de la Organización de Turismo de Corea"
+  },
+  "Overture 장소 좌표": {
+    "en": "Overture Maps place coordinates",
+    "zh": "Overture Maps地点坐标",
+    "ja": "Overture Mapsの地点座標",
+    "es": "Coordenadas de lugar de Overture Maps"
+  },
+  "Overture 장소 기준 대략 위치": {
+    "en": "Approximate location from an Overture Maps place",
+    "zh": "基于Overture Maps地点的大致位置",
+    "ja": "Overture Mapsの地点に基づくおおよその位置",
+    "es": "Ubicación aproximada según un lugar de Overture Maps"
+  },
+  "앱 점검 좌표": {
+    "en": "App-checked coordinates",
+    "zh": "应用核对的坐标",
+    "ja": "アプリで確認した座標",
+    "es": "Coordenadas verificadas por la app"
+  },
+  "앱 점검 기준 대략 위치": {
+    "en": "App-checked approximate location",
+    "zh": "应用核对的大致位置",
+    "ja": "アプリで確認したおおよその位置",
+    "es": "Ubicación aproximada verificada por la app"
+  },
+  "Overture Maps place coordinates": {
+    "en": "Overture Maps place coordinates",
+    "zh": "Overture Maps地点坐标",
+    "ja": "Overture Mapsの地点座標",
+    "es": "Coordenadas de lugar de Overture Maps"
+  },
+  "Approximate location from an Overture Maps place": {
+    "en": "Approximate location from an Overture Maps place",
+    "zh": "基于Overture Maps地点的大致位置",
+    "ja": "Overture Mapsの地点に基づくおおよその位置",
+    "es": "Ubicación aproximada según un lugar de Overture Maps"
+  },
+  "App-checked coordinates": {
+    "en": "App-checked coordinates",
+    "zh": "应用核对的坐标",
+    "ja": "アプリで確認した座標",
+    "es": "Coordenadas verificadas por la app"
+  },
+  "App-checked approximate location": {
+    "en": "App-checked approximate location",
+    "zh": "应用核对的大致位置",
+    "ja": "アプリで確認したおおよその位置",
+    "es": "Ubicación aproximada verificada por la app"
   }
 }

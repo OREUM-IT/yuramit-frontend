@@ -9,6 +9,7 @@ import plannerPlaces from "../planner/data/places.json";
 import appEs from "../translations/data/place-names.es.json";
 import appJa from "../translations/data/place-names.ja.json";
 import appZh from "../translations/data/place-names.zh.json";
+import details from "../planner/data/place-details.json";
 import { loadAppPlaceNames, loadNameTable } from "./server";
 
 describe("언어별 이름표 (features/names)", () => {
@@ -107,5 +108,65 @@ describe("앱이 옮긴 장소 이름 (translations/data/place-names.<언어>.js
     expect(table.places[appId]).toBe((appZh as Record<string, string>)[appId]);
     expect(await loadAppPlaceNames("en")).toEqual({});
     expect(await loadNameTable("en")).toEqual(await loadNameTable("ko"));
+  });
+});
+
+describe("상위 시설 이름이 붙었던 공식 중 · 일 이름 (장소 정본 8 · 9단계, 사용자 결정 2026-12-03)", () => {
+  // 7곳의 공식 중 · 일 이름이 그 장소가 아니라 상위 시설(전시장 · 관광지 · 리조트 단지 · 해변) 이름이었다.
+  // yuramit-data가 정본에서 그 공식 이름을 비웠고(places/fixes.csv field=name, fix 1657~1663),
+  // Android 앱이 지은 이름은 이 리포의 앱 번역 층(place-names.zh · ja.json)에 둔다. 화면은 이름표(loadNameTable · placeName)로 앱 이름을 보인다
+  const cases = [
+    ["zh", "rs525", "Gloucester酒店 KINTEX", "韩国国际展览中心(KINTEX)"],
+    ["zh", "rs186", "风之丘酒店&度假村", "风之丘"],
+    ["zh", "rs46", "海云（High1）度假村 山丘公寓", "海云（High1）度假村"],
+    ["zh", "rs138", "海云（High1）度假村 山谷公寓", "海云（High1）度假村"],
+    ["zh", "rs508", "尚州银沙滩汽车露营场", "尚州银沙滩海边"],
+    ["zh", "rs215", "麟蹄Speedium酒店", "麟蹄Speedium"],
+    ["zh", "rs548", "SONO Belle济州 新馆", "SONO Belle济州"],
+    ["ja", "rs186", "風の丘ホテル&リゾート", "風の丘"],
+    ["ja", "rs46", "ハイワンリゾート ヒルコンドー", "ハイワンリゾート"],
+    ["ja", "rs138", "ハイワンリゾート バレーコンドー", "ハイワンリゾート"],
+    ["ja", "rs508", "尚州銀砂ビーチ オートキャンプ場", "尚州銀砂ビーチ"],
+    ["ja", "rs215", "麟蹄スピーディウムホテル", "麟蹄スピーディウム"],
+    ["ja", "rs548", "SONO Belle済州 新館", "SONO Belle済州"],
+  ] as const;
+  const official = {
+    zh: zh.places as Record<string, string>,
+    ja: ja.places as Record<string, string>,
+  };
+  const app = {
+    zh: appZh as Record<string, string>,
+    ja: appJa as Record<string, string>,
+  };
+  const byId = new Map(
+    [...plannerPlaces, ...addedPlaces].map((p) => [p.id, p] as const),
+  );
+  const DETAILS = details as Record<string, { zh?: string; ja?: string }>;
+
+  it("7곳 · 13개(중 7 · 일 6)", () => {
+    expect(new Set(cases.map(([, id]) => id)).size).toBe(7);
+    expect(cases.filter(([lang]) => lang === "zh")).toHaveLength(7);
+    expect(cases.filter(([lang]) => lang === "ja")).toHaveLength(6);
+  });
+
+  it.each(cases)(
+    "%s %s: 화면 이름은 앱 이름이고 상위 시설 이름이 아니다",
+    async (lang, id, appName, parent) => {
+      const place = byId.get(id);
+      expect(place, id).toBeDefined();
+      const table = await loadNameTable(lang);
+      expect(table.places[id]).toBe(appName);
+      expect(placeName(place!, lang, table)).toBe(appName);
+      expect(placeName(place!, lang, table)).not.toBe(parent);
+      // 받은 정본(공식 이름표 · 장소 상세)에는 그 공식 이름이 없고, 앱 번역 층에 있다
+      expect(Object.hasOwn(official[lang], id), id).toBe(false);
+      expect(DETAILS[id]?.[lang], id).toBeUndefined();
+      expect(app[lang][id]).toBe(appName);
+    },
+  );
+
+  it("rs525의 공식 일문 이름은 원래 없었고 앱 이름 그대로다(중문만 비웠다)", async () => {
+    expect(Object.hasOwn(official.ja, "rs525")).toBe(false);
+    expect((await loadNameTable("ja")).places.rs525).toBe(app.ja.rs525);
   });
 });

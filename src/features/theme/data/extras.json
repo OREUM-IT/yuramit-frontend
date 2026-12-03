@@ -26,8 +26,8 @@
         "en": "The government hall where Danjong is said to have died after floods drove him from Cheongnyeongpo. Later a county office and a school, now a religious building, it sits in the middle of town traffic and is easy to walk past."
       },
       "src": {
-        "ko": "영월읍 중앙로 61 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Jungang-ro 61 (verify)"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "yw2": {
@@ -56,8 +56,8 @@
         "en": "A 70 m rock split in two above the Seogang cliff; Danjong is said to have named it on his way into exile. Five minutes from the car park to the viewpoint."
       },
       "src": {
-        "ko": "영월읍 방절리 산122 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: San 122, Bangjeol-ri (verify)"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "yw5": {
@@ -81,8 +81,8 @@
         "en": "A river bend tracing the shape of the peninsula — not a filming location, but a fixture of the Yeongwol pilgrimage route. An 800 m earth path to the viewpoint."
       },
       "src": {
-        "ko": "한반도면 옹정리 선암마을 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Seonam village, Hanbando-myeon (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx11": {
@@ -91,8 +91,8 @@
         "en": "At 799 m on Bongnaesan — town and river lights at dusk, telescope sessions and constellation talks after dark. The recommended close to a day spent on the exile route."
       },
       "src": {
-        "ko": "영월읍 봉래산길 136 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Bongnaesan-gil 136 (verify)"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "ywx12": {
@@ -101,8 +101,8 @@
         "en": "Jar-shaped hollows worn into the granite bed of the Jucheon river — a natural monument, with Yoseonjeong pavilion above."
       },
       "src": {
-        "ko": "무릉도원면 무릉리 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Mureung-ri, Mureungdowon-myeon (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx13": {
@@ -111,8 +111,8 @@
         "en": "Buckwheat crepes, freshwater-snail soup and kkolttu noodles; three minutes on foot from Gwanpungheon, so it slots in at lunch."
       },
       "src": {
-        "ko": "영월읍 중앙로 21 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Jungang-ro 21 (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx1": {
@@ -145,8 +145,8 @@
         "en": "A radio museum in the old Yeongwol broadcasting station — a useful indoor stop between locations."
       },
       "src": {
-        "ko": "영월읍 서부로 10 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Seobu-ro 10 (verify)"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "ywx4": {
@@ -155,8 +155,8 @@
         "en": "Korea's first public photography museum, host to the Donggang International Photo Festival each summer."
       },
       "src": {
-        "ko": "영월읍 영월로 1909-10 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Yeongwol-ro 1909-10 (verify)"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "ywx5": {
@@ -165,8 +165,8 @@
         "en": "An outdoor art park on a former liquor-factory site, built around red bamboo structures."
       },
       "src": {
-        "ko": "주천면 송학주천로 1467-9 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Songhakjucheon-ro 1467-9 (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx6": {
@@ -175,18 +175,18 @@
         "en": "A relic hall said to be founded by the monk Jajang, reached by a long fir path below Sajasan."
       },
       "src": {
-        "ko": "무릉도원면 법흥리 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Beopheung-ri (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx7": {
       "desc": {
-        "ko": "청령포 건너편 곤충 표본관. 청령포 관람과 묶기 좋다.",
-        "en": "An insect collection across from Cheongnyeongpo, easily paired with the visit."
+        "ko": "동강생태공원 안 곤충 표본관. 동강생태정보센터와 묶어 보기 좋다.",
+        "en": "An insect collection inside Donggang Eco Park, easily paired with the Donggang Eco Information Center next door."
       },
       "src": {
-        "ko": "영월읍 청령포로 61 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Cheongnyeongpo-ro 61 (verify)"
+        "ko": "영월읍 동강로 716 동강생태공원 안 · 공개 자료 좌표",
+        "en": "Inside Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data"
       }
     },
     "ywx8": {
@@ -195,18 +195,18 @@
         "en": "An exhibition hall inside Jangneung laying out the exile and posthumous restoration in order — useful after the film."
       },
       "src": {
-        "ko": "영월읍 단종로 178 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Danjong-ro 178 (verify)"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "ywx9": {
       "desc": {
-        "ko": "어라연 들머리의 안내 시설. 트레킹 코스 상태와 래프팅 운항을 여기서 확인한다.",
-        "en": "The trailhead centre for Eorayeon — check path conditions and rafting operations here."
+        "ko": "동강생태공원 안의 전시관. 동강의 지형·지질과 물고기·새를 보여 주고 3D 가상 래프팅 체험관이 있다.",
+        "en": "An exhibition hall in Donggang Eco Park on the river's landforms, fish and birds, with a 3D virtual rafting ride."
       },
       "src": {
-        "ko": "영월읍 거운리 주소 기반 좌표 — 재검증 권장",
-        "en": "Address-based: Geoun-ri (verify)"
+        "ko": "영월읍 동강로 716 동강생태공원 · 공개 자료 좌표 — 재검증 권장",
+        "en": "Donggang Eco Park, Donggang-ro 716, Yeongwol-eup · Coordinates corrected to public data (verify)"
       }
     }
   },
@@ -308,8 +308,8 @@
         "en": "Where the subway crosses the Han. Cheongdam Bridge carries road above and Line 7 below, so the shot of a train over water is literal."
       },
       "src": {
-        "ko": "광진구 자양동 7호선 자양역 주소 기반 좌표",
-        "en": "Address-based: Jayang Stn (Line 7), Gwangjin-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kd8": {
@@ -321,8 +321,8 @@
         "en": "The curved LED wall on the COEX façade — the starting point for the scenes where the city itself becomes a screen. Best viewed from the plaza at Samseong station exit 6."
       },
       "src": {
-        "ko": "강남구 영동대로 513 코엑스 주소 기반 좌표",
-        "en": "Address-based: COEX, Yeongdong-daero 513"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kd9": {
@@ -334,8 +334,8 @@
         "en": "Recognised for its resemblance to the clinic in the film, in the middle of the herbal-medicine market by Jegi-dong station; foot baths and herbal tea sessions run on site."
       },
       "src": {
-        "ko": "동대문구 약령중앙로 26 주소 기반 좌표",
-        "en": "Address-based: Yangnyeongjungang-ro 26, Dongdaemun-gu"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kd10": {
@@ -468,8 +468,8 @@
         "en": "An indoor plaza of 13 m bookshelves — folded in with the Samseong media wall."
       },
       "src": {
-        "ko": "강남구 영동대로 513 주소 기반 좌표",
-        "en": "Address-based: Yeongdong-daero 513"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx10": {
@@ -478,8 +478,8 @@
         "en": "In the same complex as the medicine centre, with herb-identification and tea sessions."
       },
       "src": {
-        "ko": "동대문구 약령중앙로 26 주소 기반 좌표",
-        "en": "Address-based: Yangnyeongjungang-ro 26"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx11": {
@@ -500,8 +500,8 @@
         "en": "A night fountain from the rail of Banpo Bridge — the close of a river-at-night route."
       },
       "src": {
-        "ko": "서초구 신반포로11길 40 주소 기반 좌표",
-        "en": "Address-based: Sinbanpo-ro 11-gil 40"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx13": {
@@ -536,8 +536,8 @@
         "en": "The residence of the Heungseon Daewongun, beside Anguk station and easy to add to a Bukchon route."
       },
       "src": {
-        "ko": "종로구 삼일대로 464 주소 기반 좌표",
-        "en": "Address-based: 종로구 삼일대로 464"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx16": {
@@ -814,8 +814,8 @@
         "en": "A 24-hour wholesale fish market; the upstairs restaurants prepare what you buy."
       },
       "src": {
-        "ko": "동작구 노들로 674 주소 기반 좌표",
-        "en": "Address-based: 동작구 노들로 674"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx40": {
@@ -864,8 +864,8 @@
         "en": "A Baekje earthen fortress preserved inside Olympic Park, with a walking loop along the rampart."
       },
       "src": {
-        "ko": "송파구 올림픽로 424 올림픽공원 내 좌표",
-        "en": "Inside Olympic Park, 424 Olympic-ro, Songpa-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx45": {
@@ -874,8 +874,8 @@
         "en": "A concert hall inside Olympic Park, a frequent venue for K-pop shows and festivals."
       },
       "src": {
-        "ko": "송파구 올림픽로 424 올림픽공원 내 좌표",
-        "en": "Inside Olympic Park, 424 Olympic-ro, Songpa-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx46": {
@@ -924,8 +924,8 @@
         "en": "The Joseon western detached palace; the Sungjeongjeon area is restored and entry is free."
       },
       "src": {
-        "ko": "종로구 새문안로 45 주소 기반 좌표",
-        "en": "Address-based: 45 Saemunan-ro, Jongno-gu"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx51": {
@@ -1004,8 +1004,8 @@
         "en": "The national performing arts venue on the slope of Namsan, home to the Changgeuk and Dance companies."
       },
       "src": {
-        "ko": "중구 장충단로 59 주소 기반 좌표",
-        "en": "Address-based: 59 Jangchungdan-ro, Jung-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx59": {
@@ -1064,8 +1064,8 @@
         "en": "A neighbourhood market of fry stalls and side-dish shops, near Mangwon Han River Park."
       },
       "src": {
-        "ko": "마포구 포은로8길 14 주소 기반 좌표",
-        "en": "Address-based: 14 Poeun-ro 8-gil, Mapo-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx65": {
@@ -1124,8 +1124,8 @@
         "en": "The Hallyu street from Apgujeong to Cheongdam, lined with bear figures for each idol group."
       },
       "src": {
-        "ko": "강남구 압구정로 apgujeong~청담 구간 주소 기반 좌표",
-        "en": "Address-based: Apgujeong-ro, Apgujeong to Cheongdam, Gangnam-gu"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "kdx71": {
@@ -1154,8 +1154,8 @@
         "en": "A restored Neolithic settlement, the find site of comb-pattern pottery."
       },
       "src": {
-        "ko": "강동구 올림픽로 875 주소 기반 좌표",
-        "en": "Address-based: 875 Olympic-ro, Gangdong-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx74": {
@@ -1174,8 +1174,8 @@
         "en": "Five parks laid over the former Nanjido landfill, including Haneul Park and Noeul Park."
       },
       "src": {
-        "ko": "마포구 월드컵로 243-60 주소 기반 좌표",
-        "en": "Address-based: 243-60 World Cup-ro, Mapo-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "kdx76": {
@@ -1244,8 +1244,8 @@
         "en": "The white buckwheat field the two walk through. On the midslope below Hallasan, so the mountain fills the background; open only in bloom."
       },
       "src": {
-        "ko": "제주시 오라2동 주소 기반 좌표",
-        "en": "Address-based: 제주시 오라2동"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jd5": {
@@ -1389,8 +1389,8 @@
         "en": "An open-air museum of relocated late-Joseon houses, often used for period filming."
       },
       "src": {
-        "ko": "서귀포시 표선면 민속해안로 631-34 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 표선면 민속해안로 631-34"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx5": {
@@ -1401,8 +1401,8 @@
         "en": "A level path under cedar; 10 km end to end, but you can turn back partway."
       },
       "src": {
-        "ko": "제주시 조천읍 교래리 주소 기반 좌표",
-        "en": "Address-based: 제주시 조천읍 교래리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx6": {
@@ -1423,8 +1423,8 @@
         "en": "The western trailhead of Hallasan; about five hours round trip to Witseoreum."
       },
       "src": {
-        "ko": "제주시 해안동 어리목길 주소 기반 좌표",
-        "en": "Address-based: 제주시 해안동 어리목길"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx8": {
@@ -1501,8 +1501,8 @@
         "en": "The beach with the red and white horse lighthouses, fifteen minutes from the airport."
       },
       "src": {
-        "ko": "제주시 이호일동 주소 기반 좌표",
-        "en": "Address-based: 제주시 이호일동"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx15": {
@@ -1555,8 +1555,8 @@
         "en": "A low cone, ten minutes up, with cedars planted in a ring inside the crater."
       },
       "src": {
-        "ko": "제주시 구좌읍 송당리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 송당리"
+        "ko": "제주시 구좌읍 송당리 주소 기반 좌표 · 한국관광공사 관광정보 · 공개 자료 좌표",
+        "en": "Address-based: 제주시 구좌읍 송당리 · Coordinates corrected to Korea Tourism Organization / public data"
       }
     },
     "jdx20": {
@@ -1575,8 +1575,8 @@
         "en": "A five-day market set against the sea, selling what the haenyeo brought up that morning."
       },
       "src": {
-        "ko": "제주시 구좌읍 세화리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 세화리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx22": {
@@ -1585,8 +1585,8 @@
         "en": "A museum of haenyeo work and diving gear — useful background for the sea labour the dramas show."
       },
       "src": {
-        "ko": "제주시 구좌읍 해녀박물관길 26 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 해녀박물관길 26"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx23": {
@@ -1631,8 +1631,8 @@
         "en": "A dark pool where fresh water meets the sea, crossed on traditional teu rafts."
       },
       "src": {
-        "ko": "서귀포시 하효동 105 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 하효동 105"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx27": {
@@ -1643,8 +1643,8 @@
         "en": "A 20 m sea stack standing alone; Olle route 7 passes it."
       },
       "src": {
-        "ko": "서귀포시 남성중로 252번길 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 남성중로 252번길"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx28": {
@@ -1725,8 +1725,8 @@
         "en": "Island relics from Tamna to Joseon; close to the airport and easy to slot into day one."
       },
       "src": {
-        "ko": "제주시 일주동로 17 주소 기반 좌표",
-        "en": "Address-based: 제주시 일주동로 17"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx35": {
@@ -1771,8 +1771,8 @@
         "en": "The nearest forest to the city centre, walked well into the evening."
       },
       "src": {
-        "ko": "제주시 수목원길 72 주소 기반 좌표",
-        "en": "Address-based: 제주시 수목원길 72"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx39": {
@@ -1803,8 +1803,8 @@
         "en": "An eco forest off the 516 road, cut into several short loops."
       },
       "src": {
-        "ko": "제주시 516로 2596 주소 기반 좌표",
-        "en": "Address-based: 제주시 516로 2596"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx42": {
@@ -1813,8 +1813,8 @@
         "en": "A recreation forest of straight cedar, with the long Jangsaeng trail."
       },
       "src": {
-        "ko": "제주시 명림로 584 주소 기반 좌표",
-        "en": "Address-based: 제주시 명림로 584"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx43": {
@@ -1823,8 +1823,8 @@
         "en": "A forest left over gotjawal terrain, thick with the vegetation that wet ground brings."
       },
       "src": {
-        "ko": "제주시 조천읍 남조로 2023 주소 기반 좌표",
-        "en": "Address-based: 제주시 조천읍 남조로 2023"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx44": {
@@ -1833,8 +1833,8 @@
         "en": "A Ramsar-listed gotjawal wood, level walking as far as the Meonmulkkak pond."
       },
       "src": {
-        "ko": "제주시 조천읍 선흘리 주소 기반 좌표",
-        "en": "Address-based: 제주시 조천읍 선흘리"
+        "ko": "앱 점검 기준 대략 위치",
+        "en": "App-checked approximate location"
       }
     },
     "jdx45": {
@@ -1857,8 +1857,8 @@
         "en": "A cone of soft overlapping ridgelines; closed in some years for recovery."
       },
       "src": {
-        "ko": "제주시 구좌읍 종달리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 종달리"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx47": {
@@ -1869,8 +1869,8 @@
         "en": "A cone with a deep crater; about forty minutes to the rim."
       },
       "src": {
-        "ko": "제주시 구좌읍 세화리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 세화리"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx48": {
@@ -1879,8 +1879,8 @@
         "en": "A quiet beach beside a migratory bird reserve."
       },
       "src": {
-        "ko": "제주시 구좌읍 하도리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 하도리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx49": {
@@ -1889,8 +1889,8 @@
         "en": "A small beach on the way to Bijarim."
       },
       "src": {
-        "ko": "제주시 구좌읍 평대리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 평대리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx50": {
@@ -1909,8 +1909,8 @@
         "en": "The beach in front of the village where the five-day market stands."
       },
       "src": {
-        "ko": "제주시 구좌읍 세화리 주소 기반 좌표",
-        "en": "Address-based: 제주시 구좌읍 세화리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx52": {
@@ -1919,8 +1919,8 @@
         "en": "A calm bay inside Seopjikoji, popular for windsurfing."
       },
       "src": {
-        "ko": "서귀포시 성산읍 신양리 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 성산읍 신양리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx53": {
@@ -1939,8 +1939,8 @@
         "en": "The pond where Tamna’s three founders are said to have married; busiest in hydrangea season."
       },
       "src": {
-        "ko": "서귀포시 성산읍 혼인지로 39-22 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 성산읍 혼인지로 39-22"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx55": {
@@ -1949,8 +1949,8 @@
         "en": "At low tide the sand opens out as wide as a field."
       },
       "src": {
-        "ko": "서귀포시 표선면 표선리 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 표선면 표선리"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx56": {
@@ -1959,8 +1959,8 @@
         "en": "A clifftop path, known for the gap in the foliage shaped like the peninsula."
       },
       "src": {
-        "ko": "서귀포시 남원읍 태위로 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 남원읍 태위로"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx57": {
@@ -1971,8 +1971,8 @@
         "en": "The street with the painter’s wartime lodging and museum, next to the Olle market."
       },
       "src": {
-        "ko": "서귀포시 이중섭로 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 이중섭로"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx58": {
@@ -1983,8 +1983,8 @@
         "en": "A footbridge from Seogwipo harbour to Saeseom, lit at night."
       },
       "src": {
-        "ko": "서귀포시 서홍동 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 서홍동"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx59": {
@@ -2007,8 +2007,8 @@
         "en": "A glasshouse-and-garden complex — the wet-day option in Jungmun."
       },
       "src": {
-        "ko": "서귀포시 중문관광로 93 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 중문관광로 93"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx61": {
@@ -2019,8 +2019,8 @@
         "en": "A large museum of real aircraft — one for itineraries with children."
       },
       "src": {
-        "ko": "서귀포시 안덕면 녹차분재로 218 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 안덕면 녹차분재로 218"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx62": {
@@ -2031,8 +2031,8 @@
         "en": "A Tadao Ando museum showing traditional craft alongside contemporary art."
       },
       "src": {
-        "ko": "서귀포시 안덕면 산록남로 762번길 69 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 안덕면 산록남로 762번길 69"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx63": {
@@ -2041,8 +2041,8 @@
         "en": "A resort of hotels and theme parks, a base for the western itinerary."
       },
       "src": {
-        "ko": "서귀포시 안덕면 신화역사로 304번길 38 주소 기반 좌표",
-        "en": "Address-based: 서귀포시 안덕면 신화역사로 304번길 38"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx64": {
@@ -2063,8 +2063,8 @@
         "en": "A wooded cone with a well-made loop and a viewing deck at the top."
       },
       "src": {
-        "ko": "제주시 한경면 저지리 주소 기반 좌표",
-        "en": "Address-based: 제주시 한경면 저지리"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx66": {
@@ -2107,8 +2107,8 @@
         "en": "The small island off Hyeopjae; an hour to walk around."
       },
       "src": {
-        "ko": "제주시 한림읍 비양도 주소 기반 좌표",
-        "en": "Address-based: 제주시 한림읍 비양도"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "jdx70": {
@@ -2117,8 +2117,8 @@
         "en": "A museum inside the Jeoji artists’ village, with studios around it."
       },
       "src": {
-        "ko": "제주시 한경면 저지14길 35 주소 기반 좌표",
-        "en": "Address-based: 제주시 한경면 저지14길 35"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx71": {
@@ -2129,8 +2129,8 @@
         "en": "The earthwork where the Sambyeolcho made their last stand; rape and cosmos are planted on it."
       },
       "src": {
-        "ko": "제주시 애월읍 항파두리로 50 주소 기반 좌표",
-        "en": "Address-based: 제주시 애월읍 항파두리로 50"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "jdx72": {
@@ -2139,8 +2139,8 @@
         "en": "A single tree in open field, just below Saebyeol Oreum."
       },
       "src": {
-        "ko": "제주시 애월읍 봉성리 주소 기반 좌표",
-        "en": "Address-based: 제주시 애월읍 봉성리"
+        "ko": "제주시 한림읍 금악리 · 광산로 길 안내 기준 대략 위치 (반경 300m)",
+        "en": "Geumak-ri, Hallim-eup, Jeju · Approximate location from road directions (300 m radius)"
       }
     },
     "jdx73": {
@@ -2391,8 +2391,8 @@
         "en": "A glass-floored deck standing where the East and South seas divide."
       },
       "src": {
-        "ko": "남구 오륙도로 137 주소 기반 좌표",
-        "en": "Address-based: 남구 오륙도로 137"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx5": {
@@ -2415,8 +2415,8 @@
         "en": "The widest night view of the city, drivable to near the summit."
       },
       "src": {
-        "ko": "남구 대연동 산50-1 (황령산) 구글 지오코딩",
-        "en": "Address-based: 연제구 황령산로"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "bcx7": {
@@ -2463,8 +2463,8 @@
         "en": "A large fountain timed to sunset, beside Dadaepo beach."
       },
       "src": {
-        "ko": "사하구 몰운대1길 14 주소 기반 좌표",
-        "en": "Address-based: 사하구 몰운대1길 14"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx11": {
@@ -2497,8 +2497,8 @@
         "en": "A narrow lane of second-hand bookshops, right beside Gukje Market."
       },
       "src": {
-        "ko": "중구 책방골목길 주소 기반 좌표",
-        "en": "Address-based: 중구 책방골목길"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "bcx14": {
@@ -2509,8 +2509,8 @@
         "en": "A night market set up along the Bupyeong arcade, lined with food stalls."
       },
       "src": {
-        "ko": "중구 부평1길 주소 기반 좌표",
-        "en": "Address-based: 중구 부평1길"
+        "ko": "앱 점검 좌표",
+        "en": "App-checked coordinates"
       }
     },
     "bcx15": {
@@ -2543,8 +2543,8 @@
         "en": "Busan’s history from Gaya to the present."
       },
       "src": {
-        "ko": "남구 유엔평화로 63 주소 기반 좌표",
-        "en": "Address-based: 남구 유엔평화로 63"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx18": {
@@ -2555,8 +2555,8 @@
         "en": "A thousand-year-old temple on Geumjeongsan, running a temple stay."
       },
       "src": {
-        "ko": "금정구 범어사로 250 주소 기반 좌표",
-        "en": "Address-based: 금정구 범어사로 250"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx19": {
@@ -2709,8 +2709,8 @@
         "en": "A breakwater park facing the Diamond Bridge, busy in the evening."
       },
       "src": {
-        "ko": "수영구 광안해변로 361 주소 기반 좌표",
-        "en": "Address-based: 수영구 광안해변로 361"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx33": {
@@ -2833,8 +2833,8 @@
         "en": "A large bathhouse on the Dongnae hot spring source, with outdoor pools and some forty baths."
       },
       "src": {
-        "ko": "동래구 금강공원로20번길 23 주소 기반 좌표",
-        "en": "Address-based: 23 Geumganggongwon-ro 20beon-gil, Dongnae-gu"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "bcx46": {
@@ -3318,8 +3318,8 @@
         "en": "A theme park recreating the Silla capital, built around performances and hanbok experiences."
       },
       "src": {
-        "ko": "경주시 관광지 현황(공공데이터) 보문로 484-7 · 지오코딩 확인",
-        "en": "Gyeongju city tourism dataset; geocoded"
+        "ko": "엑스포로 55-12 라궁(공원 안 한옥호텔) 기준 · 공개 자료 좌표",
+        "en": "Lagung hanok hotel in the park, Expo-ro 55-12 · Coordinates corrected to public data"
       }
     },
     "gjx21": {
@@ -3806,8 +3806,8 @@
         "en": "A ski resort in winter and a water park in summer; the setting of the first summer-holiday episode."
       },
       "src": {
-        "ko": "하이원길 424 지오코딩 확인",
-        "en": "High1 Resort official coordinates"
+        "ko": "사북읍 하이원길 175 하이원 워터월드 매표소 기준",
+        "en": "High1 Water World ticket office, 175 High1-gil, Sabuk-eup"
       }
     },
     "na5": {
@@ -3925,8 +3925,8 @@
         "en": "A hanok lodging complex inside Mangsang Auto Camping Resort, set among black-pine woods with 24 rooms; the beach is directly in front."
       },
       "src": {
-        "ko": "동해대로 6370 (망상동, 망상오토캠핑리조트 내) 기준 좌표",
-        "en": "Donghae-daero 6370, inside Mangsang Auto Camping Resort"
+        "ko": "Overture 장소 좌표",
+        "en": "Overture Maps place coordinates"
       }
     },
     "nax1": {
@@ -3997,8 +3997,8 @@
         "en": "A lakeside cycling and walking path linked to Jungangtap Park."
       },
       "src": {
-        "ko": "한국관광 데이터랩 인기 관광지 · 중앙탑면 탑평리 지오코딩 확인",
-        "en": "Korea Tourism Data Lab top-visited spot; geocoded"
+        "ko": "한국관광 데이터랩 인기 관광지 · 앱 점검 기준 대략 위치",
+        "en": "Korea Tourism Data Lab top-visited spot · App-checked approximate location"
       }
     },
     "nax7": {
@@ -4021,8 +4021,8 @@
         "en": "The sea stack from the national anthem sunrise footage."
       },
       "src": {
-        "ko": "한국관광 데이터랩 인기 관광지 · 추암해변 지오코딩 확인",
-        "en": "Korea Tourism Data Lab top-visited spot; geocoded"
+        "ko": "한국관광 데이터랩 인기 관광지 · Overture 장소 좌표",
+        "en": "Korea Tourism Data Lab top-visited spot · Overture Maps place coordinates"
       }
     },
     "nax9": {
@@ -4099,8 +4099,8 @@
         "en": "The beach in front of Candlestick Rock, with a suspension bridge and sculpture park."
       },
       "src": {
-        "ko": "동해시 관광 안내 · 추암동 411 지오코딩 확인",
-        "en": "Donghae tourism listing; geocoded"
+        "ko": "동해시 관광 안내 · Overture 장소 좌표",
+        "en": "Donghae tourism listing · Overture Maps place coordinates"
       }
     }
   }

@@ -60,4 +60,17 @@ describe("GET /api/planner/places/[id]", () => {
     const res = await get("ro999999");
     expect(res.status).toBe(404);
   });
+
+  it("상위 시설 이름이던 공식 중 · 일 이름을 비운 7곳은 그 언어에서 「앱이 번역했어요」다(사용자 결정 2026-12-03)", async () => {
+    const cleared = {
+      zh: ["rs525", "rs186", "rs46", "rs138", "rs508", "rs215", "rs548"],
+      ja: ["rs186", "rs46", "rs138", "rs508", "rs215", "rs548"],
+    };
+    for (const [locale, ids] of Object.entries(cleared))
+      for (const id of ids) {
+        const body = await (await get(id, locale)).json();
+        expect(body[locale], `${id} ${locale}`).toBeUndefined();
+        expect(body.view.appTranslated, `${id} ${locale}`).toBe(true);
+      }
+  });
 });

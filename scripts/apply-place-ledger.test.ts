@@ -21,6 +21,7 @@ import namesEn from "../src/features/translations/data/names.en.json";
 import citytour from "../src/features/home/data/citytour.json";
 import popularFallback from "../src/features/home/data/popular-fallback.json";
 import { POPULAR_MATCH } from "../src/lib/popular-match";
+import { CITYTOUR_MATCH } from "../src/features/home/citytour-match";
 
 const aliases = { d1: "k1", d2: "k2" } as Record<string, string>;
 const removed = new Set(["gone"]);
@@ -202,6 +203,12 @@ describe("apply-place-ledger: 웹 전용 id 키 층을 원장에 맞춘다", () 
     for (const list of Object.values(popularFallback.cities))
       for (const p of list) expect(ids.has(p.id), p.id).toBe(true);
     for (const p of POPULAR_MATCH) expect(ids.has(p.id), p.id).toBe(true);
+  });
+
+  it("[교차 참조] 시티투어 경유지 대조 표(CITYTOUR_MATCH)의 장소 이름은 모두 지금 장소 이름이다(이름 키라 원장 정리가 옮기지 않는다)", () => {
+    const names = new Set([...places, ...addedPlaces].map((p) => p.ko));
+    for (const [stop, name] of Object.entries(CITYTOUR_MATCH))
+      expect(names.has(name), `${stop} → ${name}`).toBe(true);
   });
 });
 

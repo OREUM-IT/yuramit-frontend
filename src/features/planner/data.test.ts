@@ -37,6 +37,9 @@ import {
 // (지도 권역 묶음 = MACRO_OF, 도시 고르기 묶음 = cityGroups). 목업(2026-09-27 12:57 내보내기) 화면 숫자와 같다.
 // 도시별 장소 수만 목업과 다르다: 전용 화면 도시(서울 · 부산 · 제주 · 영월 · 경주 · 거제)의 전국 목록 장소도 그 도시에 넣는다
 // (대표 결정 2026-09-28, scripts/build-planner.mjs). 목업 cityRows는 그 447곳을 전국 보기에만 넣었다.
+// Android 앱 고침 흡수(장소 정본 이관 8 · 9단계, yuramit-data places/aliases.csv · allow/pickcity.csv) 뒤로는 목업과 더 다르다:
+//   - 앱 병합 28쌍 중 빌드 장소 11곳을 합쳐 뺐다(수도권 2 · 충청권 3 · 경북권 1 · 경남권 2 · 전라권 3)
+//   - 서울대공원 · 서울랜드(nax704 · nax705)는 주소가 과천시라 도시 고르기 도시가 과천이다(지역 locKo는 서울 그대로). 그래서 수도권 도시가 하나 늘었다
 
 // 권역별 도시 수: REG 도시 + MACRO_OF에만 있는 도시(_mcExtra) + 수기 도시(scripts/data/manual-regions.json: 수도권 백령도 · 연평도)
 const findRegionOf = (city: string) =>
@@ -55,8 +58,9 @@ const REGION_CITY_COUNT = {
 // 인기 관광지에서 누적한 추가 장소(added-places.json, scripts/add-popular-places.mjs)는 빌드 장소 뒤에 붙는다.
 // 빌드 장소 3,109곳에서 같은 장소 통합(scripts/data/same-places.csv, scripts/merge-same-places.mjs)으로 77곳을 뺀 3,032곳,
 // 문을 닫은 충주 라이트월드(nax40, build-planner.mjs CLOSED_IDS, 2026-10-04)를 뺀 3,031곳
-// (이름 혼용 전수 점검으로 14곳을 더 합쳤다: 김녕성세기해변 → 김녕해수욕장, 인사동 문화의거리 → 인사동 …)
-const BASE = 3031;
+// (이름 혼용 전수 점검으로 14곳을 더 합쳤다: 김녕성세기해변 → 김녕해수욕장, 인사동 문화의거리 → 인사동 …),
+// Android 앱 병합(장소 정본 8단계)으로 11곳을 더 합친 3,020곳
+const BASE = 3020;
 const ADDED = addedPlaces.length;
 const TOTAL = BASE + ADDED;
 /** 추가 장소 수(도시 · 권역별). 아래 기대값은 빌드 장소 수 + 이 값 */
@@ -79,8 +83,20 @@ const addedCitiesIn = (key: string) =>
     (c) => addedPlaces.find((p) => p.pickCity === c)?.macro === key,
   ).length;
 
+/**
+ * 도시 고르기 도시(pickCity)가 지역(locKo)과 다른 장소. yuramit-data places/allow/pickcity.csv(정본 허용목록)와 같다.
+ * 주소가 과천시라 도시 고르기는 과천, 지역은 웹 값 서울을 그대로 둔다(Android 고침, 장소 정본 8단계)
+ */
+const PICKCITY_ALLOW: ReadonlyMap<string, string> = new Map([
+  ["nax704", "과천"], // 서울대공원
+  ["nax705", "과천"], // 서울랜드
+  ["ctmcf709ca2", "과천"], // 국립과천과학관
+  ["ctmdeefdf21", "과천"], // 국립현대미술관 과천
+]);
+
 describe("플래너 데이터", () => {
-  it("장소는 3,031곳(원천 3,118곳에서 맥도날드 9곳 · 같은 장소 77곳 · 폐장 1곳 제외) + 추가 장소이고 id가 겹치지 않는다", () => {
+  it("장소는 3,020곳(원천 3,118곳에서 맥도날드 9곳 · 같은 장소 88곳 · 폐장 1곳 제외) + 추가 장소 1,807곳 = 4,827곳이고 id가 겹치지 않는다", () => {
+    expect([BASE + ADDED, ADDED]).toEqual([4827, 1807]);
     expect(PLANNER_PLACES).toHaveLength(TOTAL);
     expect(new Set(PLANNER_PLACES.map((p) => p.id)).size).toBe(TOTAL);
   });
@@ -89,7 +105,7 @@ describe("플래너 데이터", () => {
     const base = PLANNER_PLACES.slice(0, BASE);
     for (const p of PLANNER_PLACES.slice(BASE)) {
       expect(p.id, p.id).toMatch(/^(pop\d{1,12}|odii\d+|ctm[0-9a-f]{8})$/);
-      expect(p.pickCity).toBe(p.locKo);
+      expect(p.pickCity, p.id).toBe(PICKCITY_ALLOW.get(p.id) ?? p.locKo);
       expect(REGION_KEYS).toContain(p.macro);
       expect(base.some((q) => q.locKo === p.locKo && q.ko === p.ko)).toBe(
         false,
@@ -106,7 +122,7 @@ describe("플래너 데이터", () => {
         ]),
       ),
     ).toEqual({
-      서울: 252 + addedIn("서울"),
+      서울: 250 + addedIn("서울"), // 252에서 서울대공원 · 서울랜드가 과천으로
       부산: 175 + addedIn("부산"),
       제주: 170 + addedIn("제주"),
       영월: 28 + addedIn("영월"),
@@ -118,14 +134,15 @@ describe("플래너 데이터", () => {
   it("도시 고르기 장소 수 + 전국에만 속한 장소 = 전체, 도시 보기는 그 도시 장소만", () => {
     const sum = [...PLACE_COUNT_BY_CITY.values()].reduce((a, b) => a + b, 0);
     const nationOnly = PLANNER_PLACES.filter((p) => !p.pickCity).length;
-    expect(PLACE_COUNT_BY_CITY.size).toBe(124 + addedCities);
+    expect(PLACE_COUNT_BY_CITY.size).toBe(125 + addedCities); // 124 + 과천
     expect(sum).toBe(BASE + ADDED);
     expect(nationOnly).toBe(0);
     expect(sum + nationOnly).toBe(TOTAL);
     for (const [city, n] of PLACE_COUNT_BY_CITY) {
       const list = placesInScope({ kind: "city", city });
       expect(list, city).toHaveLength(n);
-      expect(list.every((p) => p.locKo === city)).toBe(true);
+      for (const p of list)
+        expect(PICKCITY_ALLOW.get(p.id) ?? p.locKo, p.id).toBe(city);
     }
     expect(placesInScope({ kind: "nation", region: null })).toHaveLength(TOTAL);
   });
@@ -146,13 +163,14 @@ describe("플래너 데이터", () => {
         placesInScope({ kind: "nation", region: k }).length,
       ]),
     );
+    // 목업 669 · 360 · 430 · 358 · 621 · 423 · 170에서 앱 병합으로 뺀 빌드 장소 11곳(수도권 2 · 충청권 3 · 경북권 1 · 경남권 2 · 전라권 3)
     expect(byRegion).toEqual({
-      capital: 669 + addedMacro("capital"),
+      capital: 667 + addedMacro("capital"),
       gangwon: 360 + addedMacro("gangwon"),
-      chungcheong: 430 + addedMacro("chungcheong"),
-      daegyeong: 358 + addedMacro("daegyeong"),
-      dongnam: 621 + addedMacro("dongnam"),
-      honam: 423 + addedMacro("honam"),
+      chungcheong: 427 + addedMacro("chungcheong"),
+      daegyeong: 357 + addedMacro("daegyeong"),
+      dongnam: 619 + addedMacro("dongnam"),
+      honam: 420 + addedMacro("honam"),
       jeju: 170 + addedMacro("jeju"),
     });
   });
@@ -169,18 +187,19 @@ describe("플래너 데이터", () => {
         ]),
       ),
     ).toEqual({
-      capital: [21 + addedCitiesIn("capital"), 669 + addedMacro("capital")],
+      // 수도권 도시는 목업 21 + 과천(서울대공원 · 서울랜드)
+      capital: [22 + addedCitiesIn("capital"), 667 + addedMacro("capital")],
       gangwon: [18 + addedCitiesIn("gangwon"), 360 + addedMacro("gangwon")],
       chungcheong: [
         19 + addedCitiesIn("chungcheong"),
-        430 + addedMacro("chungcheong"),
+        427 + addedMacro("chungcheong"),
       ],
       daegyeong: [
         16 + addedCitiesIn("daegyeong"),
-        358 + addedMacro("daegyeong"),
+        357 + addedMacro("daegyeong"),
       ],
-      dongnam: [19 + addedCitiesIn("dongnam"), 621 + addedMacro("dongnam")],
-      honam: [30 + addedCitiesIn("honam"), 423 + addedMacro("honam")],
+      dongnam: [19 + addedCitiesIn("dongnam"), 619 + addedMacro("dongnam")],
+      honam: [30 + addedCitiesIn("honam"), 420 + addedMacro("honam")],
       jeju: [1 + addedCitiesIn("jeju"), 170 + addedMacro("jeju")],
     });
   });
@@ -337,15 +356,23 @@ describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목�
   const SCREEN_CITIES = ["서울", "부산", "제주", "영월", "경주", "거제"];
   const byId = new Map(PLANNER_PLACES.map((p) => [p.id, p]));
 
-  it("도시 장소 수 = 그 도시(locKo) 장소 수(같은 장소는 합쳐서 하나)", () => {
+  it("도시 장소 수 = 그 도시(locKo) 장소 수 − 허용목록으로 다른 도시에 고르는 장소(같은 장소는 합쳐서 하나)", () => {
     for (const city of SCREEN_CITIES) {
-      const inCity = PLANNER_PLACES.filter((p) => p.locKo === city);
+      const inCity = PLANNER_PLACES.filter(
+        (p) => p.locKo === city && !PICKCITY_ALLOW.has(p.id),
+      );
       expect(PLACE_COUNT_BY_CITY.get(city), city).toBe(inCity.length);
     }
   });
 
-  it("모든 장소에 pickCity가 있고 locKo와 같다(같은 장소를 합쳐 뺀 뒤로 도시에서 뺀 장소가 없다)", () => {
-    for (const p of PLANNER_PLACES) expect(p.pickCity, p.id).toBe(p.locKo);
+  it("모든 장소에 pickCity가 있고 locKo와 같다. 다른 것은 정본 허용목록(places/allow/pickcity.csv) 4곳뿐이다", () => {
+    for (const p of PLANNER_PLACES)
+      expect(p.pickCity, p.id).toBe(PICKCITY_ALLOW.get(p.id) ?? p.locKo);
+    expect(
+      PLANNER_PLACES.filter((p) => p.pickCity !== p.locKo)
+        .map((p) => p.id)
+        .sort(),
+    ).toEqual([...PICKCITY_ALLOW.keys()].sort());
   });
 
   it("같은 장소 쌍은 남긴 쪽만 데이터에 있고, 뺀 id는 남긴 장소로 이어진다", () => {
@@ -414,6 +441,7 @@ describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목�
 
 // id 원장(data/place-ledger.json, scripts/place-ledger.mjs): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
 // 웹 전체 이력(2026-09-25 첫 커밋 ~ 2026-12-02 77d85d3)으로 시작했다: 4,987개 = 장소 4,855 + 합친 90 + 아주 뺀 42.
+// Android 앱 병합 28쌍을 흡수한 뒤(장소 정본 8단계): 4,987개 = 장소 4,827 + 합친 118 + 아주 뺀 42.
 // id는 바꾸지 않고, 원장은 줄지 않는다. 장소를 빼면 별명(place-aliases.json)이나 묘비(place-tombstones.json)가 남아야 한다
 type LedgerRow = {
   id: string;

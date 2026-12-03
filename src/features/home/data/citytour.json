@@ -173,7 +173,7 @@
     "last": "22:30",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["nax103", "nax104", "nax108", "nax101"]
@@ -189,10 +189,10 @@
     "last": "18:00",
     "fare": "성인 12000원+중고등 10000원+어린이경로장애인 8000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
-    "placeIds": ["ctm6ac41f30", "ctt10", "ctt11"]
+    "placeIds": ["ctt9", "ctt10", "ctt11"]
   },
   {
     "region": "대구",
@@ -205,7 +205,7 @@
     "last": "18:00",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["ctm0723cc57", "ctt13", "ro401", "ctt14", "ctt15"]
@@ -221,7 +221,7 @@
     "last": "18:00",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["ctt16", "ctt17", "ctt18", "ctt19"]
@@ -237,7 +237,7 @@
     "last": "18:00",
     "fare": "성인 12000원+중고등 10000원+어린이경로장애인 8000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["ctm4fba628f", "nax1520", "ctt21", "ctt22"]
@@ -253,7 +253,7 @@
     "last": "18:00",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["ctu5", "ctm4c079667", "ctt24", "ctt25"]
@@ -269,7 +269,7 @@
     "last": "18:00",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["ctt26", "nax106", "ctt28"]
@@ -285,7 +285,7 @@
     "last": "17:50",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": [
@@ -316,7 +316,7 @@
     "last": "22:00",
     "fare": "성인 10000원+중고등 8000원+어린이경로장애인 6000원",
     "tel": "053-627-8900",
-    "url": "",
+    "url": "https://www.daegucitytour.com/",
     "date": "2026-07-30",
     "city": "대구",
     "placeIds": ["nax103", "nax105", "nax108"]
@@ -729,7 +729,7 @@
     "url": "http://tour.hscity.go.kr/citytour/",
     "date": "2026-08-01",
     "city": "화성",
-    "placeIds": ["ctt76", "ctt77", "ctu21"]
+    "placeIds": ["nax1513", "ctt77", "ctu21"]
   },
   {
     "region": "화성",
@@ -1239,7 +1239,7 @@
     "last": "17:00",
     "fare": "성인4000원+청소년 및 군인3000원+어린이2000원+경로2000원",
     "tel": "041-521-2038",
-    "url": "",
+    "url": "https://www.cheonan.go.kr/prog/tour/tour/sub02_01_01_01/main.do",
     "date": "2026-07-28",
     "city": "천안",
     "placeIds": ["ro496"]
@@ -1255,7 +1255,7 @@
     "last": "17:00",
     "fare": "성인4000원+청소년 및 군인3000원+어린이2000원+경로2000원",
     "tel": "041-521-2038",
-    "url": "",
+    "url": "https://www.cheonan.go.kr/prog/tour/tour/sub02_01_01_01/main.do",
     "date": "2026-07-28",
     "city": "천안",
     "placeIds": ["ctt116", "nax267"]
@@ -1271,7 +1271,7 @@
     "last": "17:00",
     "fare": "성인4000원+청소년 및 군인3000원+어린이2000원+경로2000원",
     "tel": "041-521-2038",
-    "url": "",
+    "url": "https://www.cheonan.go.kr/prog/tour/tour/sub02_01_01_01/main.do",
     "date": "2026-07-28",
     "city": "천안",
     "placeIds": ["ctm34f000fb", "ctt117", "nax267"]
@@ -1287,7 +1287,7 @@
     "last": "17:00",
     "fare": "성인4000원+청소년 및 군인3000원+어린이2000원+경로2000원",
     "tel": "041-521-2038",
-    "url": "",
+    "url": "https://www.cheonan.go.kr/prog/tour/tour/sub02_01_01_01/main.do",
     "date": "2026-07-28",
     "city": "천안",
     "placeIds": ["nax268", "nax270", "ro363"]
@@ -1303,7 +1303,7 @@
     "last": "19:45",
     "fare": "1인 4000원",
     "tel": "043-850-6722",
-    "url": "https://www.cjro.kr/Home/1https://naver.me/5bVlWGg3",
+    "url": "https://www.cjro.kr/Home/1",
     "date": "2026-06-30",
     "city": null,
     "placeIds": []
@@ -1319,7 +1319,7 @@
     "last": "18:00",
     "fare": "대인 6000원 + 초중고생 3000원 + 7세이하 무료",
     "tel": "033-550-2828",
-    "url": "",
+    "url": "https://tour.taebaek.go.kr/tour/together/citytour",
     "date": "2026-07-29",
     "city": "태백",
     "placeIds": ["ro190", "ctt120", "nax635", "ro397"]
@@ -1335,7 +1335,7 @@
     "last": "18:00",
     "fare": "대인 6000원 + 초중고생 3000원 + 7세이하 무료",
     "tel": "033-550-2828",
-    "url": "",
+    "url": "https://tour.taebaek.go.kr/tour/together/citytour",
     "date": "2026-07-29",
     "city": "태백",
     "placeIds": ["ro190", "ctmffa52a19", "ro191", "ctt120", "nax635", "ro397"]
@@ -1434,7 +1434,7 @@
     "url": "http://www.2000green.com/",
     "date": "2026-07-06",
     "city": "이천",
-    "placeIds": ["ctt132"]
+    "placeIds": ["nax1196"]
   },
   {
     "region": "이천",
@@ -1650,7 +1650,7 @@
     "last": "16:00",
     "fare": "성인 3000원+청소년 1000원+미취학 무료",
     "tel": "055-392-3295",
-    "url": "",
+    "url": "https://www.yangsan.go.kr/tour/contents.do?mid=0902010000",
     "date": "2026-05-14",
     "city": "양산",
     "placeIds": ["ctme9a5bb32", "nax403", "ro615"]
@@ -1666,7 +1666,7 @@
     "last": "17:00",
     "fare": "성인 3000원+청소년 1000원+미취학 무료",
     "tel": "055-392-3295",
-    "url": "",
+    "url": "https://www.yangsan.go.kr/tour/contents.do?mid=0902010000",
     "date": "2026-05-14",
     "city": "양산",
     "placeIds": ["nax976", "ctme9a5bb32", "nax401", "nax403"]
@@ -1682,7 +1682,7 @@
     "last": "17:00",
     "fare": "성인 3000원+청소년 1000원+미취학 무료",
     "tel": "055-392-3295",
-    "url": "",
+    "url": "https://www.yangsan.go.kr/tour/contents.do?mid=0902010000",
     "date": "2026-05-14",
     "city": "양산",
     "placeIds": ["ctt161", "ctt162", "ctt163"]
@@ -1698,7 +1698,7 @@
     "last": "17:00",
     "fare": "성인 3000원+청소년 1000원+미취학 무료",
     "tel": "055-392-3295",
-    "url": "",
+    "url": "https://www.yangsan.go.kr/tour/contents.do?mid=0902010000",
     "date": "2026-05-14",
     "city": "양산",
     "placeIds": ["ctme9a5bb32", "nax403"]
@@ -1797,7 +1797,7 @@
     "url": "http://www.gbtour.kr/",
     "date": "2026-06-30",
     "city": "안동",
-    "placeIds": ["nax158", "ctt171", "nax157", "nax162"]
+    "placeIds": ["nax158", "nax1137", "nax157", "nax162"]
   },
   {
     "region": "안동",
@@ -1908,7 +1908,7 @@
     "last": "17:30",
     "fare": "일일 1만원",
     "tel": "033-563-3122",
-    "url": "",
+    "url": "http://xn--6i4bu5ao0ds7cc1su7a.com/",
     "date": "2026-06-19",
     "city": "정선",
     "placeIds": ["nax2", "ctu42", "ctt182", "nax30", "ro398"]
@@ -1924,7 +1924,7 @@
     "last": "17:00",
     "fare": "일일 1만원",
     "tel": "033-563-3122",
-    "url": "",
+    "url": "http://xn--6i4bu5ao0ds7cc1su7a.com/",
     "date": "2026-06-19",
     "city": "정선",
     "placeIds": ["nax2"]
@@ -1940,7 +1940,7 @@
     "last": "17:20",
     "fare": "일일 1만원",
     "tel": "033-563-3122",
-    "url": "",
+    "url": "http://xn--6i4bu5ao0ds7cc1su7a.com/",
     "date": "2026-06-19",
     "city": "정선",
     "placeIds": ["nax2", "ctu42", "ctt182", "ctt183"]
@@ -2271,7 +2271,7 @@
     "url": "https://mirihae.com/itoct",
     "date": "2026-03-13",
     "city": "인천",
-    "placeIds": ["ctm49424e71", "nax716", "ctm55dd9900", "ctmc944883e"]
+    "placeIds": ["ctm49424e71", "nax716", "ctm55dd9900", "ro42"]
   },
   {
     "region": "인천",
@@ -2380,7 +2380,7 @@
     "last": "17:00",
     "fare": "개인2500원",
     "tel": "063-454-3334",
-    "url": "",
+    "url": "https://www.gunsan.go.kr/tour/m2288",
     "date": "2026-04-21",
     "city": "군산",
     "placeIds": ["ro322"]
@@ -2396,7 +2396,7 @@
     "last": "17:20",
     "fare": "개인5000원",
     "tel": "063-454-3334",
-    "url": "",
+    "url": "https://www.gunsan.go.kr/tour/m2288",
     "date": "2026-04-21",
     "city": "군산",
     "placeIds": ["ro322", "ctt207", "ctt208", "nax284"]
@@ -2412,7 +2412,7 @@
     "last": "17:00",
     "fare": "성인5000원+초중고등학생2500원",
     "tel": "063-454-3334",
-    "url": "",
+    "url": "https://www.gunsan.go.kr/tour/m2288",
     "date": "2026-04-21",
     "city": "군산",
     "placeIds": ["ro322"]
@@ -2428,7 +2428,7 @@
     "last": "20:00",
     "fare": "60000원",
     "tel": "043-647-2121",
-    "url": "",
+    "url": "https://tour.jecheon.go.kr/tour/base/contents/view?contentsNo=14&menuLevel=3&menuNo=82",
     "date": "2026-03-23",
     "city": null,
     "placeIds": []
@@ -2828,7 +2828,7 @@
     "last": "17:00",
     "fare": "29000",
     "tel": "1644-7786",
-    "url": "",
+    "url": "https://www.taean.go.kr/tour/sub03_07_02.do",
     "date": "2025-12-29",
     "city": "태안",
     "placeIds": ["nax316", "ctt231", "ctt232", "nax313"]
@@ -2844,7 +2844,7 @@
     "last": "18:00",
     "fare": "5000",
     "tel": "1644-7786",
-    "url": "",
+    "url": "https://www.taean.go.kr/tour/sub03_07_02.do",
     "date": "2025-12-29",
     "city": "태안",
     "placeIds": ["ctt232", "ro27", "ro23", "ctt233", "nax313"]
@@ -2860,10 +2860,10 @@
     "last": "17:00",
     "fare": "5000",
     "tel": "1644-7786",
-    "url": "",
+    "url": "https://www.taean.go.kr/tour/sub03_07_02.do",
     "date": "2025-12-29",
     "city": "태안",
-    "placeIds": ["ctmf52d1536", "nax316", "nax315", "nax314"]
+    "placeIds": ["ctt234", "nax316", "nax315", "nax314"]
   },
   {
     "region": "춘천",
@@ -2945,7 +2945,7 @@
     "url": "https://citytour.ticketplay.zone/",
     "date": "2026-03-09",
     "city": "춘천",
-    "placeIds": ["ctt238", "nax232", "ctm1a44365c"]
+    "placeIds": ["ctt238", "nax232", "ro489"]
   },
   {
     "region": "춘천",
@@ -3059,7 +3059,7 @@
     "last": "17:00",
     "fare": "성인 5000원+19세 이하 3000원",
     "tel": "055-335-3336",
-    "url": "http://tour.gimhae.go.kr+http://www.mrtouring.co.kr",
+    "url": "http://tour.gimhae.go.kr",
     "date": "2026-01-28",
     "city": "김해",
     "placeIds": ["nax853", "nax936", "ctt249", "ctt250", "ctt251"]
@@ -3075,7 +3075,7 @@
     "last": "17:00",
     "fare": "성인 5000원+19세 이하 3000원",
     "tel": "055-335-3336",
-    "url": "http://tour.gimhae.go.kr+http://www.mrtouring.co.kr",
+    "url": "http://tour.gimhae.go.kr",
     "date": "2026-01-28",
     "city": "김해",
     "placeIds": ["ctt252", "ctt253", "nax930", "nax434", "nax435", "nax931"]
@@ -3091,7 +3091,7 @@
     "last": "17:00",
     "fare": "성인 5000원+19세 이하 3000원",
     "tel": "055-335-3336",
-    "url": "http://tour.gimhae.go.kr+http://www.mrtouring.co.kr",
+    "url": "http://tour.gimhae.go.kr",
     "date": "2026-01-28",
     "city": "김해",
     "placeIds": ["ctt254", "nax852", "ctt255", "nax937"]
@@ -3107,7 +3107,7 @@
     "last": "17:00",
     "fare": "성인 5000원+19세 이하 3000원",
     "tel": "055-335-3336",
-    "url": "http://tour.gimhae.go.kr+http://www.mrtouring.co.kr",
+    "url": "http://tour.gimhae.go.kr",
     "date": "2026-01-28",
     "city": "김해",
     "placeIds": [
@@ -3155,7 +3155,7 @@
     "url": "https://www.garamtour.kr/",
     "date": "2026-02-19",
     "city": "포항",
-    "placeIds": ["nax227", "ctm396d139f", "nax827", "ctm879b63b6"]
+    "placeIds": ["nax227", "nax229", "nax827", "ctm879b63b6"]
   },
   {
     "region": "포항",
@@ -3280,7 +3280,7 @@
     "last": "19:28",
     "fare": "76000",
     "tel": "02-722-0419",
-    "url": "",
+    "url": "https://tour.pc.go.kr/Home/H50000/H50900/html",
     "date": "2025-06-20",
     "city": "평창",
     "placeIds": ["ro206", "nax747", "ctt273"]
@@ -3365,7 +3365,7 @@
     "url": "https://www.nbtour.co.kr/",
     "date": "2024-01-29",
     "city": "전주",
-    "placeIds": ["nax109", "ctm468a27c7", "ctt282"]
+    "placeIds": ["nax109", "ctt281", "ctt282"]
   },
   {
     "region": "완주",
@@ -3402,10 +3402,10 @@
     "last": "19:29",
     "fare": "76000",
     "tel": "02-722-0419",
-    "url": "",
+    "url": "https://tour.pc.go.kr/Home/H50000/H50900/html",
     "date": "2025-06-20",
     "city": "평창",
-    "placeIds": ["nax521", "nax524", "ctme5d08768"]
+    "placeIds": ["nax521", "nax524", "ctt283"]
   },
   {
     "region": "공주",
@@ -3553,7 +3553,7 @@
     "last": "18:00",
     "fare": "(성인 및 초중고등학생)8000원(춘천역탑승)+6000원(양구명품관탑승)+(미취학아동)4000원",
     "tel": "033-253-4000",
-    "url": "",
+    "url": "https://www.ygtour.kr/Home/H10000/H10300/html",
     "date": "2025-07-08",
     "city": "양구",
     "placeIds": ["ctt293", "ctmd998da9c", "ctt294"]
@@ -3569,7 +3569,7 @@
     "last": "18:00",
     "fare": "(성인 및 초중고등학생)8000원(춘천역탑승)+6000원(양구명품관탑승)+(미취학아동)4000원",
     "tel": "033-253-4000",
-    "url": "",
+    "url": "https://www.ygtour.kr/Home/H10000/H10300/html",
     "date": "2025-07-08",
     "city": "양구",
     "placeIds": ["ctt295", "ctt296", "ctm05823383"]
@@ -3585,7 +3585,7 @@
     "last": "18:00",
     "fare": "(성인 및 초중고등학생)8000원(춘천역탑승)+6000원(양구명품관탑승)+(미취학아동)4000원",
     "tel": "033-253-4000",
-    "url": "",
+    "url": "https://www.ygtour.kr/Home/H10000/H10300/html",
     "date": "2025-07-08",
     "city": "양구",
     "placeIds": ["ctt295", "ctt297", "ctt298"]
@@ -3601,7 +3601,7 @@
     "last": "18:00",
     "fare": "2000원",
     "tel": "061-360-8412",
-    "url": "",
+    "url": "https://www.gokseong.go.kr/tour/experience/course/citytour",
     "date": "2025-07-04",
     "city": "곡성",
     "placeIds": ["ctt299", "ctt300"]
@@ -3617,7 +3617,7 @@
     "last": "18:00",
     "fare": "2000원",
     "tel": "061-360-8412",
-    "url": "",
+    "url": "https://www.gokseong.go.kr/tour/experience/course/citytour",
     "date": "2025-07-04",
     "city": "곡성",
     "placeIds": ["ctt299", "ctt301", "ctt302", "ctt303", "ctu59", "ctt304"]
@@ -3633,7 +3633,7 @@
     "last": "13:00",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["nax19"]
@@ -3649,10 +3649,10 @@
     "last": "22:30",
     "fare": "4,000월",
     "tel": "042-252-7726",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctt305", "ctu60", "ctmc9abb537"]
+    "placeIds": ["ctt305", "ctu60", "nax22"]
   },
   {
     "region": "대전",
@@ -3665,7 +3665,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["nax830", "nax21"]
@@ -3681,7 +3681,7 @@
     "last": "13:00",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt306", "ctt305"]
@@ -3697,7 +3697,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ro864", "ctt307"]
@@ -3713,10 +3713,10 @@
     "last": "13:00",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctmc9abb537", "nax22", "ctt308", "ro697"]
+    "placeIds": ["nax22", "ctt308", "ro697"]
   },
   {
     "region": "대전",
@@ -3729,7 +3729,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt309", "ctt310", "ro542"]
@@ -3745,7 +3745,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt311"]
@@ -3761,7 +3761,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt312", "ctt313", "ctt314"]
@@ -3777,7 +3777,7 @@
     "last": "17:00",
     "fare": "(성인)4000원+(경로청소년)2000원+(국가유공자장애인)50",
     "tel": "041-540-2517",
-    "url": "",
+    "url": "https://www.asan.go.kr/citytour/",
     "date": "2025-04-30",
     "city": "아산",
     "placeIds": ["nax900", "ctt315", "ctt316", "ctm2daed0c7"]
@@ -3793,10 +3793,10 @@
     "last": "16:00",
     "fare": "(성인)4000원+(경로청소년)2000원+(국가유공자장애인)50",
     "tel": "041-540-2517",
-    "url": "",
+    "url": "https://www.asan.go.kr/citytour/",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctmc1225c3e", "nax653", "ctt318"]
+    "placeIds": ["nax656", "nax653", "ctt318"]
   },
   {
     "region": "아산",
@@ -3809,10 +3809,10 @@
     "last": "17:00",
     "fare": "(성인)4000원+(경로청소년)2000원+(국가유공자장애인)50",
     "tel": "041-540-2517",
-    "url": "",
+    "url": "https://www.asan.go.kr/citytour/",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctt319", "ctm80acc61b", "nax654", "ctmc1225c3e"]
+    "placeIds": ["ctt319", "ctm80acc61b", "nax654", "nax656"]
   },
   {
     "region": "대전",
@@ -3825,7 +3825,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ro697", "nax272", "nax273", "nax274", "ctt320"]
@@ -3841,7 +3841,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt306", "ctmd3f5c3d0", "ctm53e8ca41"]
@@ -3857,7 +3857,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt321", "nax689", "nax691", "ctm5ac4f1c5"]
@@ -3873,7 +3873,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["nax20", "nax638", "nax640"]
@@ -3889,7 +3889,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": [
@@ -3912,7 +3912,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt307", "ctm12e9fdbb"]
@@ -3928,7 +3928,7 @@
     "last": "17:55",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt311", "ctmde0a88d5"]
@@ -3944,10 +3944,10 @@
     "last": "19:55",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
-    "placeIds": ["ctt323", "ctt324", "nax5", "ctmc9abb537", "nax830", "ctt325"]
+    "placeIds": ["ctt323", "ctt324", "nax5", "nax22", "nax830", "ctt325"]
   },
   {
     "region": "태안",
@@ -3960,7 +3960,7 @@
     "last": "17:00",
     "fare": "5000원",
     "tel": "041-6702-2772",
-    "url": "",
+    "url": "https://www.taean.go.kr/tour/sub03_07_02.do",
     "date": "2022-06-28",
     "city": null,
     "placeIds": []
@@ -3976,7 +3976,7 @@
     "last": "17:10",
     "fare": "청소년이상 4000원+65세이상 3000원+장애인 및 어린이 1000원+보호자를 동반한 5세이하 무료",
     "tel": "041-952-9525",
-    "url": "",
+    "url": "https://www.seocheon.go.kr/tour/sub08_01.do",
     "date": "2022-06-28",
     "city": "서천",
     "placeIds": ["nax450", "ctt257", "ctt327", "ro173", "ctt264", "ro100"]
@@ -3992,7 +3992,7 @@
     "last": "18:35",
     "fare": "청소년이상 4000원+65세이상 3000원+장애인 및 어린이 1000원+보호자를 동반한 5세이하 무료",
     "tel": "041-952-9525",
-    "url": "",
+    "url": "https://www.seocheon.go.kr/tour/sub08_01.do",
     "date": "2022-06-28",
     "city": "서천",
     "placeIds": [
@@ -4016,7 +4016,7 @@
     "last": "18:20",
     "fare": "청소년이상 4000원+65세이상 3000원+장애인 및 어린이 1000원+보호자를 동반한 5세이하 무료",
     "tel": "041-952-9525",
-    "url": "",
+    "url": "https://www.seocheon.go.kr/tour/sub08_01.do",
     "date": "2022-06-28",
     "city": "서천",
     "placeIds": ["ctt266", "ctt328", "ro67", "ctt327", "ro173", "ro100"]
@@ -4032,7 +4032,7 @@
     "last": "19:00",
     "fare": "시티투어를 여행사와 위수탁운영협약관계로 따로 이용요금이없음",
     "tel": "02-318-1664",
-    "url": "",
+    "url": "https://www.romancetour.co.kr/",
     "date": "2023-10-05",
     "city": "홍천",
     "placeIds": ["ctt332", "ctu61"]
@@ -4160,7 +4160,7 @@
     "last": "17:00",
     "fare": "성인4000원+국가유공자,장애인,아동(초등미만)2000원",
     "tel": "061-339-8724",
-    "url": "",
+    "url": "https://www.narabus.co.kr/jw_2ds/?menu_id=47:53",
     "date": "2024-08-28",
     "city": "나주",
     "placeIds": ["ctt340"]
@@ -4176,7 +4176,7 @@
     "last": "17:00",
     "fare": "(성인)4000원+(경로청소년)2000원+(국가유공자장애인)50",
     "tel": "041-540-2517",
-    "url": "",
+    "url": "https://www.asan.go.kr/citytour/",
     "date": "2025-04-30",
     "city": "아산",
     "placeIds": ["ctt342", "ctt343", "ctt344"]
@@ -4192,10 +4192,10 @@
     "last": "17:00",
     "fare": "(성인)4000원+(경로청소년)2000원+(국가유공자장애인)50",
     "tel": "041-540-2517",
-    "url": "",
+    "url": "https://www.asan.go.kr/citytour/",
     "date": "2025-04-30",
     "city": "아산",
-    "placeIds": ["ctt319", "ctmc1225c3e", "nax654"]
+    "placeIds": ["ctt319", "nax656", "nax654"]
   },
   {
     "region": "대전",
@@ -4208,7 +4208,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ro864", "nax19", "ctt320"]
@@ -4224,7 +4224,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["nax4", "ctt314", "ctt345"]
@@ -4240,7 +4240,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "공주",
     "placeIds": ["ctm8356121a", "ctt346", "ctt320"]
@@ -4256,7 +4256,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt311", "ctm68c8432c", "ctm1ddc83b8"]
@@ -4272,7 +4272,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ro864", "ctm8f032d0a", "ctm42be76e3", "ctm625fc2fb"]
@@ -4288,7 +4288,7 @@
     "last": "17:30",
     "fare": "8,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "부여",
     "placeIds": ["nax1073", "nax1072", "nax281", "ro864"]
@@ -4304,7 +4304,7 @@
     "last": "19:00",
     "fare": "24900원",
     "tel": "02-318-1664",
-    "url": "https://ww.romancetour.co.kr+https://www.anseong.go.kr/tour/contents.do?mId=0501010100",
+    "url": "https://www.anseong.go.kr/tour/contents.do?mId=0501010100",
     "date": "2024-09-27",
     "city": "안성",
     "placeIds": ["ctt347", "ctt348", "ctt349", "ctt350"]
@@ -4320,7 +4320,7 @@
     "last": "17:30",
     "fare": "4,000원",
     "tel": "042-252-7725",
-    "url": "",
+    "url": "http://www.daejeoncitytour.co.kr/",
     "date": "2020-12-17",
     "city": "대전",
     "placeIds": ["ctt306", "ctt351"]
@@ -4431,7 +4431,7 @@
     "last": "17:00",
     "fare": "버스투어(A코스: 20000원, B코스 20000원, C코스 40000원)+택시투어(A코스 100000원, B코스 100000원, C코스 200000원)",
     "tel": "043-423-1693",
-    "url": "",
+    "url": "https://www.dytg.co.kr/",
     "date": "2025-07-08",
     "city": null,
     "placeIds": []
@@ -4447,7 +4447,7 @@
     "last": "17:30",
     "fare": "청소년이상 4000원+65세이상 3000원+장애인 및 어린이 1000원+보호자를 동반한 5세이하 무료",
     "tel": "041-952-9525",
-    "url": "",
+    "url": "https://www.seocheon.go.kr/tour/sub08_01.do",
     "date": "2022-06-28",
     "city": "서천",
     "placeIds": [
@@ -4595,10 +4595,10 @@
     "last": "19:10",
     "fare": "88",
     "tel": "02-398-6614",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "안산",
-    "placeIds": ["ctmb12d44f4", "ctt76"]
+    "placeIds": ["ctmb12d44f4", "nax1513"]
   },
   {
     "region": "서울",
@@ -4611,7 +4611,7 @@
     "last": "17:30",
     "fare": "160",
     "tel": "02-398-6614",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "파주",
     "placeIds": ["nax727"]
@@ -4627,7 +4627,7 @@
     "last": "19:00",
     "fare": "38",
     "tel": "02-2238-2895",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "김포",
     "placeIds": ["ctm72025b8d", "ctm6b4cc9fe", "ctmeb4d9e1f"]
@@ -4643,10 +4643,10 @@
     "last": "19:40",
     "fare": "73",
     "tel": "02-2238-2895",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "시흥",
-    "placeIds": ["ctm3de96d9a", "ctt76"]
+    "placeIds": ["ctm3de96d9a", "nax1513"]
   },
   {
     "region": "서울",
@@ -4659,7 +4659,7 @@
     "last": "19:40",
     "fare": "38",
     "tel": "02-2238-2895",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "부천",
     "placeIds": ["ctmf58ad40f", "ctmf4531b1e", "ctm56cd64a8"]
@@ -4675,7 +4675,7 @@
     "last": "21:00",
     "fare": "58",
     "tel": "031-403-7963",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "시흥",
     "placeIds": ["ctm3de96d9a", "ctmced9f170"]
@@ -4691,7 +4691,7 @@
     "last": "18:00",
     "fare": "49",
     "tel": "02-398-6614",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "광명",
     "placeIds": ["ctmc7fa40d9", "ctm0793df25", "ctm30264e7b"]
@@ -4707,7 +4707,7 @@
     "last": "17:50",
     "fare": "65",
     "tel": "02-2038-0840",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "양평",
     "placeIds": ["nax318"]
@@ -4723,7 +4723,7 @@
     "last": "17:50",
     "fare": "77",
     "tel": "02-2038-0840",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "포천",
     "placeIds": ["nax610", "nax612"]
@@ -4739,7 +4739,7 @@
     "last": "19:20",
     "fare": "65",
     "tel": "02-2038-0840",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "용인",
     "placeIds": ["nax287", "na1", "nax719"]
@@ -4755,7 +4755,7 @@
     "last": "17:00",
     "fare": "50",
     "tel": "070-4818-1914",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "광명",
     "placeIds": ["ctmc7fa40d9"]
@@ -4771,7 +4771,7 @@
     "last": "17:00",
     "fare": "50",
     "tel": "070-4818-1914",
-    "url": "",
+    "url": "https://ggtour.or.kr/en/?p=12",
     "date": "2024-02-01",
     "city": "수원",
     "placeIds": ["ctm6828caf2", "nax719", "nax23"]

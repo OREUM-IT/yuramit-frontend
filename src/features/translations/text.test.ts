@@ -17,6 +17,7 @@ import addressesEn from "./data/addresses.en.json";
 import namesEn from "./data/names.en.json";
 import placeNamesEn from "./data/place-names.en.json";
 import phrases from "./data/phrases.json";
+import sources from "./data/sources.json";
 import {
   cityTourText,
   hasHangul,
@@ -164,6 +165,66 @@ describe("좌표 기준에서 한국어 주소를 뺀다", () => {
         "es",
       ),
     ).toBe("Official tourism coordinates");
+  });
+});
+
+// yuramit-data가 Android 좌표를 받은 장소(장소 정본 8단계)의 좌표 기준 끝 조각에 쓰는 문구. 영어가 없던 곳은 sourceEn이 비어
+// 외국어 화면이 한국어 조각을 이 표로 옮긴다(yuramit-data docs/contract.md `sourceKo`). 표에 없으면 그 조각이 빠진다
+const COORD_BASIS = [
+  "Overture 장소 좌표",
+  "Overture 장소 기준 대략 위치",
+  "앱 점검 좌표",
+  "앱 점검 기준 대략 위치",
+  "Overture Maps place coordinates",
+  "Approximate location from an Overture Maps place",
+  "App-checked coordinates",
+  "App-checked approximate location",
+];
+const SOURCES = sources as Readonly<
+  Record<string, Readonly<Record<(typeof LOCALES)[number], string>>>
+>;
+
+describe("Android 좌표 기준 문구를 옮긴다", () => {
+  it("문구 8개가 4개 언어로 표에 있고, 한국어 · 영어 짝이 같은 번역이다", () => {
+    for (const k of COORD_BASIS) {
+      for (const l of LOCALES) {
+        expect(SOURCES[k]?.[l], `${k} ${l}`).toBeTruthy();
+        expect(hasHangul(SOURCES[k][l]), `${k} ${l}`).toBe(false);
+      }
+    }
+    for (let i = 0; i < 4; i++)
+      expect(SOURCES[COORD_BASIS[i]]).toEqual(SOURCES[COORD_BASIS[i + 4]]);
+  });
+
+  it.each(LOCALES)(
+    "%s: 그 문구로 끝나는 장소의 좌표 기준 줄에 그 언어 문구가 있다",
+    (locale) => {
+      let seen = 0;
+      const lost: string[] = [];
+      for (const [id, d] of Object.entries(DETAILS)) {
+        const last = (d.src?.en ?? d.src?.ko)?.split(" · ").at(-1);
+        if (!last || !COORD_BASIS.includes(last)) continue;
+        seen++;
+        const shown = sourceText(d.src, locale)?.split(" · ") ?? [];
+        if (!shown.includes(SOURCES[last][locale])) lost.push(id);
+      }
+      expect(seen).toBe(1202);
+      expect(lost.slice(0, 5)).toEqual([]);
+    },
+  );
+
+  it("영어가 없는 장소는 한국어 명단 조각도 그 언어로 옮긴다(가상 좌표 기준)", () => {
+    expect(
+      sourceText({ ko: "한국관광공사 연관 관광지 · 앱 점검 좌표" }, "zh"),
+    ).toBe("韩国观光公社关联景点 · 应用核对的坐标");
+    expect(
+      sourceText(
+        { ko: "전국시티투어 경유지 · Overture 장소 기준 대략 위치" },
+        "es",
+      ),
+    ).toBe(
+      "Parada de city tour nacional · Ubicación aproximada según un lugar de Overture Maps",
+    );
   });
 });
 

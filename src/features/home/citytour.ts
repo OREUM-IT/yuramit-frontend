@@ -9,8 +9,10 @@ import { indirectPreference } from "../recommend/theme-index";
 // 홈 「지역 시티투어」의 데이터 가공. 순수 함수만 둔다.
 // 카드 분류 칩 규칙은 팀장 목업(2026-09-27 standalone 「Tour Navigator.html」 홈 renderVals의 KW · prof · tags)을 옮겼다.
 // 내 유형 추천(recommendTours)은 명세서 integrated 6.5 §16의 코스 점수와 관심사별 1자리 보장이다(yuramit-analytics reference_calc/recommend_reference.py와 같은 식).
-// 데이터는 data/citytour.json(scripts/build-citytour.mjs가 PoC data/citytour.json으로 만든다)과
-// data/citytour-scores.json(scripts/build-citytour-scores.mjs가 yuramit-analytics eligible_courses.csv로 만든다). 둘 다 손으로 고치지 않는다
+// 데이터는 data/citytour.json(scripts/build-citytour.mjs가 PoC data/citytour.json으로 만들었다)과
+// data/citytour-scores.json(scripts/build-citytour-scores.mjs가 yuramit-analytics eligible_courses.csv로 만든다). 둘 다 손으로 고치지 않는다.
+// 다만 citytour.json에는 원천에서 다시 만들 수 없는 값이 있다: 홈페이지 주소 고침 91건(장소 정본 9단계, Android 앱 고침)과
+// 합친 장소로 옮긴 placeIds(scripts/apply-place-ledger.mjs). 그래서 build-citytour.mjs로 다시 만들지 않는다(그 스크립트 머리말 참고)
 
 export type CityTour = {
   /** 운영 도시(시군) 한국어 이름(원천의 도시 = 운영 지자체 · 출발지) */

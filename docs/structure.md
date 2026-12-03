@@ -252,9 +252,24 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
 - 받은 뒤 `scripts/apply-place-ledger.mjs`가 웹 전용 id 키 층(시티투어 `placeIds` · 홈 수기 인기 장소 · 앱 번역 이름 zh · ja · es · 테마 칸 · 이야기 ·
   인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소와 새로 뺀 장소의 한국어 → 영어 이름은
   `names.en.json`에 더한다(정본에서 빠진 이름이 시티투어 경로 · 설명 글 번역에서 끊기지 않게)
-- 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 지금 고정한 것은 yuramit-data `claude/places-single-source`
-  브랜치의 332ca23이다. 처음 받은 것은 같은 브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, 332ca23은 analytics 표의 영어 이름 규칙과
-  그 문서 · 시험만 바꿔 웹 투영 파일 12개와 inputsSha는 5cccfd6과 같다. data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다
+- 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 지금 고정한 것은 yuramit-data `claude/places-android-fixes`
+  브랜치(8단계, Android 고침 흡수)의 8079356이다. 8079356은 1659357 뒤로 문서 · 시험만 바꿔 웹 투영 파일 12개와 inputsSha가 1659357과 같다.
+  1659357이 그 전 16778e5에서 바꾼 웹 투영 파일은 `place-details.json` 하나다: Android 좌표가 지금 좌표인
+  1,202곳의 좌표 기준(`src`) 끝 조각이 그 고침의 출처 · 정밀도 문구(한국어 `Overture 장소 좌표` · `Overture 장소 기준 대략 위치` · `앱 점검 좌표` ·
+  `앱 점검 기준 대략 위치`, 영어가 있던 214곳은 영어 `Overture Maps place coordinates` 등)로 바뀌었다. 영어가 없는 988곳은 외국어 화면이 한국어 조각을
+  `translations/data/sources.json`으로 옮기므로 이 문구 8개를 4개 언어로 표에 넣었다(`translations/text.test.ts`가 본다).
+  테마 장소 칸 `theme/data/extras.json`의 `src`(테마 시트의 좌표 기준)는 PoC에서 같은 id의 정본 `src`와 같은 글이고 좌표도 같은 id면 정본 값이라,
+  정본이 끝 조각을 바꾼 테마 장소 73곳과 웹 고침 뒤 옛 글이던 jdx19를 정본 `src`로 맞췄다(`theme/theme-data.test.ts`가 같은 id면 같은지 본다).
+  정본 상세가 없는 테마 층 소유 행 중 9단계 웹이 Android 좌표 고침을 직접 넣은 kdx10(kd9와 같은 점)은 yuramit-data와 같은 규칙으로
+  그 고침의 문구 `앱 점검 좌표`(영어 `App-checked coordinates`)로 고쳐, 좌표 기준을 고친 테마 장소는 75곳이다
+  16778e5는 46b6920(8단계 0282ce3에 4단계 브랜치 `claude/places-single-source`의 332ca23을 머지한 커밋, 웹 투영 파일 12개와 inputsSha는 0282ce3과 같다)에서
+  웹 투영 파일 셋을 바꿨다: 상위 시설 이름이던 공식 중 · 일 이름 13개(7곳)를 비워
+  `names/data/{zh,ja}.json` places와 `place-details.json`의 zh · ja에서 빠졌다(사용자 결정 2026-12-03, 앱 이름은 웹 번역 층 `place-names.zh` · `ja`, `docs/i18n.md`).
+  처음 받은 것은 4단계 브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, 332ca23은 analytics 표의 영어 이름 규칙과 그 문서 · 시험만 바꿔
+  웹 투영 파일 12개와 inputsSha는 5cccfd6과 같다. data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다
+- 장소 좌표 일부는 Overture Maps places 테마(릴리스 2026-09-23.1)의 좌표 값이다(yuramit-data 8단계에서 흡수한 Android 좌표 고침 1,192행, 그중 693행은
+  Overture 장소 점 좌표 그대로). 받은 장소 파일과 빌드한 웹 앱이 이 좌표를 다시 배포하므로 라이선스 표기(CDLA-Permissive-2.0 · Apache-2.0)를 이 리포 루트
+  `NOTICE`에 두고, 두 라이선스 전문을 `LICENSES/`에 yuramit-data `LICENSES/`와 같은 파일로 둔다. Overture 릴리스나 수가 바뀌면 yuramit-data `NOTICE`와 함께 고친다
 - 멈춘 스크립트(실행하면 yuramit-data 명령을 알려 주고 종료 코드 1): `add-manual-places` · `add-popular-places` · `merge-same-places` · `apply-place-fixes` ·
   `apply-badge-lists` · `apply-place-notes` · `clean-place-sources` · `geocode-heritage-places` · `build-signgu` · `build-places` · `place-names` · `place-ledger`,
   개발 서버 `/api/tour/popular/collect`(410). 장소 부분만 멈춘 것: `build-planner`(관문 · 출발지만), `build-names`(권역 · 도시 이름만), `city-names`(중 · 일 · 스페인어 도시 이름만.
@@ -272,9 +287,9 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
 | `scripts/build-wide.mjs`             | `Tour Planner.dc.html`(`METRO_STATIONS` · `BUSAN_STATIONS` · 호선 순서 · 색 · 이름 · `ORIGIN_ALT`)                                                                                                                        | `features/planner/data/wide.json`(지하철 출발 · 귀가역, 수단별 대체 관문)                                                                                      |
 | `scripts/build-places.mjs`           | (멈춤) `체류시간_장소별.csv` · `Tour Planner.dc.html` · `RESCENE Route.dc.html` · yuramit-data `data/derived/places.json`                                                                                                 | (옛 출력) `features/course/data/places.json`(테마 5개 장소) · `hubs.json` · `fixtures/gyeongju-nation.json`. 테마 장소 좌표 · 배지는 이제 pull-places가 덮는다 |
 | `scripts/merge-same-places.mjs`      | (멈춤 → yuramit-data `make place-merge`) `scripts/data/same-places.csv`                                                                                                                                                   | (옛 출력) 장소 파일에서 drop을 빼고 `place-aliases.json`을 썼다. 웹 전용 층 다시 매기기는 `scripts/apply-place-ledger.mjs`로 옮겼다                            |
-| `scripts/build-citytour.mjs`         | `data/citytour.json`(시티투어 280노선). 플래너 `places.json` · `place-details.json`(ct) · `merge-same-places.mjs`를 먼저 돌린다                                                                                           | `features/home/data/citytour.json`(노선 + 코스빌더에 넣을 장소 id + 실제 여행지 `visits`)                                                                      |
+| `scripts/build-citytour.mjs`         | (다시 돌리지 않는다) `data/citytour.json`(시티투어 280노선) · 플래너 `places.json` · `place-details.json`(ct). 출력에 원천으로 다시 만들 수 없는 값(주소 고침 91건 · 합친 장소로 옮긴 `placeIds`, 9단계)이 있다(머리말)   | `features/home/data/citytour.json`(노선 + 코스빌더에 넣을 장소 id + 실제 여행지 `visits`)                                                                      |
 | `scripts/build-popular-fallback.mjs` | `scripts/data/popular-manual.csv`(홈 칩 도시 10곳 × 인기 관광지 10곳, 사람이 고른 플래너 장소 id와 근거)                                                                                                                  | `features/home/data/popular-fallback.json`(「지금 인기 관광지」 수기 목록. 키가 없거나 집중률 호출이 실패 · 비면 보인다, 2026-10-03)                           |
-| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`                                                                                                                                                                                                 | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                  |
+| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`. 출력에 원천으로 다시 만들 수 없는 값(Android 글자 고침 7건 · 고친 좌표 기준 75곳, 9단계)이 있다(머리말)                                                                                        | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                  |
 | `scripts/build-stays.mjs`            | `Tour Planner.dc.html`(`STAYS`)                                                                                                                                                                                           | `features/planner/data/stays.json`(숙소 표본 153곳, 가격대 `band` 제외)                                                                                        |
 | `scripts/build-region-shapes.mjs`    | 통계청(KOSTAT) 센서스용 행정구역경계 2018 시도 경계(southkorea/southkorea-maps `kostat/2018/json/skorea-provinces-2018-geo.json`). Turf.js는 `npm i --no-save`로 받아 쓴다                                                | `features/planner/data/region-shapes.json`(시도 17곳을 권역 7곳으로 합쳐 단순화한 바깥 경계, 20㎢ 미만 섬 제외)                                                |
 | `scripts/build-ferry.mjs`            | `Tour Planner.dc.html`(`FERRY_ROUTES` · `FERRY_STATS`) · `scripts/data/ferry-manual.json`(백령도 · 연평도 수기 항로)                                                                                                      | `features/planner/data/ferry.json`(배편 항로 제주 6 · 울릉 4 · 백령도 1 · 연평도 1, 운항 실적 9개 항로)                                                        |
@@ -306,7 +321,8 @@ data-server 합치기 (`scripts/data-server.mjs`, 멈춤)
   갱신은 dev 서버를 띄우고 `node scripts/add-popular-places.mjs`(인기 관광지) · `--source odii`(오디 해설 관광지) · `--source citytour`(시티투어 경유지 중 앱에 없는 관광지, 2026-10-03) · `--source related`(연관 관광지 전수 재조사: 시군구마다 「함께 많이 가는 관광지」 전체 목록, 2026-10-03) → `npm run format` → `node scripts/build-citytour.mjs <원천>`(노선 `placeIds`가 새 장소까지 잇게). 이미 있는 id는 다시 넣지 않는다
   관광공사 키 없이 사람이 좌표를 적은 표(`scripts/data/citytour-manual-places.csv`)로도 넣는다(장소가 없던 도시 김포 · 부천 · 광명은 `regions.json` 권역 도시 목록에서 권역을 찾고, `cities`에 en · 중심 좌표를 적어 두었다. 2026-10-03 EG투어버스 경유지 10곳. `nearOk=1` 열은 기존 장소 250m 안이어도 사람이 다른 곳으로 확인한 이웃 장소 — 벽화골목 옆 종포해양공원 등 7곳. 연관 관광지 표 `scripts/data/related-manual-places.csv`(기존 연관 관광지 행의 설명에 이름이 나오지만 앱에 없는 곳, 언급 2회 이상에서 위치가 확실한 63곳, `source` 열로 출처 문구를 바꾼다)과 혼잡도 관광지 표 `scripts/data/crowd-manual-places.csv`(집중률 관광지와 같은 명단인 데이터랩 인기 관광지 연령대별 순위에서 앱에 없던 7곳: 삽교호관광지 · 동탄호수공원 · 헌인릉 · 국립과천과학관 · 비발디파크 오션월드 · 궁평항 · 대명포구)도 같은 스크립트로 넣었다): `node scripts/add-manual-places.mjs` → id `ctm<sha1(도시|이름) 8자리>`, 기존 장소와 250m 안(또는 1km 안 이름 절반 겹침)이면 넣지 않고, 출처에 「좌표 수기 입력(지도 검증 필요)」을 적는다(2026-10-03, 시티투어 경유지 85곳). `docs/api.md` 「시티투어 경유지 관광지」
 - 장소 id 원장(`features/planner/data/place-ledger.json`, 2026-12-02): develop · main에 한 번이라도 들어간 플래너 장소 id를 모두 적는다(행 `id` · `status` · `aliasOf` · `firstSeen` · `reason`).
-  웹 전체 이력으로 시작한 4,987개 = 지금 장소 4,855(`active`) + 같은 장소로 합친 90(`merged`, `place-aliases.json`) + 아주 뺀 42(`removed`, 묘비 `place-tombstones.json`: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5).
+  웹 전체 이력으로 시작한 4,987개 = 장소 4,855(`active`) + 같은 장소로 합친 90(`merged`, `place-aliases.json`) + 아주 뺀 42(`removed`, 묘비 `place-tombstones.json`: 맥도날드 9 · 충주 라이트월드 · 보물 사찰 27 · 식당 · 빵집 5).
+  Android 앱 병합 28쌍(장소 정본 8 · 9단계)을 받은 지금은 4,987개 = 장소 4,827 + 합친 118 + 아주 뺀 42다.
   id는 저장된 값이라 이름 · 도시로 다시 계산하지 않고, 원장은 줄지 않는다(새 id는 끝에 붙인다). 2026-12부터 원장 · 별명 · 묘비는 yuramit-data 정본에서
   `pull-places.mjs`로 받는다(`scripts/place-ledger.mjs`는 멈췄다). `features/planner/data.test.ts`가 원장 · 장소 · 별명 · 묘비가 서로 맞는지와
   기준 브랜치와의 갈림점(git merge-base, CI는 PR 머지 커밋의 첫 부모)에 있던 id가 빠지지 않았는지를 검사한다. 장소 상세 API의 응답은 `docs/api.md` 「플래너 장소 상세」
