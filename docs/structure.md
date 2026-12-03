@@ -253,10 +253,13 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소와 새로 뺀 장소의 한국어 → 영어 이름은
   `names.en.json`에 더한다(정본에서 빠진 이름이 시티투어 경로 · 설명 글 번역에서 끊기지 않게)
 - 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 지금 고정한 것은 yuramit-data `claude/places-android-fixes`
-  브랜치(8단계, Android 고침 흡수)의 1659357이다. 그 전 16778e5에서 바뀐 웹 투영 파일은 `place-details.json` 하나다: Android 좌표가 지금 좌표인
+  브랜치(8단계, Android 고침 흡수)의 8079356이다. 8079356은 1659357 뒤로 문서 · 시험만 바꿔 웹 투영 파일 12개와 inputsSha가 1659357과 같다.
+  1659357이 그 전 16778e5에서 바꾼 웹 투영 파일은 `place-details.json` 하나다: Android 좌표가 지금 좌표인
   1,202곳의 좌표 기준(`src`) 끝 조각이 그 고침의 출처 · 정밀도 문구(한국어 `Overture 장소 좌표` · `Overture 장소 기준 대략 위치` · `앱 점검 좌표` ·
   `앱 점검 기준 대략 위치`, 영어가 있던 214곳은 영어 `Overture Maps place coordinates` 등)로 바뀌었다. 영어가 없는 988곳은 외국어 화면이 한국어 조각을
   `translations/data/sources.json`으로 옮기므로 이 문구 8개를 4개 언어로 표에 넣었다(`translations/text.test.ts`가 본다).
+  테마 장소 칸 `theme/data/extras.json`의 `src`(테마 시트의 좌표 기준)는 PoC에서 같은 id의 정본 `src`와 같은 글이고 좌표도 같은 id면 정본 값이라,
+  정본이 끝 조각을 바꾼 테마 장소 73곳과 웹 고침 뒤 옛 글이던 jdx19를 정본 `src`로 맞췄다(`theme/theme-data.test.ts`가 같은 id면 같은지 본다)
   16778e5는 46b6920(8단계 0282ce3에 4단계 브랜치 `claude/places-single-source`의 332ca23을 머지한 커밋, 웹 투영 파일 12개와 inputsSha는 0282ce3과 같다)에서
   웹 투영 파일 셋을 바꿨다: 상위 시설 이름이던 공식 중 · 일 이름 13개(7곳)를 비워
   `names/data/{zh,ja}.json` places와 `place-details.json`의 zh · ja에서 빠졌다(사용자 결정 2026-12-03, 앱 이름은 웹 번역 층 `place-names.zh` · `ja`, `docs/i18n.md`).
@@ -284,7 +287,7 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
 | `scripts/merge-same-places.mjs`      | (멈춤 → yuramit-data `make place-merge`) `scripts/data/same-places.csv`                                                                                                                                                   | (옛 출력) 장소 파일에서 drop을 빼고 `place-aliases.json`을 썼다. 웹 전용 층 다시 매기기는 `scripts/apply-place-ledger.mjs`로 옮겼다                            |
 | `scripts/build-citytour.mjs`         | (다시 돌리지 않는다) `data/citytour.json`(시티투어 280노선) · 플래너 `places.json` · `place-details.json`(ct). 출력에 원천으로 다시 만들 수 없는 값(주소 고침 91건 · 합친 장소로 옮긴 `placeIds`, 9단계)이 있다(머리말)   | `features/home/data/citytour.json`(노선 + 코스빌더에 넣을 장소 id + 실제 여행지 `visits`)                                                                      |
 | `scripts/build-popular-fallback.mjs` | `scripts/data/popular-manual.csv`(홈 칩 도시 10곳 × 인기 관광지 10곳, 사람이 고른 플래너 장소 id와 근거)                                                                                                                  | `features/home/data/popular-fallback.json`(「지금 인기 관광지」 수기 목록. 키가 없거나 집중률 호출이 실패 · 비면 보인다, 2026-10-03)                           |
-| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`                                                                                                                                                                                                 | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                  |
+| `scripts/build-theme-extras.mjs`     | 테마 화면 5개 `*.dc.html`. 출력에 원천으로 다시 만들 수 없는 값(Android 글자 고침 7건 · 정본 장소 상세에 맞춘 좌표 기준 74곳, 9단계)이 있다(머리말)                                                                       | `features/theme/data/extras.json`(사진 · 설명 · 장면 연결 · 좌표 기준) · `scenes.json`(RESCENE 조회수 포함) · `cities.json`(도시 칩 · center)                  |
 | `scripts/build-stays.mjs`            | `Tour Planner.dc.html`(`STAYS`)                                                                                                                                                                                           | `features/planner/data/stays.json`(숙소 표본 153곳, 가격대 `band` 제외)                                                                                        |
 | `scripts/build-region-shapes.mjs`    | 통계청(KOSTAT) 센서스용 행정구역경계 2018 시도 경계(southkorea/southkorea-maps `kostat/2018/json/skorea-provinces-2018-geo.json`). Turf.js는 `npm i --no-save`로 받아 쓴다                                                | `features/planner/data/region-shapes.json`(시도 17곳을 권역 7곳으로 합쳐 단순화한 바깥 경계, 20㎢ 미만 섬 제외)                                                |
 | `scripts/build-ferry.mjs`            | `Tour Planner.dc.html`(`FERRY_ROUTES` · `FERRY_STATS`) · `scripts/data/ferry-manual.json`(백령도 · 연평도 수기 항로)                                                                                                      | `features/planner/data/ferry.json`(배편 항로 제주 6 · 울릉 4 · 백령도 1 · 연평도 1, 운항 실적 9개 항로)                                                        |
