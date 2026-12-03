@@ -16,7 +16,7 @@ import { TOUR_TIMEOUT_MS } from "./tour";
 /** 한국관광공사(B551011) 공공데이터포털 API 주소 */
 export const DATA_GO_KR_BASE = "https://apis.data.go.kr/B551011";
 
-/** 장소 id → 시군구 코드(법정동 앞 5자리, scripts/build-signgu.mjs). 못 구한 곳은 "" */
+/** 장소 id → 시군구 코드(법정동 앞 5자리, yuramit-data에서 scripts/pull-places.mjs로 받는다). 못 구한 곳은 "" */
 const SIGNGU = signguData as Readonly<Record<string, string>>;
 
 /** 서버 환경변수의 공공데이터포털 키. 없으면 null(각 칸이 숨는다) */
@@ -400,7 +400,7 @@ export async function withForeignNames(
   place: TourPlace,
   contenttypeid: string,
   key: string,
-  /** 캐시. 장소 시트 · 홈은 관광정보 캐시(하루), 모으기(tour-collect)는 "no-store" */
+  /** 캐시. 장소 시트 · 홈은 관광정보 캐시(하루). 캐시 없이 부를 때는 "no-store" */
   cache: TourCache = KTO_PLACE_SECONDS,
 ): Promise<TourPlace> {
   const langs = Object.keys(KTO_LANG_SERVICES) as KtoLang[];

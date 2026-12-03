@@ -3,7 +3,7 @@
 //   src/features/theme/data/extras.json  { [slug]: { [placeId]: { img, imgCredit, scene, sceneTitle, work, desc: {ko, en}, ytAt, src: {ko, en}, url } } }
 //   src/features/theme/data/scenes.json  { [slug]: [{ id, label, title, query }] }  (RESCENE는 [{ id, date, views }])
 //   src/features/theme/data/cities.json  { [slug]: [{ ko, en, lat, lng }] }  테마 화면 도시 칩 순서대로(전국 보기는 뺀다)
-// places.json(장소 · 체류 · 운영시간)은 건드리지 않는다. 그쪽은 scripts/build-places.mjs가 만든다.
+// course/data/places.json(장소 · 체류 · 운영시간)은 건드리지 않는다. 그 파일은 웹 테마 층이고, 같은 id 행의 좌표 · 배지는 scripts/pull-places.mjs가 덮는다.
 //
 // 사용법:
 //   node scripts/build-theme-extras.mjs <Tour-Navigator-App 폴더>

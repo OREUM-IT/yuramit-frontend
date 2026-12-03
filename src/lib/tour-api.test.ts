@@ -98,7 +98,7 @@ describe("공백을 뺀 검색어 (withoutSpaces)", () => {
   });
 });
 
-describe("시군구 코드 데이터 (scripts/build-signgu.mjs)", () => {
+describe("시군구 코드 데이터 (yuramit-data에서 받은 signgu.json)", () => {
   const codes = signgu as Record<string, string>;
 
   it("플래너 장소(빌드 + 추가 장소)마다 값이 있고, 값은 5자리 숫자 또는 빈 값", () => {

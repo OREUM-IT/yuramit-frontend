@@ -75,7 +75,7 @@ export function placesInScope(scope: Scope): readonly PlannerPlace[] {
 }
 
 /**
- * 같은 장소로 합쳐 데이터에서 뺀 옛 id → 남긴 장소 id(data/place-aliases.json, scripts/merge-same-places.mjs).
+ * 같은 장소로 합쳐 데이터에서 뺀 옛 id → 남긴 장소 id(data/place-aliases.json, yuramit-data 정본에서 scripts/pull-places.mjs로 받는다).
  * 저장된 코스 · 북마크 · 공유 주소의 옛 id가 남긴 장소로 이어진다
  */
 export const PLACE_ALIASES: Readonly<Record<string, string>> = placeAliases;
@@ -85,7 +85,7 @@ const PLACE_IDS: ReadonlySet<string> = new Set(PLANNER_PLACES.map((p) => p.id));
 /**
  * 옛 id면 지금 장소 id, 아니면 그대로.
  *  - 합쳐서 뺀 장소(place-aliases.json) → 남긴 장소
- *  - 신규 관광지 kto:<contentid>(홈 인기 관광지가 만든 id, kto-place.ts) → 뒤에 모아 넣은 추가 장소 pop<contentid>(scripts/add-popular-places.mjs)가 있으면 그 장소.
+ *  - 신규 관광지 kto:<contentid>(홈 인기 관광지가 만든 id, kto-place.ts) → 뒤에 모아 넣은 추가 장소 pop<contentid>(예전 인기 관광지 모으기로 넣은 id)가 있으면 그 장소.
  *    기억해 둔 신규 관광지와 담은 코스가 장소 데이터에 들어온 뒤에도 같은 곳으로 이어진다
  */
 export function canonicalPlaceId(id: string): string {

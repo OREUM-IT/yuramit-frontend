@@ -226,7 +226,7 @@ describe("통합: 경주 2박3일 예시 재현", () => {
 describe("장소 데이터", () => {
   const all = Object.values(PLACES_BY_THEME).flat();
 
-  it("테마별 장소 수 (build-places.mjs 결과)", () => {
+  it("테마별 장소 수 (course/data/places.json)", () => {
     expect(
       Object.fromEntries(
         Object.entries(PLACES_BY_THEME).map(([k, v]) => [k, v.length]),

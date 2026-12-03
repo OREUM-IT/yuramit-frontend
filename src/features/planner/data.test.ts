@@ -55,8 +55,8 @@ const REGION_CITY_COUNT = {
   jeju: 2,
 };
 
-// 인기 관광지에서 누적한 추가 장소(added-places.json, scripts/add-popular-places.mjs)는 빌드 장소 뒤에 붙는다.
-// 빌드 장소 3,109곳에서 같은 장소 통합(scripts/data/same-places.csv, scripts/merge-same-places.mjs)으로 77곳을 뺀 3,032곳,
+// 추가 장소(added-places.json, 예전 인기 관광지 모으기 · 수기 표로 누적, 지금은 yuramit-data에서 받는다)는 빌드 장소 뒤에 붙는다.
+// 빌드 장소 3,109곳에서 같은 장소 통합(웹 merge-same-places, 지금은 yuramit-data 별칭)으로 77곳을 뺀 3,032곳,
 // 문을 닫은 충주 라이트월드(nax40, build-planner.mjs CLOSED_IDS, 2026-10-04)를 뺀 3,031곳
 // (이름 혼용 전수 점검으로 14곳을 더 합쳤다: 김녕성세기해변 → 김녕해수욕장, 인사동 문화의거리 → 인사동 …),
 // Android 앱 병합(장소 정본 8단계)으로 11곳을 더 합친 3,020곳
@@ -237,9 +237,9 @@ describe("플래너 데이터", () => {
   });
 
   // 데이터랩 인기 · 관광특구 · 관광단지는 yuramit-data(develop ac9eb34) popRank · zone 기준
-  // 100선 · 열린관광지는 공식 명단 표(scripts/data/k100-list.csv · open-tourism-list.csv, scripts/apply-badge-lists.mjs) 기준:
+  // 100선 · 열린관광지는 공식 명단 표(yuramit-data places/lists/k100.csv · open-tourism.csv) 기준:
   // 100선 100건이 묶은 장소 153곳(5대 고궁 5곳 · 한강공원 10곳 …), 열린관광지 2015~2026 211건이 가리키는 장소 203곳
-  // 유네스코는 세계유산 17건 구성요소 표(scripts/data/unesco-list.csv) 기준 95곳(2025 반구천의 암각화 포함, 2026-10-04)
+  // 유네스코는 세계유산 17건 구성요소 표(yuramit-data places/lists/unesco.csv) 기준 95곳(2025 반구천의 암각화 포함, 2026-10-04)
   it("배지 필터 장소 수: 데이터랩 인기 173 · 유네스코 95 · 100선 153 · 열린관광지 203 · 관광특구 · 관광단지 203", () => {
     expect(
       Object.fromEntries(
@@ -328,7 +328,7 @@ describe("도시별 장소 수(regions.json placeCounts)", () => {
 });
 
 describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목록 장소도 그 도시에", () => {
-  // 전용 화면 묶음과 전국 목록에 함께 있던 같은 장소는 하나로 합쳐 뺐다(scripts/merge-same-places.mjs, 2026-10-03). [남긴 id, 뺀 id]
+  // 전용 화면 묶음과 전국 목록에 함께 있던 같은 장소는 하나로 합쳐 뺐다(같은 장소 통합, 2026-10-03). [남긴 id, 뺀 id]
   // 뺀 id는 place-aliases.json으로 남긴 장소에 이어진다. 전용 화면 쪽을 남기고 전국 목록 쪽의 인기 순위를 옮겼다(서울스카이 · 올레시장 · 사려니숲길)
   const SAME: readonly [string, string][] = [
     ["bc10", "ctt7"], // 부산 BIFF 광장 = BIFF광장
@@ -439,7 +439,7 @@ describe("도시 고르기 도시(pickCity): 전용 화면 도시의 전국 목�
   });
 });
 
-// id 원장(data/place-ledger.json, scripts/place-ledger.mjs): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
+// id 원장(data/place-ledger.json, yuramit-data places/master.csv에서 받는다): develop · main에 한 번이라도 들어간 장소 id를 모두 적는다.
 // 웹 전체 이력(2026-09-25 첫 커밋 ~ 2026-12-02 77d85d3)으로 시작했다: 4,987개 = 장소 4,855 + 합친 90 + 아주 뺀 42.
 // Android 앱 병합 28쌍을 흡수한 뒤(장소 정본 8단계): 4,987개 = 장소 4,827 + 합친 118 + 아주 뺀 42.
 // id는 바꾸지 않고, 원장은 줄지 않는다. 장소를 빼면 별명(place-aliases.json)이나 묘비(place-tombstones.json)가 남아야 한다
@@ -581,7 +581,7 @@ describe("장소 id 원장(place-ledger.json)", () => {
         `${r.id}: 원장 ${r.status}, 데이터 ${where(r.id).join("+") || "없음"}`,
     );
     expect(wrong).toEqual([]);
-    // 거꾸로 장소 · 별명 · 묘비의 id는 모두 원장에 있다(새 장소는 scripts/place-ledger.mjs로 원장 끝에 붙인다)
+    // 거꾸로 장소 · 별명 · 묘비의 id는 모두 원장에 있다(새 장소는 yuramit-data가 원장 끝에 붙인다)
     const known = new Set(ledgerIds);
     const unknown = [...activeIds, ...aliasIds, ...tombIds].filter(
       (id) => !known.has(id),

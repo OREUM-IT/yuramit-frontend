@@ -6,7 +6,7 @@
 // 사용법:
 //   node scripts/apply-place-ledger.mjs [--dry]
 //
-// 대상(정본이 아니라 웹에만 있는 층. merge-same-places.mjs가 합칠 때 하던 일을 옮겼다):
+// 대상(정본이 아니라 웹에만 있는 층. 예전에 merge-same-places.mjs(11단계에서 지움)가 합칠 때 하던 일을 옮겼다):
 //   - home/data/citytour.json                         노선 placeIds
 //   - home/data/popular-fallback.json                 도시별 수기 인기 장소 id(옮긴 id의 ko · en은 남긴 장소 이름으로)
 //   - translations/data/place-names.{zh,ja,es}.json   앱이 옮긴 장소 이름. 공식 이름(names/data/<언어>.json places)이 있으면 앱 이름은 지운다
@@ -177,7 +177,7 @@ export function newlyDropped({
 }
 
 /**
- * 고유명사 영어 표(names.en.json, 한국어 → 영어)에 뺀 장소(합친 장소의 drop · 묘비)의 이름을 더한다(merge-same-places.mjs에서 옮김).
+ * 고유명사 영어 표(names.en.json, 한국어 → 영어)에 뺀 장소(합친 장소의 drop · 묘비)의 이름을 더한다(지운 merge-same-places.mjs에서 옮김).
  * 표에 이미 있거나 영어 이름에 한글이 섞였으면 넣지 않는다(표 순서는 그대로, 새 이름은 뒤에)
  */
 export function withDroppedNames(names, dropped) {

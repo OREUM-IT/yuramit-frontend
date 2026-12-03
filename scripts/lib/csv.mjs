@@ -1,6 +1,6 @@
 // scripts/가 함께 쓰는 작은 CSV 도구(RFC 4180: 따옴표 칸 안의 쉼표 · 줄바꿈 · "" 를 처리한다).
-// 예전에는 apply-badge-lists.mjs · add-manual-places.mjs에 따로 있었다. 두 스크립트는 장소 정본 이관(yuramit-data)으로 멈췄고,
-// 남겨 둔 스크립트(city-names · names-sheet · build-popular-fallback …)가 멈춘 스크립트를 import하지 않게 여기로 뺐다.
+// 예전에는 장소 스크립트(apply-badge-lists · add-manual-places)에 따로 있었다. 그 스크립트는 장소 정본 이관(yuramit-data)으로 멈췄다가
+// 11단계(정리)에서 지웠고, 이 파일은 남은 스크립트(city-names · names-sheet · build-planner · build-popular-fallback …)가 쓴다.
 
 /** CSV 텍스트 → 행 배열(칸 문자열 배열). 맨 앞 BOM은 뗀다. 빈 행도 그대로 둔다 */
 export function parseCsvRows(text) {

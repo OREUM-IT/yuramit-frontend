@@ -501,7 +501,7 @@ export function matchByLocationNamed(
  * 같은 시군구 관광정보가 없을 때(검색 실패 포함, items = [])의 경계 장소 대조. 앱 장소만 돌려주고 신규 관광지는 만들지 않는다.
  *  ① 같은 도시 · 다른 시군구의 이름 같은 앱 장소(matchPlaceElsewhere)
  *  ② 같은 시도의 이름 같은 관광정보(pickSpotItemLoose) 좌표 근처에서 이름도 맞는 앱 장소(matchByLocationNamed)
- * 모으기(tour-collect.ts)는 풀(그 도시 장소 + 이번 실행에서 만든 장소)을 넘긴다. 다른 도시 장소는 보지 않는다
+ * places로 대조할 장소 풀을 좁힐 수 있다(기본은 플래너 장소 전부)
  */
 export function boundaryMatch(
   spot: Pick<RankedSpot, "name" | "signgu">,
@@ -530,7 +530,7 @@ export function boundaryMatch(
 export async function districtItems(
   code: string,
   key: string,
-  /** 캐시. 홈은 집중률 캐시(6시간), 모으기(tour-collect)는 "no-store"(하루 전 응답이 남아 「기준 날짜 행 없음」이 되지 않게) */
+  /** 캐시. 홈은 집중률 캐시(6시간). "no-store"면 캐시 없이 부른다(하루 전 응답이 남아 「기준 날짜 행 없음」이 되지 않게) */
   cache: TourCache = TOUR_CROWD_SECONDS,
 ): Promise<TourItem[]> {
   for (const query of signguVariants(code)) {
