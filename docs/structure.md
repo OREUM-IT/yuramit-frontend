@@ -253,8 +253,12 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   인기 대조표 핀)을 원장에 맞춘다: 합친 id는 남긴 id로, 뺀 id는 지운다. 새로 합친 장소와 새로 뺀 장소의 한국어 → 영어 이름은
   `names.en.json`에 더한다(정본에서 빠진 이름이 시티투어 경로 · 설명 글 번역에서 끊기지 않게)
 - 빌드에 들어가는 장소 데이터는 DATA_VERSION.json의 커밋으로 고정한다(원격 갱신은 없다). 지금 고정한 것은 yuramit-data `claude/places-android-fixes`
-  브랜치(8단계, Android 고침 흡수)의 90986c2다. 그 전 5244d79(8단계 536f6de에 4단계 브랜치 `claude/places-single-source`의 332ca23을 머지한 커밋,
-  웹 투영 파일 12개와 inputsSha는 536f6de와 같다)에서 바뀐 웹 투영 파일은 셋이다: 상위 시설 이름이던 공식 중 · 일 이름 13개(7곳)를 비워
+  브랜치(8단계, Android 고침 흡수)의 1659357이다. 그 전 16778e5에서 바뀐 웹 투영 파일은 `place-details.json` 하나다: Android 좌표가 지금 좌표인
+  1,202곳의 좌표 기준(`src`) 끝 조각이 그 고침의 출처 · 정밀도 문구(한국어 `Overture 장소 좌표` · `Overture 장소 기준 대략 위치` · `앱 점검 좌표` ·
+  `앱 점검 기준 대략 위치`, 영어가 있던 214곳은 영어 `Overture Maps place coordinates` 등)로 바뀌었다. 영어가 없는 988곳은 외국어 화면이 한국어 조각을
+  `translations/data/sources.json`으로 옮기므로 이 문구 8개를 4개 언어로 표에 넣었다(`translations/text.test.ts`가 본다).
+  16778e5는 46b6920(8단계 0282ce3에 4단계 브랜치 `claude/places-single-source`의 332ca23을 머지한 커밋, 웹 투영 파일 12개와 inputsSha는 0282ce3과 같다)에서
+  웹 투영 파일 셋을 바꿨다: 상위 시설 이름이던 공식 중 · 일 이름 13개(7곳)를 비워
   `names/data/{zh,ja}.json` places와 `place-details.json`의 zh · ja에서 빠졌다(사용자 결정 2026-12-03, 앱 이름은 웹 번역 층 `place-names.zh` · `ja`, `docs/i18n.md`).
   처음 받은 것은 4단계 브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, 332ca23은 analytics 표의 영어 이름 규칙과 그 문서 · 시험만 바꿔
   웹 투영 파일 12개와 inputsSha는 5cccfd6과 같다. data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다

@@ -1,7 +1,7 @@
 {
   "tag": null,
-  "commit": "90986c2d356772d81f2282ebdf03690eb34145f8",
-  "inputsSha": "d092f0a9ef288e867b136917db2b217668d897916921d664725ad08b03286405",
+  "commit": "1659357f66f9ad58e9efdeb5de52a8bb0ff7297c",
+  "inputsSha": "49d11584f220300b440717abee5df3bb58933c5d8eea3f1351b5355e6e63ed18",
   "files": {
     "web/course/places.fields.json": {
       "target": "src/features/course/data/places.json",
@@ -25,7 +25,7 @@
     },
     "web/planner/place-details.json": {
       "target": "src/features/planner/data/place-details.json",
-      "sha256": "61101fcfa2f1e2dca2a93a4785266f06b7ddc01d962e42f38b26d573e360ea8e"
+      "sha256": "f9b4a1e7a8ed78e086c9e9c8b94501b0ddc6a4c63d9a309ce90c6f28a474e009"
     },
     "web/planner/place-ledger.json": {
       "target": "src/features/planner/data/place-ledger.json",
