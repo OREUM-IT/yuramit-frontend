@@ -258,6 +258,9 @@ PoC의 섬 규칙을 그대로 옮겼다(식 · 숫자는 `island.test.ts`의 �
   `names/data/{zh,ja}.json` places와 `place-details.json`의 zh · ja에서 빠졌다(사용자 결정 2026-12-03, 앱 이름은 웹 번역 층 `place-names.zh` · `ja`, `docs/i18n.md`).
   처음 받은 것은 4단계 브랜치의 5cccfd6(시작값 = 이 리포 868ae22와 바이트가 같다)이고, 332ca23은 analytics 표의 영어 이름 규칙과 그 문서 · 시험만 바꿔
   웹 투영 파일 12개와 inputsSha는 5cccfd6과 같다. data PR이 머지돼 태그(`places-vYYYY.MM.DD`)가 생기면 그 태그로 다시 받는다
+- 장소 좌표 일부는 Overture Maps places 테마(릴리스 2026-09-23.1)의 좌표 값이다(yuramit-data 8단계에서 흡수한 Android 좌표 고침 1,192행, 그중 693행은
+  Overture 장소 점 좌표 그대로). 받은 장소 파일과 빌드한 웹 앱이 이 좌표를 다시 배포하므로 라이선스 표기(CDLA-Permissive-2.0 · Apache-2.0)를 이 리포 루트
+  `NOTICE`에 두고, 두 라이선스 전문을 `LICENSES/`에 yuramit-data `LICENSES/`와 같은 파일로 둔다. Overture 릴리스나 수가 바뀌면 yuramit-data `NOTICE`와 함께 고친다
 - 멈춘 스크립트(실행하면 yuramit-data 명령을 알려 주고 종료 코드 1): `add-manual-places` · `add-popular-places` · `merge-same-places` · `apply-place-fixes` ·
   `apply-badge-lists` · `apply-place-notes` · `clean-place-sources` · `geocode-heritage-places` · `build-signgu` · `build-places` · `place-names` · `place-ledger`,
   개발 서버 `/api/tour/popular/collect`(410). 장소 부분만 멈춘 것: `build-planner`(관문 · 출발지만), `build-names`(권역 · 도시 이름만), `city-names`(중 · 일 · 스페인어 도시 이름만.
